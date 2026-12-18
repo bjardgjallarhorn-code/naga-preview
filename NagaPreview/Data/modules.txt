@@ -1,0 +1,2749 @@
+# Naga Preview module catalogue. Source: CCP static data (pyfa-org/Pyfa staticdata, dump 2026-11-22).
+# G<TAB>groupKey<TAB>kind<TAB>display name<TAB>icon label<TAB>colour   kind: N=named in log lines, L=launcher (lit by its missiles), W=warp scrambler/disruptor, F=failure notices only
+# I<TAB>typeID<TAB>groupKey<TAB>name<TAB>extra event names (comma separated)
+# C<TAB>groupKey<TAB>missile/charge name that a launcher group fires
+G	Energy Weapon	N	Lasers (energy turrets)	LZR	#FF9E3D
+G	Hybrid Weapon	N	Hybrid turrets (blasters, railguns)	HYB	#FF9E3D
+G	Projectile Weapon	N	Projectile turrets (autocannons, artillery)	PRJ	#FF9E3D
+G	Precursor Weapon	N	Entropic disintegrators	DIS	#FF9E3D
+G	Vorton Projector	N	Vorton projectors	VOR	#FF9E3D
+G	Smart Bomb	N	Smartbombs	SMB	#FFE14D
+G	Energy Neutralizer	N	Energy neutralizers	NEU	#FF8A00
+G	Energy Nosferatu	N	Energy nosferatu	NOS	#FF8A00
+G	Remote Armor Repairer	N	Remote armor repairers	RAR	#66BB6A
+G	Mutadaptive Remote Armor Repairer	N	Mutadaptive remote armor repairers	MRR	#66BB6A
+G	Ancillary Remote Armor Repairer	N	Ancillary remote armor repairers	ARR	#66BB6A
+G	Remote Shield Booster	N	Remote shield boosters	RSB	#42A5F5
+G	Ancillary Remote Shield Booster	N	Ancillary remote shield boosters	ARS	#42A5F5
+G	Remote Capacitor Transmitter	N	Remote capacitor transmitters	RCT	#FFE14D
+G	Remote Hull Repairer	N	Remote hull repairers	RHR	#B0BEC5
+G	Combat Drone	N	Combat drones	DRN	#26C6DA
+G	Logistic Drone	N	Logistic drones	LGD	#66BB6A
+G	Energy Neutralizer Drone	N	Neutralizer drones	NDR	#FF8A00
+G	Missile Launcher Light	L	Light missile launchers	LML	#FF7043
+G	Missile Launcher Rapid Light	L	Rapid light missile launchers	RLM	#FF7043
+G	Missile Launcher Heavy	L	Heavy missile launchers	HML	#FF7043
+G	Missile Launcher Rapid Heavy	L	Rapid heavy missile launchers	RHM	#FF7043
+G	Missile Launcher Heavy Assault	L	Heavy assault missile launchers	HAM	#FF7043
+G	Missile Launcher Cruise	L	Cruise missile launchers	CML	#FF7043
+G	Missile Launcher Torpedo	L	Torpedo launchers	TRP	#FF7043
+G	Missile Launcher Rapid Torpedo	L	Rapid torpedo launchers	RTL	#FF7043
+G	Missile Launcher Rocket	L	Rocket launchers	RKT	#FF7043
+G	Missile Launcher XL Cruise	L	XL cruise missile launchers	XLC	#FF7043
+G	Missile Launcher XL Torpedo	L	XL torpedo launchers	XLT	#FF7043
+G	Missile Launcher Defender	L	Defender missile launchers	DEF	#FF7043
+G	Missile Launcher Bomb	L	Bomb launchers	BMB	#FF7043
+G	Warp Scrambler	W	Warp scramblers and disruptors	PNT	#B57BFF
+G	Armor Repair Unit	F	Armor repairers (local)	AR	#66BB6A
+G	Ancillary Armor Repairer	F	Ancillary armor repairers (local)	AAR	#66BB6A
+G	Shield Booster	F	Shield boosters (local)	BST	#42A5F5
+G	Ancillary Shield Booster	F	Ancillary shield boosters (local)	ASB	#42A5F5
+G	Armor Hardener	F	Armor hardeners	AH	#66BB6A
+G	Shield Hardener	F	Shield hardeners	SH	#42A5F5
+G	Flex Armor Hardener	F	Flex armor hardeners	FAH	#66BB6A
+G	Flex Shield Hardener	F	Flex shield hardeners	FSH	#42A5F5
+G	Armor Resistance Shift Hardener	F	Reactive armor hardeners	RAH	#66BB6A
+G	Hull Repair Unit	F	Hull repairers (local)	HR	#B0BEC5
+G	Capacitor Booster	F	Capacitor boosters	CB	#FFE14D
+G	Damage Control	F	Damage controls	DC	#B0BEC5
+G	Propulsion Module	F	Propulsion (afterburners, MWDs)	MWD	#B0BEC5
+G	Sensor Booster	F	Sensor boosters	SEB	#B0BEC5
+G	Tracking Computer	F	Tracking computers	TC	#B0BEC5
+G	Missile Guidance Computer	F	Missile guidance computers	MGC	#B0BEC5
+G	Remote Sensor Booster	F	Remote sensor boosters	RSE	#B0BEC5
+G	Remote Tracking Computer	F	Remote tracking computers	RTC	#B0BEC5
+G	Stasis Web	F	Stasis webifiers	WEB	#B57BFF
+G	Stasis Grappler	F	Stasis grapplers	GRP	#B57BFF
+G	Target Painter	F	Target painters	TP	#B57BFF
+G	Sensor Dampener	F	Sensor dampeners	DMP	#B57BFF
+G	Weapon Disruptor	F	Weapon disruptors	TD	#B57BFF
+G	ECM	F	ECM jammers	ECM	#B57BFF
+G	Burst Jammer	F	Burst jammers	BJ	#B57BFF
+G	Cloaking Device	F	Cloaking devices	CLK	#B0BEC5
+G	Micro Jump Drive	F	Micro jump drives	MJD	#B0BEC5
+G	Command Burst	F	Command bursts	CMD	#B0BEC5
+G	Siege Module	F	Siege / bastion / triage modules	SGE	#B0BEC5
+G	Warp Disrupt Field Generator	F	Warp disruption field generators	HIC	#B57BFF
+G	Interdiction Nullifier	F	Interdiction nullifiers	NUL	#B0BEC5
+G	Entosis Link	F	Entosis links	ENT	#B0BEC5
+G	Cynosural Field Generator	F	Cyno field generators	CYN	#B0BEC5
+G	Mining Laser	F	Mining lasers	ML	#B0BEC5
+G	Strip Miner	F	Strip miners	SM	#B0BEC5
+G	Frequency Mining Laser	F	Frequency mining lasers	FML	#B0BEC5
+G	Gas Cloud Scoops	F	Gas cloud scoops	GAS	#B0BEC5
+G	Gas Cloud Harvesters	F	Gas cloud harvesters	GAS	#B0BEC5
+G	Tractor Beam	F	Tractor beams	TRB	#B0BEC5
+G	Salvager	F	Salvagers	SLV	#B0BEC5
+I	56308	Ancillary Armor Repairer	Capital Abyssal Ancillary Armor Repairer	
+I	41503	Ancillary Armor Repairer	Capital Ancillary Armor Repairer	
+I	47846	Ancillary Armor Repairer	Large Abyssal Ancillary Armor Repairer	
+I	33103	Ancillary Armor Repairer	Large Ancillary Armor Repairer	
+I	47844	Ancillary Armor Repairer	Medium Abyssal Ancillary Armor Repairer	
+I	33101	Ancillary Armor Repairer	Medium Ancillary Armor Repairer	
+I	47842	Ancillary Armor Repairer	Small Abyssal Ancillary Armor Repairer	
+I	33076	Ancillary Armor Repairer	Small Ancillary Armor Repairer	
+I	88718	Ancillary Armor Repairer	Xarasier Capital Ancillary Armor Repairer	
+I	88719	Ancillary Armor Repairer	Xarasier Large Ancillary Armor Repairer	
+I	88720	Ancillary Armor Repairer	Xarasier Medium Ancillary Armor Repairer	
+I	88721	Ancillary Armor Repairer	Xarasier Small Ancillary Armor Repairer	
+I	41479	Ancillary Remote Armor Repairer	Capital Ancillary Remote Armor Repairer	
+I	41478	Ancillary Remote Armor Repairer	Large Ancillary Remote Armor Repairer	
+I	41477	Ancillary Remote Armor Repairer	Medium Ancillary Remote Armor Repairer	
+I	41476	Ancillary Remote Armor Repairer	Small Ancillary Remote Armor Repairer	
+I	41483	Ancillary Remote Shield Booster	Capital Ancillary Remote Shield Booster	
+I	41482	Ancillary Remote Shield Booster	Large Ancillary Remote Shield Booster	
+I	41481	Ancillary Remote Shield Booster	Medium Ancillary Remote Shield Booster	
+I	41480	Ancillary Remote Shield Booster	Small Ancillary Remote Shield Booster	
+I	56310	Ancillary Shield Booster	Capital Abyssal Ancillary Shield Booster	
+I	41504	Ancillary Shield Booster	Capital Ancillary Shield Booster	
+I	47838	Ancillary Shield Booster	Large Abyssal Ancillary Shield Booster	
+I	4391	Ancillary Shield Booster	Large Ancillary Shield Booster	
+I	47836	Ancillary Shield Booster	Medium Abyssal Ancillary Shield Booster	
+I	32772	Ancillary Shield Booster	Medium Ancillary Shield Booster	
+I	32774	Ancillary Shield Booster	Small Ancillary Shield Booster	
+I	47840	Ancillary Shield Booster	X-Large Abyssal Ancillary Shield Booster	
+I	32780	Ancillary Shield Booster	X-Large Ancillary Shield Booster	
+I	88713	Ancillary Shield Booster	Xarasier Capital Ancillary Shield Booster	
+I	88715	Ancillary Shield Booster	Xarasier Large Ancillary Shield Booster	
+I	88716	Ancillary Shield Booster	Xarasier Medium Ancillary Shield Booster	
+I	88717	Ancillary Shield Booster	Xarasier Small Ancillary Shield Booster	
+I	88714	Ancillary Shield Booster	Xarasier X-Large Ancillary Shield Booster	
+I	15026	Armor Hardener	Ahremen's Modified EM Armor Hardener	
+I	15074	Armor Hardener	Ahremen's Modified Explosive Armor Hardener	
+I	15058	Armor Hardener	Ahremen's Modified Kinetic Armor Hardener	
+I	15042	Armor Hardener	Ahremen's Modified Thermal Armor Hardener	
+I	17502	Armor Hardener	Ammatar Navy EM Armor Hardener	
+I	17504	Armor Hardener	Ammatar Navy Explosive Armor Hardener	
+I	17506	Armor Hardener	Ammatar Navy Kinetic Armor Hardener	
+I	17508	Armor Hardener	Ammatar Navy Thermal Armor Hardener	
+I	15016	Armor Hardener	Brokara's Modified EM Armor Hardener	
+I	15064	Armor Hardener	Brokara's Modified Explosive Armor Hardener	
+I	15048	Armor Hardener	Brokara's Modified Kinetic Armor Hardener	
+I	15032	Armor Hardener	Brokara's Modified Thermal Armor Hardener	
+I	15244	Armor Hardener	Brynn's Modified EM Armor Hardener	
+I	15268	Armor Hardener	Brynn's Modified Explosive Armor Hardener	
+I	15260	Armor Hardener	Brynn's Modified Kinetic Armor Hardener	
+I	15252	Armor Hardener	Brynn's Modified Thermal Armor Hardener	
+I	18931	Armor Hardener	Centus A-Type EM Armor Hardener	
+I	18927	Armor Hardener	Centus A-Type Explosive Armor Hardener	
+I	18923	Armor Hardener	Centus A-Type Kinetic Armor Hardener	
+I	18919	Armor Hardener	Centus A-Type Thermal Armor Hardener	
+I	18903	Armor Hardener	Centus B-Type EM Armor Hardener	
+I	18907	Armor Hardener	Centus B-Type Explosive Armor Hardener	
+I	18911	Armor Hardener	Centus B-Type Kinetic Armor Hardener	
+I	18915	Armor Hardener	Centus B-Type Thermal Armor Hardener	
+I	18887	Armor Hardener	Centus C-Type EM Armor Hardener	
+I	18891	Armor Hardener	Centus C-Type Explosive Armor Hardener	
+I	18895	Armor Hardener	Centus C-Type Kinetic Armor Hardener	
+I	18899	Armor Hardener	Centus C-Type Thermal Armor Hardener	
+I	18935	Armor Hardener	Centus X-Type EM Armor Hardener	
+I	18939	Armor Hardener	Centus X-Type Explosive Armor Hardener	
+I	18943	Armor Hardener	Centus X-Type Kinetic Armor Hardener	
+I	18947	Armor Hardener	Centus X-Type Thermal Armor Hardener	
+I	15028	Armor Hardener	Chelm's Modified EM Armor Hardener	
+I	15076	Armor Hardener	Chelm's Modified Explosive Armor Hardener	
+I	15060	Armor Hardener	Chelm's Modified Kinetic Armor Hardener	
+I	15044	Armor Hardener	Chelm's Modified Thermal Armor Hardener	
+I	18965	Armor Hardener	Core A-Type EM Armor Hardener	
+I	18967	Armor Hardener	Core A-Type Explosive Armor Hardener	
+I	18969	Armor Hardener	Core A-Type Kinetic Armor Hardener	
+I	18971	Armor Hardener	Core A-Type Thermal Armor Hardener	
+I	18957	Armor Hardener	Core B-Type EM Armor Hardener	
+I	18959	Armor Hardener	Core B-Type Explosive Armor Hardener	
+I	18961	Armor Hardener	Core B-Type Kinetic Armor Hardener	
+I	18963	Armor Hardener	Core B-Type Thermal Armor Hardener	
+I	18949	Armor Hardener	Core C-Type EM Armor Hardener	
+I	18951	Armor Hardener	Core C-Type Explosive Armor Hardener	
+I	18953	Armor Hardener	Core C-Type Kinetic Armor Hardener	
+I	18955	Armor Hardener	Core C-Type Thermal Armor Hardener	
+I	18973	Armor Hardener	Core X-Type EM Armor Hardener	
+I	18975	Armor Hardener	Core X-Type Explosive Armor Hardener	
+I	18977	Armor Hardener	Core X-Type Kinetic Armor Hardener	
+I	18979	Armor Hardener	Core X-Type Thermal Armor Hardener	
+I	15250	Armor Hardener	Cormack's Modified EM Armor Hardener	
+I	15274	Armor Hardener	Cormack's Modified Explosive Armor Hardener	
+I	15266	Armor Hardener	Cormack's Modified Kinetic Armor Hardener	
+I	15258	Armor Hardener	Cormack's Modified Thermal Armor Hardener	
+I	18929	Armor Hardener	Corpus A-Type EM Armor Hardener	
+I	18925	Armor Hardener	Corpus A-Type Explosive Armor Hardener	
+I	18921	Armor Hardener	Corpus A-Type Kinetic Armor Hardener	
+I	18917	Armor Hardener	Corpus A-Type Thermal Armor Hardener	
+I	18901	Armor Hardener	Corpus B-Type EM Armor Hardener	
+I	18905	Armor Hardener	Corpus B-Type Explosive Armor Hardener	
+I	18909	Armor Hardener	Corpus B-Type Kinetic Armor Hardener	
+I	18913	Armor Hardener	Corpus B-Type Thermal Armor Hardener	
+I	18885	Armor Hardener	Corpus C-Type EM Armor Hardener	
+I	18889	Armor Hardener	Corpus C-Type Explosive Armor Hardener	
+I	18893	Armor Hardener	Corpus C-Type Kinetic Armor Hardener	
+I	18897	Armor Hardener	Corpus C-Type Thermal Armor Hardener	
+I	18933	Armor Hardener	Corpus X-Type EM Armor Hardener	
+I	18937	Armor Hardener	Corpus X-Type Explosive Armor Hardener	
+I	18941	Armor Hardener	Corpus X-Type Kinetic Armor Hardener	
+I	18945	Armor Hardener	Corpus X-Type Thermal Armor Hardener	
+I	13972	Armor Hardener	Dark Blood EM Armor Hardener	
+I	13976	Armor Hardener	Dark Blood Explosive Armor Hardener	
+I	13980	Armor Hardener	Dark Blood Kinetic Armor Hardener	
+I	13984	Armor Hardener	Dark Blood Thermal Armor Hardener	
+I	13986	Armor Hardener	Domination EM Armor Hardener	
+I	13988	Armor Hardener	Domination Explosive Armor Hardener	
+I	13990	Armor Hardener	Domination Kinetic Armor Hardener	
+I	13992	Armor Hardener	Domination Thermal Armor Hardener	
+I	15030	Armor Hardener	Draclira's Modified EM Armor Hardener	
+I	15078	Armor Hardener	Draclira's Modified Explosive Armor Hardener	
+I	15062	Armor Hardener	Draclira's Modified Kinetic Armor Hardener	
+I	15046	Armor Hardener	Draclira's Modified Thermal Armor Hardener	
+I	11301	Armor Hardener	EM Armor Hardener I	
+I	11642	Armor Hardener	EM Armor Hardener II	
+I	16357	Armor Hardener	Experimental Enduring EM Armor Hardener I	
+I	16365	Armor Hardener	Experimental Enduring Explosive Armor Hardener I	
+I	16373	Armor Hardener	Experimental Enduring Kinetic Armor Hardener I	
+I	16381	Armor Hardener	Experimental Enduring Thermal Armor Hardener I	
+I	11303	Armor Hardener	Explosive Armor Hardener I	
+I	11646	Armor Hardener	Explosive Armor Hardener II	
+I	17832	Armor Hardener	Federation Navy EM Armor Hardener	
+I	17834	Armor Hardener	Federation Navy Explosive Armor Hardener	
+I	17836	Armor Hardener	Federation Navy Kinetic Armor Hardener	
+I	17838	Armor Hardener	Federation Navy Thermal Armor Hardener	
+I	15711	Armor Hardener	Imperial Navy EM Armor Hardener	
+I	15709	Armor Hardener	Imperial Navy Explosive Armor Hardener	
+I	15707	Armor Hardener	Imperial Navy Kinetic Armor Hardener	
+I	15705	Armor Hardener	Imperial Navy Thermal Armor Hardener	
+I	28522	Armor Hardener	Khanid Navy EM Armor Hardener	
+I	28524	Armor Hardener	Khanid Navy Explosive Armor Hardener	
+I	28526	Armor Hardener	Khanid Navy Kinetic Armor Hardener	
+I	28528	Armor Hardener	Khanid Navy Thermal Armor Hardener	
+I	11305	Armor Hardener	Kinetic Armor Hardener I	
+I	11644	Armor Hardener	Kinetic Armor Hardener II	
+I	16359	Armor Hardener	Prototype Compact EM Armor Hardener I	
+I	16367	Armor Hardener	Prototype Compact Explosive Armor Hardener I	
+I	16375	Armor Hardener	Prototype Compact Kinetic Armor Hardener I	
+I	16383	Armor Hardener	Prototype Compact Thermal Armor Hardener I	
+I	15022	Armor Hardener	Raysere's Modified EM Armor Hardener	
+I	15070	Armor Hardener	Raysere's Modified Explosive Armor Hardener	
+I	15054	Armor Hardener	Raysere's Modified Kinetic Armor Hardener	
+I	15038	Armor Hardener	Raysere's Modified Thermal Armor Hardener	
+I	15719	Armor Hardener	Republic Fleet EM Armor Hardener	
+I	15717	Armor Hardener	Republic Fleet Explosive Armor Hardener	
+I	15715	Armor Hardener	Republic Fleet Kinetic Armor Hardener	
+I	15713	Armor Hardener	Republic Fleet Thermal Armor Hardener	
+I	15020	Armor Hardener	Selynne's Modified EM Armor Hardener	
+I	15068	Armor Hardener	Selynne's Modified Explosive Armor Hardener	
+I	15052	Armor Hardener	Selynne's Modified Kinetic Armor Hardener	
+I	15036	Armor Hardener	Selynne's Modified Thermal Armor Hardener	
+I	15248	Armor Hardener	Setele's Modified EM Armor Hardener	
+I	15272	Armor Hardener	Setele's Modified Explosive Armor Hardener	
+I	15264	Armor Hardener	Setele's Modified Kinetic Armor Hardener	
+I	15256	Armor Hardener	Setele's Modified Thermal Armor Hardener	
+I	14059	Armor Hardener	Shadow Serpentis EM Armor Hardener	
+I	14061	Armor Hardener	Shadow Serpentis Explosive Armor Hardener	
+I	14063	Armor Hardener	Shadow Serpentis Kinetic Armor Hardener	
+I	14065	Armor Hardener	Shadow Serpentis Thermal Armor Hardener	
+I	15018	Armor Hardener	Tairei's Modified EM Armor Hardener	
+I	15066	Armor Hardener	Tairei's Modified Explosive Armor Hardener	
+I	15050	Armor Hardener	Tairei's Modified Kinetic Armor Hardener	
+I	15034	Armor Hardener	Tairei's Modified Thermal Armor Hardener	
+I	11277	Armor Hardener	Thermal Armor Hardener I	
+I	11648	Armor Hardener	Thermal Armor Hardener II	
+I	13970	Armor Hardener	True Sansha EM Armor Hardener	
+I	13974	Armor Hardener	True Sansha Explosive Armor Hardener	
+I	13978	Armor Hardener	True Sansha Kinetic Armor Hardener	
+I	13982	Armor Hardener	True Sansha Thermal Armor Hardener	
+I	15246	Armor Hardener	Tuvan's Modified EM Armor Hardener	
+I	15270	Armor Hardener	Tuvan's Modified Explosive Armor Hardener	
+I	15262	Armor Hardener	Tuvan's Modified Kinetic Armor Hardener	
+I	15254	Armor Hardener	Tuvan's Modified Thermal Armor Hardener	
+I	15024	Armor Hardener	Vizan's Modified EM Armor Hardener	
+I	15072	Armor Hardener	Vizan's Modified Explosive Armor Hardener	
+I	15056	Armor Hardener	Vizan's Modified Kinetic Armor Hardener	
+I	15040	Armor Hardener	Vizan's Modified Thermal Armor Hardener	
+I	23795	Armor Repair Unit	'Gorget' Small Armor Repairer I	
+I	23797	Armor Repair Unit	'Greaves' Medium Armor Repairer I	
+I	22887	Armor Repair Unit	'Harmony' Small Armor Repairer I	
+I	23799	Armor Repair Unit	'Hauberk' Large Armor Repairer I	
+I	22889	Armor Repair Unit	'Meditation' Medium Armor Repairer I	
+I	22891	Armor Repair Unit	'Protest' Large Armor Repairer I	
+I	14853	Armor Repair Unit	Ahremen's Modified Large Armor Repairer	
+I	15743	Armor Repair Unit	Ammatar Navy Large Armor Repairer	
+I	15742	Armor Repair Unit	Ammatar Navy Medium Armor Repairer	
+I	15741	Armor Repair Unit	Ammatar Navy Small Armor Repairer	
+I	84970	Armor Repair Unit	Asine's Modified Small Armor Repairer	
+I	14848	Armor Repair Unit	Brokara's Modified Large Armor Repairer	
+I	15160	Armor Repair Unit	Brynn's Modified Large Armor Repairer	
+I	3534	Armor Repair Unit	CONCORD Capital Armor Repairer	
+I	41499	Armor Repair Unit	Capital ACM Compact Armor Repairer	
+I	56307	Armor Repair Unit	Capital Abyssal Armor Repairer	
+I	20701	Armor Repair Unit	Capital Armor Repairer I	
+I	41500	Armor Repair Unit	Capital Armor Repairer II	
+I	41498	Armor Repair Unit	Capital I-a Enduring Armor Repairer	
+I	19009	Armor Repair Unit	Centii A-Type Small Armor Repairer	
+I	19007	Armor Repair Unit	Centii B-Type Small Armor Repairer	
+I	19005	Armor Repair Unit	Centii C-Type Small Armor Repairer	
+I	19027	Armor Repair Unit	Centum A-Type Medium Armor Repairer	
+I	19025	Armor Repair Unit	Centum B-Type Medium Armor Repairer	
+I	19023	Armor Repair Unit	Centum C-Type Medium Armor Repairer	
+I	19044	Armor Repair Unit	Centus A-Type Large Armor Repairer	
+I	19042	Armor Repair Unit	Centus B-Type Large Armor Repairer	
+I	19040	Armor Repair Unit	Centus C-Type Large Armor Repairer	
+I	19046	Armor Repair Unit	Centus X-Type Large Armor Repairer	
+I	14854	Armor Repair Unit	Chelm's Modified Large Armor Repairer	
+I	21853	Armor Repair Unit	Civilian Armor Repairer	
+I	19037	Armor Repair Unit	Core A-Type Large Armor Repairer	
+I	19036	Armor Repair Unit	Core B-Type Large Armor Repairer	
+I	19035	Armor Repair Unit	Core C-Type Large Armor Repairer	
+I	19038	Armor Repair Unit	Core X-Type Large Armor Repairer	
+I	19015	Armor Repair Unit	Coreli A-Type Small Armor Repairer	
+I	19013	Armor Repair Unit	Coreli B-Type Small Armor Repairer	
+I	19011	Armor Repair Unit	Coreli C-Type Small Armor Repairer	
+I	19033	Armor Repair Unit	Corelum A-Type Medium Armor Repairer	
+I	19031	Armor Repair Unit	Corelum B-Type Medium Armor Repairer	
+I	19029	Armor Repair Unit	Corelum C-Type Medium Armor Repairer	
+I	15163	Armor Repair Unit	Cormack's Modified Large Armor Repairer	
+I	19003	Armor Repair Unit	Corpii A-Type Small Armor Repairer	
+I	19001	Armor Repair Unit	Corpii B-Type Small Armor Repairer	
+I	18999	Armor Repair Unit	Corpii C-Type Small Armor Repairer	
+I	19021	Armor Repair Unit	Corpum A-Type Medium Armor Repairer	
+I	19019	Armor Repair Unit	Corpum B-Type Medium Armor Repairer	
+I	19017	Armor Repair Unit	Corpum C-Type Medium Armor Repairer	
+I	19043	Armor Repair Unit	Corpus A-Type Large Armor Repairer	
+I	19041	Armor Repair Unit	Corpus B-Type Large Armor Repairer	
+I	19039	Armor Repair Unit	Corpus C-Type Large Armor Repairer	
+I	19045	Armor Repair Unit	Corpus X-Type Large Armor Repairer	
+I	41501	Armor Repair Unit	Dark Blood Capital Armor Repairer	
+I	13957	Armor Repair Unit	Dark Blood Large Armor Repairer	
+I	13960	Armor Repair Unit	Dark Blood Medium Armor Repairer	
+I	13964	Armor Repair Unit	Dark Blood Small Armor Repairer	
+I	13955	Armor Repair Unit	Domination Large Armor Repairer	
+I	13958	Armor Repair Unit	Domination Medium Armor Repairer	
+I	13962	Armor Repair Unit	Domination Small Armor Repairer	
+I	14855	Armor Repair Unit	Draclira's Modified Large Armor Repairer	
+I	15746	Armor Repair Unit	Federation Navy Large Armor Repairer	
+I	15745	Armor Repair Unit	Federation Navy Medium Armor Repairer	
+I	15744	Armor Repair Unit	Federation Navy Small Armor Repairer	
+I	84972	Armor Repair Unit	Gara's Modified Medium Armor Repairer	
+I	14554	Armor Repair Unit	Gotan's Modified Large Armor Repairer	
+I	17546	Armor Repair Unit	Imperial Navy Large Armor Repairer	
+I	17547	Armor Repair Unit	Imperial Navy Medium Armor Repairer	
+I	17548	Armor Repair Unit	Imperial Navy Small Armor Repairer	
+I	28544	Armor Repair Unit	Khanid Navy Large Armor Repairer	
+I	28549	Armor Repair Unit	Khanid Navy Medium Armor Repairer	
+I	28556	Armor Repair Unit	Khanid Navy Small Armor Repairer	
+I	4613	Armor Repair Unit	Large ACM Compact Armor Repairer	
+I	47777	Armor Repair Unit	Large Abyssal Armor Repairer	
+I	3538	Armor Repair Unit	Large Armor Repairer I	
+I	3540	Armor Repair Unit	Large Armor Repairer II	
+I	4609	Armor Repair Unit	Large I-a Enduring Armor Repairer	
+I	84971	Armor Repair Unit	Makra's Modified Small Armor Repairer	
+I	4573	Armor Repair Unit	Medium ACM Compact Armor Repairer	
+I	47773	Armor Repair Unit	Medium Abyssal Armor Repairer	
+I	3528	Armor Repair Unit	Medium Armor Repairer I	
+I	3530	Armor Repair Unit	Medium Armor Repairer II	
+I	4569	Armor Repair Unit	Medium I-a Enduring Armor Repairer	
+I	14552	Armor Repair Unit	Mizuro's Modified Large Armor Repairer	
+I	14851	Armor Repair Unit	Raysere's Modified Large Armor Repairer	
+I	17492	Armor Repair Unit	Republic Fleet Large Armor Repairer	
+I	17493	Armor Repair Unit	Republic Fleet Medium Armor Repairer	
+I	17494	Armor Repair Unit	Republic Fleet Small Armor Repairer	
+I	84973	Armor Repair Unit	Ryhad's Modified Medium Armor Repairer	
+I	14850	Armor Repair Unit	Selynne's Modified Large Armor Repairer	
+I	15162	Armor Repair Unit	Setele's Modified Large Armor Repairer	
+I	41502	Armor Repair Unit	Shadow Serpentis Capital Armor Repairer	
+I	14067	Armor Repair Unit	Shadow Serpentis Large Armor Repairer	
+I	14068	Armor Repair Unit	Shadow Serpentis Medium Armor Repairer	
+I	14069	Armor Repair Unit	Shadow Serpentis Small Armor Repairer	
+I	4533	Armor Repair Unit	Small ACM Compact Armor Repairer	
+I	47769	Armor Repair Unit	Small Abyssal Armor Repairer	
+I	523	Armor Repair Unit	Small Armor Repairer I	
+I	1183	Armor Repair Unit	Small Armor Repairer II	
+I	4529	Armor Repair Unit	Small I-a Enduring Armor Repairer	
+I	14849	Armor Repair Unit	Tairei's Modified Large Armor Repairer	
+I	13956	Armor Repair Unit	True Sansha Large Armor Repairer	
+I	13959	Armor Repair Unit	True Sansha Medium Armor Repairer	
+I	13963	Armor Repair Unit	True Sansha Small Armor Repairer	
+I	15161	Armor Repair Unit	Tuvan's Modified Large Armor Repairer	
+I	14852	Armor Repair Unit	Vizan's Modified Large Armor Repairer	
+I	4403	Armor Resistance Shift Hardener	Reactive Armor Hardener	
+I	88709	Armor Resistance Shift Hardener	Xarasier Reactive Armor Hardener	
+I	20581	Burst Jammer	'Ghost' Burst Jammer	
+I	580	Burst Jammer	Burst Jammer I	
+I	2117	Burst Jammer	Burst Jammer II	
+I	5365	Burst Jammer	Cetus Scoped Burst Jammer	
+I	5361	Burst Jammer	Deluge Enduring Burst Jammer	
+I	5363	Burst Jammer	Rash Compact Burst Jammer	
+I	40690	Burst Jammer	Sentient Burst Jammer	
+I	40691	Burst Jammer	Unit D-34343's Modified Burst Jammer	
+I	40692	Burst Jammer	Unit F-435454's Modified Burst Jammer	
+I	40693	Burst Jammer	Unit P-343554's Modified Burst Jammer	
+I	40694	Burst Jammer	Unit W-634's Modified Burst Jammer	
+I	23809	Capacitor Booster	'Harness' Medium Capacitor Booster I	
+I	23811	Capacitor Booster	'Plough' Heavy Capacitor Booster I	
+I	23807	Capacitor Booster	'Saddle' Small Capacitor Booster I	
+I	4959	Capacitor Booster	'Seed' Micro Capacitor Booster I	
+I	15138	Capacitor Booster	Ahremen's Modified Heavy Capacitor Booster	
+I	15778	Capacitor Booster	Ammatar Navy Heavy Capacitor Booster	
+I	15776	Capacitor Booster	Ammatar Navy Medium Capacitor Booster	
+I	15772	Capacitor Booster	Ammatar Navy Small Capacitor Booster	
+I	15128	Capacitor Booster	Brokara's Modified Heavy Capacitor Booster	
+I	41491	Capacitor Booster	Capital Capacitor Booster I	
+I	41493	Capacitor Booster	Capital Capacitor Booster II	
+I	41492	Capacitor Booster	Capital F-RX Compact Capacitor Booster	
+I	15140	Capacitor Booster	Chelm's Modified Heavy Capacitor Booster	
+I	41494	Capacitor Booster	Dark Blood Capital Capacitor Booster	
+I	14172	Capacitor Booster	Dark Blood Heavy Capacitor Booster	
+I	14176	Capacitor Booster	Dark Blood Medium Capacitor Booster	
+I	14184	Capacitor Booster	Dark Blood Small Capacitor Booster	
+I	15142	Capacitor Booster	Draclira's Modified Heavy Capacitor Booster	
+I	20559	Capacitor Booster	Heavy 'Brave' Capacitor Booster	
+I	3576	Capacitor Booster	Heavy Capacitor Booster I	
+I	3578	Capacitor Booster	Heavy Capacitor Booster II	
+I	5051	Capacitor Booster	Heavy F-RX Compact Capacitor Booster	
+I	15786	Capacitor Booster	Imperial Navy Heavy Capacitor Booster	
+I	15784	Capacitor Booster	Imperial Navy Medium Capacitor Booster	
+I	15780	Capacitor Booster	Imperial Navy Small Capacitor Booster	
+I	20557	Capacitor Booster	Medium 'Gattotte' Capacitor Booster	
+I	577	Capacitor Booster	Medium Capacitor Booster I	
+I	2024	Capacitor Booster	Medium Capacitor Booster II	
+I	4833	Capacitor Booster	Medium F-RX Compact Capacitor Booster	
+I	85028	Capacitor Booster	Nija's Modified Medium Capacitor Booster	
+I	15134	Capacitor Booster	Raysere's Modified Heavy Capacitor Booster	
+I	15132	Capacitor Booster	Selynne's Modified Heavy Capacitor Booster	
+I	20555	Capacitor Booster	Small 'Siesta' Capacitor Booster	
+I	3566	Capacitor Booster	Small Capacitor Booster I	
+I	3568	Capacitor Booster	Small Capacitor Booster II	
+I	5011	Capacitor Booster	Small F-RX Compact Capacitor Booster	
+I	15130	Capacitor Booster	Tairei's Modified Heavy Capacitor Booster	
+I	41495	Capacitor Booster	True Sansha Capital Capacitor Booster	
+I	14174	Capacitor Booster	True Sansha Heavy Capacitor Booster	
+I	14178	Capacitor Booster	True Sansha Medium Capacitor Booster	
+I	14186	Capacitor Booster	True Sansha Small Capacitor Booster	
+I	85027	Capacitor Booster	Usaras' Modified Small Capacitor Booster	
+I	15136	Capacitor Booster	Vizan's Modified Heavy Capacitor Booster	
+I	20563	Cloaking Device	'Smokescreen' Covert Ops Cloaking Device II	
+I	16126	Cloaking Device	CONCORD Modified Cloaking Device	
+I	15790	Cloaking Device	Caldari Navy Cloaking Device	
+I	11578	Cloaking Device	Covert Ops Cloaking Device II	
+I	14234	Cloaking Device	Dread Guristas Cloaking Device	
+I	14782	Cloaking Device	Estamel's Modified Cloaking Device	
+I	20565	Cloaking Device	Improved 'Guise' Cloaking Device II	
+I	11577	Cloaking Device	Improved Cloaking Device II	
+I	14776	Cloaking Device	Kaikka's Modified Cloaking Device	
+I	20561	Cloaking Device	Prototype 'Poncho' Cloaking Device I	
+I	11370	Cloaking Device	Prototype Cloaking Device I	
+I	32260	Cloaking Device	Syndicate Cloaking Device	
+I	14778	Cloaking Device	Thon's Modified Cloaking Device	
+I	14780	Cloaking Device	Vepas' Modified Cloaking Device	
+I	28264	Combat Drone	'Augmented' Acolyte	
+I	28268	Combat Drone	'Augmented' Berserker	
+I	28272	Combat Drone	'Augmented' Hammerhead	
+I	28276	Combat Drone	'Augmented' Hobgoblin	
+I	28280	Combat Drone	'Augmented' Hornet	
+I	28284	Combat Drone	'Augmented' Infiltrator	
+I	28288	Combat Drone	'Augmented' Ogre	
+I	28292	Combat Drone	'Augmented' Praetor	
+I	28296	Combat Drone	'Augmented' Valkyrie	
+I	28300	Combat Drone	'Augmented' Vespa	
+I	28304	Combat Drone	'Augmented' Warrior	
+I	28308	Combat Drone	'Augmented' Wasp	
+I	28262	Combat Drone	'Integrated' Acolyte	
+I	28266	Combat Drone	'Integrated' Berserker	
+I	28270	Combat Drone	'Integrated' Hammerhead	
+I	28274	Combat Drone	'Integrated' Hobgoblin	
+I	28278	Combat Drone	'Integrated' Hornet	
+I	28282	Combat Drone	'Integrated' Infiltrator	
+I	28286	Combat Drone	'Integrated' Ogre	
+I	28290	Combat Drone	'Integrated' Praetor	
+I	28294	Combat Drone	'Integrated' Valkyrie	
+I	28298	Combat Drone	'Integrated' Vespa	
+I	28302	Combat Drone	'Integrated' Warrior	
+I	28306	Combat Drone	'Integrated' Wasp	
+I	48744	Combat Drone	'Subverted' JVN-UC49	
+I	2203	Combat Drone	Acolyte I	
+I	2205	Combat Drone	Acolyte II	
+I	60766	Combat Drone	Aralez	
+I	2476	Combat Drone	Berserker I	
+I	2478	Combat Drone	Berserker II	
+I	23563	Combat Drone	Bouncer I	
+I	28215	Combat Drone	Bouncer II	
+I	31872	Combat Drone	Caldari Navy Hornet	
+I	31874	Combat Drone	Caldari Navy Vespa	
+I	31878	Combat Drone	Caldari Navy Warden	
+I	31876	Combat Drone	Caldari Navy Wasp	
+I	32465	Combat Drone	Civilian Hobgoblin	
+I	23525	Combat Drone	Curator I	
+I	28213	Combat Drone	Curator II	
+I	31886	Combat Drone	Federation Navy Garde	
+I	31882	Combat Drone	Federation Navy Hammerhead	
+I	31880	Combat Drone	Federation Navy Hobgoblin	
+I	31884	Combat Drone	Federation Navy Ogre	
+I	23561	Combat Drone	Garde I	
+I	28211	Combat Drone	Garde II	
+I	33681	Combat Drone	Gecko	
+I	2183	Combat Drone	Hammerhead I	
+I	2185	Combat Drone	Hammerhead II	
+I	60480	Combat Drone	Heavy Mutated Drone	
+I	2454	Combat Drone	Hobgoblin I	
+I	2456	Combat Drone	Hobgoblin II	
+I	2464	Combat Drone	Hornet I	
+I	2466	Combat Drone	Hornet II	
+I	31864	Combat Drone	Imperial Navy Acolyte	
+I	31868	Combat Drone	Imperial Navy Curator	
+I	31866	Combat Drone	Imperial Navy Infiltrator	
+I	31870	Combat Drone	Imperial Navy Praetor	
+I	2173	Combat Drone	Infiltrator I	
+I	2175	Combat Drone	Infiltrator II	
+I	60478	Combat Drone	Light Mutated Drone	
+I	60479	Combat Drone	Medium Mutated Drone	
+I	2444	Combat Drone	Ogre I	
+I	2446	Combat Drone	Ogre II	
+I	2193	Combat Drone	Praetor I	
+I	2195	Combat Drone	Praetor II	
+I	31892	Combat Drone	Republic Fleet Berserker	
+I	31894	Combat Drone	Republic Fleet Bouncer	
+I	31890	Combat Drone	Republic Fleet Valkyrie	
+I	31888	Combat Drone	Republic Fleet Warrior	
+I	60481	Combat Drone	Sentry Mutated Drone	
+I	15510	Combat Drone	Valkyrie I	
+I	21640	Combat Drone	Valkyrie II	
+I	15508	Combat Drone	Vespa I	
+I	21638	Combat Drone	Vespa II	
+I	23559	Combat Drone	Warden I	
+I	28209	Combat Drone	Warden II	
+I	2486	Combat Drone	Warrior I	
+I	2488	Combat Drone	Warrior II	
+I	1201	Combat Drone	Wasp I	
+I	2436	Combat Drone	Wasp II	
+I	42526	Command Burst	Armor Command Burst I	
+I	43552	Command Burst	Armor Command Burst II	
+I	89608	Command Burst	Expedition Command Burst I	
+I	89615	Command Burst	Expedition Command Burst II	
+I	42527	Command Burst	Information Command Burst I	
+I	43554	Command Burst	Information Command Burst II	
+I	42528	Command Burst	Mining Foreman Burst I	
+I	43551	Command Burst	Mining Foreman Burst II	
+I	92455	Command Burst	Presidential Information Command Burst	
+I	92456	Command Burst	Presidential Mining Foreman Burst	
+I	92458	Command Burst	Presidential Skirmish Command Burst	
+I	42529	Command Burst	Shield Command Burst I	
+I	43555	Command Burst	Shield Command Burst II	
+I	89616	Command Burst	Sisters Expedition Command Burst	
+I	42530	Command Burst	Skirmish Command Burst I	
+I	43556	Command Burst	Skirmish Command Burst II	
+I	88263	Command Burst	‘Tyrannos’ Armor Command Burst	
+I	88261	Command Burst	‘Vigilant’ Shield Command Burst	
+I	28646	Cynosural Field Generator	Covert Cynosural Field Generator I	
+I	21096	Cynosural Field Generator	Cynosural Field Generator I	
+I	52694	Cynosural Field Generator	Industrial Cynosural Field Generator	
+I	521	Damage Control	'Basic' Damage Control	
+I	23418	Damage Control	'Radical' Damage Control	
+I	52230	Damage Control	Abyssal Assault Damage Control	
+I	52227	Damage Control	Abyssal Damage Control	
+I	84961	Damage Control	Asine's Modified Assault Damage Control	
+I	47254	Damage Control	Assault Damage Control I	
+I	47257	Damage Control	Assault Damage Control II	
+I	95414	Damage Control	Breach Control	
+I	41203	Damage Control	Brynn's Modified Damage Control	
+I	40714	Damage Control	Capital Emergency Hull Energizer I	
+I	40717	Damage Control	Capital Emergency Hull Energizer II	
+I	40715	Damage Control	Capital Implacable Compact Emergency Hull Energizer	
+I	40716	Damage Control	Capital Indefatigable Enduring Emergency Hull Energizer	
+I	30839	Damage Control	Civilian Damage Control	
+I	41210	Damage Control	Cormack's Modified Damage Control	
+I	2046	Damage Control	Damage Control I	
+I	2048	Damage Control	Damage Control II	
+I	47255	Damage Control	EFFA Compact Assault Damage Control	
+I	47256	Damage Control	FFR Enduring Assault Damage Control	
+I	5839	Damage Control	IFFA Compact Damage Control	
+I	41202	Damage Control	Sentient Damage Control	
+I	41207	Damage Control	Setele's Modified Damage Control	
+I	47258	Damage Control	Shadow Serpentis Assault Damage Control	
+I	41200	Damage Control	Shadow Serpentis Damage Control	
+I	40718	Damage Control	Sisters Capital Emergency Hull Energizer	
+I	41201	Damage Control	Syndicate Damage Control	
+I	41205	Damage Control	Tuvan's Modified Damage Control	
+I	41204	Damage Control	Unit D-34343's Modified Damage Control	
+I	41206	Damage Control	Unit F-435454's Modified Damage Control	
+I	41208	Damage Control	Unit P-343554's Modified Damage Control	
+I	41211	Damage Control	Unit W-634's Modified Damage Control	
+I	20575	ECM	'Gambler' Ladar ECM	
+I	20579	ECM	'Heist' Radar ECM	
+I	20573	ECM	'Marshall' Magnetometric ECM	
+I	20577	ECM	'Plunderer' Gravimetric ECM	
+I	19925	ECM	Aergia Compact Magnetometric ECM	
+I	19946	ECM	BZ-5 Scoped Gravimetric ECM	
+I	19944	ECM	CZ-4 Compact Gravimetric ECM	
+I	19931	ECM	Compulsive Scoped Multispectral ECM	
+I	20199	ECM	Dread Guristas Multispectral ECM	
+I	19939	ECM	Enfeebling Scoped Ladar ECM	
+I	20207	ECM	Estamel's Modified Multispectral ECM	
+I	19942	ECM	FZ-3a Enduring Gravimetric ECM	
+I	19948	ECM	Gloom Enduring Radar ECM	
+I	1955	ECM	Gravimetric ECM I	
+I	2571	ECM	Gravimetric ECM II	
+I	19937	ECM	Halting Compact Ladar ECM	
+I	19927	ECM	Hypnos Scoped Magnetometric ECM	
+I	19929	ECM	Induced Compact Multispectral ECM	
+I	9521	ECM	Initiated Enduring Multispectral ECM	
+I	20201	ECM	Kaikka's Modified Multispectral ECM	
+I	1958	ECM	Ladar ECM I	
+I	2559	ECM	Ladar ECM II	
+I	19935	ECM	Languid Enduring Ladar ECM	
+I	28735	ECM	Legion Gravimetric ECM	
+I	28733	ECM	Legion Ladar ECM	
+I	28729	ECM	Legion Magnetometric ECM	
+I	28731	ECM	Legion Multispectral ECM	
+I	28737	ECM	Legion Radar ECM	
+I	1948	ECM	Magnetometric ECM I	
+I	2563	ECM	Magnetometric ECM II	
+I	19923	ECM	Morpheus Enduring Magnetometric ECM	
+I	1957	ECM	Multispectral ECM I	
+I	2567	ECM	Multispectral ECM II	
+I	85005	ECM	Panola's Modified Gravimetric ECM	
+I	85002	ECM	Panola's Modified Ladar ECM	
+I	85004	ECM	Panola's Modified Magnetometric ECM	
+I	85003	ECM	Panola's Modified Radar ECM	
+I	1956	ECM	Radar ECM I	
+I	2575	ECM	Radar ECM II	
+I	19950	ECM	Shade Compact Radar ECM	
+I	20203	ECM	Thon's Modified Multispectral ECM	
+I	19952	ECM	Umbra Scoped Radar ECM	
+I	20205	ECM	Vepas' Modified Multispectral ECM	
+I	14842	Energy Neutralizer	Ahremen's Modified Heavy Energy Neutralizer	
+I	15798	Energy Neutralizer	Ammatar Navy Heavy Energy Neutralizer	
+I	15796	Energy Neutralizer	Ammatar Navy Medium Energy Neutralizer	
+I	15794	Energy Neutralizer	Ammatar Navy Small Energy Neutralizer	
+I	14832	Energy Neutralizer	Brokara's Modified Heavy Energy Neutralizer	
+I	56312	Energy Neutralizer	Capital Abyssal Energy Neutralizer	
+I	40659	Energy Neutralizer	Capital Energy Neutralizer I	
+I	40662	Energy Neutralizer	Capital Energy Neutralizer II	
+I	40660	Energy Neutralizer	Capital Gremlin Compact Energy Neutralizer	
+I	40661	Energy Neutralizer	Capital Infectious Scoped Energy Neutralizer	
+I	14844	Energy Neutralizer	Chelm's Modified Heavy Energy Neutralizer	
+I	37624	Energy Neutralizer	Corpii A-Type Small Energy Neutralizer	
+I	37623	Energy Neutralizer	Corpii B-Type Small Energy Neutralizer	
+I	37622	Energy Neutralizer	Corpii C-Type Small Energy Neutralizer	
+I	37627	Energy Neutralizer	Corpum A-Type Medium Energy Neutralizer	
+I	37626	Energy Neutralizer	Corpum B-Type Medium Energy Neutralizer	
+I	37625	Energy Neutralizer	Corpum C-Type Medium Energy Neutralizer	
+I	37630	Energy Neutralizer	Corpus A-Type Heavy Energy Neutralizer	
+I	37629	Energy Neutralizer	Corpus B-Type Heavy Energy Neutralizer	
+I	37628	Energy Neutralizer	Corpus C-Type Heavy Energy Neutralizer	
+I	37631	Energy Neutralizer	Corpus X-Type Heavy Energy Neutralizer	
+I	40664	Energy Neutralizer	Dark Blood Capital Energy Neutralizer	
+I	14168	Energy Neutralizer	Dark Blood Heavy Energy Neutralizer	
+I	14164	Energy Neutralizer	Dark Blood Medium Energy Neutralizer	
+I	14160	Energy Neutralizer	Dark Blood Small Energy Neutralizer	
+I	14846	Energy Neutralizer	Draclira's Modified Heavy Energy Neutralizer	
+I	23819	Energy Neutralizer	Heavy 'Moat' Energy Neutralizer	
+I	47832	Energy Neutralizer	Heavy Abyssal Energy Neutralizer	
+I	12269	Energy Neutralizer	Heavy Energy Neutralizer I	
+I	12271	Energy Neutralizer	Heavy Energy Neutralizer II	
+I	16475	Energy Neutralizer	Heavy Gremlin Compact Energy Neutralizer	
+I	16477	Energy Neutralizer	Heavy Infectious Scoped Energy Neutralizer	
+I	97711	Energy Neutralizer	Horm's Capital Energy Neutralizer	
+I	15804	Energy Neutralizer	Imperial Navy Heavy Energy Neutralizer	
+I	15802	Energy Neutralizer	Imperial Navy Medium Energy Neutralizer	
+I	15800	Energy Neutralizer	Imperial Navy Small Energy Neutralizer	
+I	84991	Energy Neutralizer	Makra's Modified Small Energy Neutralizer	
+I	23817	Energy Neutralizer	Medium 'Ditch' Energy Neutralizer	
+I	47828	Energy Neutralizer	Medium Abyssal Energy Neutralizer	
+I	12265	Energy Neutralizer	Medium Energy Neutralizer I	
+I	12267	Energy Neutralizer	Medium Energy Neutralizer II	
+I	16467	Energy Neutralizer	Medium Gremlin Compact Energy Neutralizer	
+I	16469	Energy Neutralizer	Medium Infectious Scoped Energy Neutralizer	
+I	14838	Energy Neutralizer	Raysere's Modified Heavy Energy Neutralizer	
+I	84992	Energy Neutralizer	Ryhad's Modified Medium Energy Neutralizer	
+I	14836	Energy Neutralizer	Selynne's Modified Heavy Energy Neutralizer	
+I	23815	Energy Neutralizer	Small 'Caltrop' Energy Neutralizer	
+I	47824	Energy Neutralizer	Small Abyssal Energy Neutralizer	
+I	533	Energy Neutralizer	Small Energy Neutralizer I	
+I	13003	Energy Neutralizer	Small Energy Neutralizer II	
+I	4477	Energy Neutralizer	Small Gremlin Compact Energy Neutralizer	
+I	4471	Energy Neutralizer	Small Infectious Scoped Energy Neutralizer	
+I	14834	Energy Neutralizer	Tairei's Modified Heavy Energy Neutralizer	
+I	40663	Energy Neutralizer	True Sansha Capital Energy Neutralizer	
+I	14170	Energy Neutralizer	True Sansha Heavy Energy Neutralizer	
+I	14166	Energy Neutralizer	True Sansha Medium Energy Neutralizer	
+I	14162	Energy Neutralizer	True Sansha Small Energy Neutralizer	
+I	14840	Energy Neutralizer	Vizan's Modified Heavy Energy Neutralizer	
+I	23659	Energy Neutralizer Drone	Acolyte EV-300	
+I	23702	Energy Neutralizer Drone	Infiltrator EV-600	
+I	22572	Energy Neutralizer Drone	Praetor EV-900	
+I	14826	Energy Nosferatu	Ahremen's Modified Heavy Energy Nosferatu	
+I	15879	Energy Nosferatu	Ammatar Navy Heavy Energy Nosferatu	
+I	15877	Energy Nosferatu	Ammatar Navy Medium Energy Nosferatu	
+I	15875	Energy Nosferatu	Ammatar Navy Small Energy Nosferatu	
+I	14816	Energy Nosferatu	Brokara's Modified Heavy Energy Nosferatu	
+I	56311	Energy Nosferatu	Capital Abyssal Energy Nosferatu	
+I	40665	Energy Nosferatu	Capital Energy Nosferatu I	
+I	40668	Energy Nosferatu	Capital Energy Nosferatu II	
+I	40666	Energy Nosferatu	Capital Ghoul Compact Energy Nosferatu	
+I	40667	Energy Nosferatu	Capital Knave Scoped Energy Nosferatu	
+I	14828	Energy Nosferatu	Chelm's Modified Heavy Energy Nosferatu	
+I	19105	Energy Nosferatu	Corpii A-Type Small Energy Nosferatu	
+I	19103	Energy Nosferatu	Corpii B-Type Small Energy Nosferatu	
+I	19101	Energy Nosferatu	Corpii C-Type Small Energy Nosferatu	
+I	19111	Energy Nosferatu	Corpum A-Type Medium Energy Nosferatu	
+I	19109	Energy Nosferatu	Corpum B-Type Medium Energy Nosferatu	
+I	19107	Energy Nosferatu	Corpum C-Type Medium Energy Nosferatu	
+I	19117	Energy Nosferatu	Corpus A-Type Heavy Energy Nosferatu	
+I	19115	Energy Nosferatu	Corpus B-Type Heavy Energy Nosferatu	
+I	19113	Energy Nosferatu	Corpus C-Type Heavy Energy Nosferatu	
+I	19119	Energy Nosferatu	Corpus X-Type Heavy Energy Nosferatu	
+I	40670	Energy Nosferatu	Dark Blood Capital Energy Nosferatu	
+I	14152	Energy Nosferatu	Dark Blood Heavy Energy Nosferatu	
+I	14156	Energy Nosferatu	Dark Blood Medium Energy Nosferatu	
+I	14148	Energy Nosferatu	Dark Blood Small Energy Nosferatu	
+I	14830	Energy Nosferatu	Draclira's Modified Heavy Energy Nosferatu	
+I	23829	Energy Nosferatu	Heavy 'Vrykolakas' Energy Nosferatu	
+I	48427	Energy Nosferatu	Heavy Abyssal Energy Nosferatu	
+I	12261	Energy Nosferatu	Heavy Energy Nosferatu I	
+I	12263	Energy Nosferatu	Heavy Energy Nosferatu II	
+I	16497	Energy Nosferatu	Heavy Ghoul Compact Energy Nosferatu	
+I	16499	Energy Nosferatu	Heavy Knave Scoped Energy Nosferatu	
+I	15885	Energy Nosferatu	Imperial Navy Heavy Energy Nosferatu	
+I	15883	Energy Nosferatu	Imperial Navy Medium Energy Nosferatu	
+I	15881	Energy Nosferatu	Imperial Navy Small Energy Nosferatu	
+I	84989	Energy Nosferatu	Makra's Modified Small Energy Nosferatu	
+I	23824	Energy Nosferatu	Medium 'Strigoi' Energy Nosferatu	
+I	48423	Energy Nosferatu	Medium Abyssal Energy Nosferatu	
+I	12257	Energy Nosferatu	Medium Energy Nosferatu I	
+I	12259	Energy Nosferatu	Medium Energy Nosferatu II	
+I	16505	Energy Nosferatu	Medium Ghoul Compact Energy Nosferatu	
+I	16507	Energy Nosferatu	Medium Knave Scoped Energy Nosferatu	
+I	84741	Energy Nosferatu	Megaera's Modified Medium Energy Nosferatu	
+I	14822	Energy Nosferatu	Raysere's Modified Heavy Energy Nosferatu	
+I	84993	Energy Nosferatu	Ryhad's Modified Medium Energy Nosferatu	
+I	97710	Energy Nosferatu	Sarikusa's Capital Energy Nosferatu	
+I	14820	Energy Nosferatu	Selynne's Modified Heavy Energy Nosferatu	
+I	23821	Energy Nosferatu	Small 'Upir' Energy Nosferatu	
+I	48419	Energy Nosferatu	Small Abyssal Energy Nosferatu	
+I	530	Energy Nosferatu	Small Energy Nosferatu I	
+I	13001	Energy Nosferatu	Small Energy Nosferatu II	
+I	5141	Energy Nosferatu	Small Ghoul Compact Energy Nosferatu	
+I	5137	Energy Nosferatu	Small Knave Scoped Energy Nosferatu	
+I	14818	Energy Nosferatu	Tairei's Modified Heavy Energy Nosferatu	
+I	40669	Energy Nosferatu	True Sansha Capital Energy Nosferatu	
+I	14154	Energy Nosferatu	True Sansha Heavy Energy Nosferatu	
+I	14158	Energy Nosferatu	True Sansha Medium Energy Nosferatu	
+I	14150	Energy Nosferatu	True Sansha Small Energy Nosferatu	
+I	14824	Energy Nosferatu	Vizan's Modified Heavy Energy Nosferatu	
+I	23844	Energy Weapon	'Arquebus' Heavy Beam Laser I	
+I	23850	Energy Weapon	'Ballista' Tachyon Beam Laser I	
+I	23848	Energy Weapon	'Catapult' Mega Beam Laser I	
+I	23840	Energy Weapon	'Crossbow' Focused Medium Beam Laser I	
+I	23838	Energy Weapon	'Gauntlet' Small Focused Beam Laser I	
+I	23846	Energy Weapon	'Halberd' Mega Pulse Laser I	
+I	23842	Energy Weapon	'Joust' Heavy Pulse Laser I	
+I	23836	Energy Weapon	'Longbow' Small Focused Pulse Laser I	
+I	23834	Energy Weapon	'Mace' Dual Light Beam Laser I	
+I	41117	Energy Weapon	Afocal Precise Dual Giga Beam Laser	
+I	41102	Energy Weapon	Afocal Precise Dual Giga Pulse Laser	
+I	41065	Energy Weapon	Afocal Precise Quad Mega Pulse Laser	
+I	14427	Energy Weapon	Ahremen's Modified Dual Heavy Pulse Laser	
+I	14443	Energy Weapon	Ahremen's Modified Mega Pulse Laser	
+I	15859	Energy Weapon	Ammatar Navy Dual Heavy Beam Laser	
+I	15858	Energy Weapon	Ammatar Navy Dual Heavy Pulse Laser	
+I	15857	Energy Weapon	Ammatar Navy Dual Light Beam Laser	
+I	15856	Energy Weapon	Ammatar Navy Dual Light Pulse Laser	
+I	15855	Energy Weapon	Ammatar Navy Focused Medium Beam Laser	
+I	15854	Energy Weapon	Ammatar Navy Focused Medium Pulse Laser	
+I	15853	Energy Weapon	Ammatar Navy Gatling Pulse Laser	
+I	15852	Energy Weapon	Ammatar Navy Heavy Beam Laser	
+I	15851	Energy Weapon	Ammatar Navy Heavy Pulse Laser	
+I	15848	Energy Weapon	Ammatar Navy Mega Beam Laser	
+I	15847	Energy Weapon	Ammatar Navy Mega Pulse Laser	
+I	15846	Energy Weapon	Ammatar Navy Quad Beam Laser	
+I	15850	Energy Weapon	Ammatar Navy Small Focused Beam Laser	
+I	15849	Energy Weapon	Ammatar Navy Small Focused Pulse Laser	
+I	15845	Energy Weapon	Ammatar Navy Tachyon Beam Laser	
+I	41116	Energy Weapon	Anode Scoped Dual Giga Beam Laser	
+I	41101	Energy Weapon	Anode Scoped Dual Giga Pulse Laser	
+I	41064	Energy Weapon	Anode Scoped Quad Mega Pulse Laser	
+I	14429	Energy Weapon	Brokara's Modified Dual Heavy Pulse Laser	
+I	14445	Energy Weapon	Brokara's Modified Mega Pulse Laser	
+I	3561	Energy Weapon	CONCORD Dual Giga Beam Laser	
+I	3559	Energy Weapon	CONCORD Dual Giga Pulse Laser	
+I	14419	Energy Weapon	Chelm's Modified Dual Heavy Beam Laser	
+I	14435	Energy Weapon	Chelm's Modified Mega Beam Laser	
+I	14451	Energy Weapon	Chelm's Modified Tachyon Beam Laser	
+I	41118	Energy Weapon	Dark Blood Dual Giga Beam Laser	
+I	41103	Energy Weapon	Dark Blood Dual Giga Pulse Laser	
+I	13793	Energy Weapon	Dark Blood Dual Heavy Beam Laser	
+I	13791	Energy Weapon	Dark Blood Dual Heavy Pulse Laser	
+I	13795	Energy Weapon	Dark Blood Dual Light Beam Laser	
+I	13797	Energy Weapon	Dark Blood Dual Light Pulse Laser	
+I	13799	Energy Weapon	Dark Blood Focused Medium Beam Laser	
+I	13801	Energy Weapon	Dark Blood Focused Medium Pulse Laser	
+I	13803	Energy Weapon	Dark Blood Gatling Pulse Laser	
+I	13805	Energy Weapon	Dark Blood Heavy Beam Laser	
+I	13807	Energy Weapon	Dark Blood Heavy Pulse Laser	
+I	13813	Energy Weapon	Dark Blood Mega Beam Laser	
+I	13815	Energy Weapon	Dark Blood Mega Pulse Laser	
+I	13819	Energy Weapon	Dark Blood Quad Beam Laser	
+I	41066	Energy Weapon	Dark Blood Quad Mega Pulse Laser	
+I	13809	Energy Weapon	Dark Blood Small Focused Beam Laser	
+I	13811	Energy Weapon	Dark Blood Small Focused Pulse Laser	
+I	13817	Energy Weapon	Dark Blood Tachyon Beam Laser	
+I	14423	Energy Weapon	Draclira's Modified Dual Heavy Beam Laser	
+I	14439	Energy Weapon	Draclira's Modified Mega Beam Laser	
+I	14455	Energy Weapon	Draclira's Modified Tachyon Beam Laser	
+I	7045	Energy Weapon	Dual Afocal Heavy Laser I	
+I	6633	Energy Weapon	Dual Afocal Light Laser I	
+I	5217	Energy Weapon	Dual Afocal Pulse Laser I	
+I	7049	Energy Weapon	Dual Anode Heavy Particle Stream I	
+I	6637	Energy Weapon	Dual Anode Light Particle Stream I	
+I	5221	Energy Weapon	Dual Anode Pulse Particle Stream I	
+I	20446	Energy Weapon	Dual Giga Beam Laser I	
+I	37299	Energy Weapon	Dual Giga Beam Laser II	
+I	20444	Energy Weapon	Dual Giga Pulse Laser I	
+I	37298	Energy Weapon	Dual Giga Pulse Laser II	
+I	7001	Energy Weapon	Dual Heavy Afocal Pulse Laser I	
+I	7005	Energy Weapon	Dual Heavy Anode Pulse Particle Stream I	
+I	461	Energy Weapon	Dual Heavy Beam Laser I	
+I	2985	Energy Weapon	Dual Heavy Beam Laser II	
+I	6999	Energy Weapon	Dual Heavy Modal Pulse Laser I	
+I	7003	Energy Weapon	Dual Heavy Modulated Pulse Energy Beam I	
+I	460	Energy Weapon	Dual Heavy Pulse Laser I	
+I	4147	Energy Weapon	Dual Heavy Pulse Laser II	
+I	452	Energy Weapon	Dual Light Beam Laser I	
+I	2993	Energy Weapon	Dual Light Beam Laser II	
+I	451	Energy Weapon	Dual Light Pulse Laser I	
+I	3001	Energy Weapon	Dual Light Pulse Laser II	
+I	7043	Energy Weapon	Dual Modal Heavy Laser I	
+I	6631	Energy Weapon	Dual Modal Light Laser I	
+I	5215	Energy Weapon	Dual Modal Pulse Laser I	
+I	7047	Energy Weapon	Dual Modulated Heavy Energy Beam I	
+I	6635	Energy Weapon	Dual Modulated Light Energy Beam I	
+I	5219	Energy Weapon	Dual Modulated Pulse Energy Beam I	
+I	6861	Energy Weapon	Focused Afocal Medium Laser I	
+I	6807	Energy Weapon	Focused Afocal Pulse Laser I	
+I	6865	Energy Weapon	Focused Anode Medium Particle Stream I	
+I	6811	Energy Weapon	Focused Anode Pulse Particle Stream I	
+I	457	Energy Weapon	Focused Medium Beam Laser I	
+I	3009	Energy Weapon	Focused Medium Beam Laser II	
+I	456	Energy Weapon	Focused Medium Pulse Laser I	
+I	3512	Energy Weapon	Focused Medium Pulse Laser II	
+I	6859	Energy Weapon	Focused Modal Medium Laser I	
+I	6805	Energy Weapon	Focused Modal Pulse Laser I	
+I	6863	Energy Weapon	Focused Modulated Medium Energy Beam I	
+I	6809	Energy Weapon	Focused Modulated Pulse Energy Beam I	
+I	5177	Energy Weapon	Gatling Afocal Laser I	
+I	5181	Energy Weapon	Gatling Anode Particle Stream I	
+I	5175	Energy Weapon	Gatling Modal Laser I	
+I	5179	Energy Weapon	Gatling Modulated Energy Beam I	
+I	450	Energy Weapon	Gatling Pulse Laser I	
+I	3017	Energy Weapon	Gatling Pulse Laser II	
+I	6961	Energy Weapon	Heavy Afocal Laser I	
+I	6921	Energy Weapon	Heavy Afocal Pulse Laser I	
+I	6965	Energy Weapon	Heavy Anode Particle Stream I	
+I	6925	Energy Weapon	Heavy Anode Pulse Particle Stream I	
+I	459	Energy Weapon	Heavy Beam Laser I	
+I	3025	Energy Weapon	Heavy Beam Laser II	
+I	6959	Energy Weapon	Heavy Modal Laser I	
+I	6919	Energy Weapon	Heavy Modal Pulse Laser I	
+I	6963	Energy Weapon	Heavy Modulated Energy Beam I	
+I	6923	Energy Weapon	Heavy Modulated Pulse Energy Beam I	
+I	458	Energy Weapon	Heavy Pulse Laser I	
+I	3520	Energy Weapon	Heavy Pulse Laser II	
+I	15874	Energy Weapon	Imperial Navy Dual Heavy Beam Laser	
+I	15873	Energy Weapon	Imperial Navy Dual Heavy Pulse Laser	
+I	15872	Energy Weapon	Imperial Navy Dual Light Beam Laser	
+I	15871	Energy Weapon	Imperial Navy Dual Light Pulse Laser	
+I	15870	Energy Weapon	Imperial Navy Focused Medium Beam Laser	
+I	15869	Energy Weapon	Imperial Navy Focused Medium Pulse Laser	
+I	15868	Energy Weapon	Imperial Navy Gatling Pulse Laser	
+I	15867	Energy Weapon	Imperial Navy Heavy Beam Laser	
+I	15866	Energy Weapon	Imperial Navy Heavy Pulse Laser	
+I	15863	Energy Weapon	Imperial Navy Mega Beam Laser	
+I	15862	Energy Weapon	Imperial Navy Mega Pulse Laser	
+I	15861	Energy Weapon	Imperial Navy Quad Beam Laser	
+I	15865	Energy Weapon	Imperial Navy Small Focused Beam Laser	
+I	15864	Energy Weapon	Imperial Navy Small Focused Pulse Laser	
+I	15860	Energy Weapon	Imperial Navy Tachyon Beam Laser	
+I	88348	Energy Weapon	Lux Ballistra	
+I	34580	Energy Weapon	Lux Kontos	
+I	88349	Energy Weapon	Lux Kopis	
+I	47446	Energy Weapon	Lux Xiphos	
+I	85012	Energy Weapon	Makra's Modified Small Focused Pulse Laser	
+I	7125	Energy Weapon	Mega Afocal Laser I	
+I	7085	Energy Weapon	Mega Afocal Pulse Laser I	
+I	7131	Energy Weapon	Mega Anode Particle Stream I	
+I	7089	Energy Weapon	Mega Anode Pulse Particle Stream I	
+I	463	Energy Weapon	Mega Beam Laser I	
+I	3049	Energy Weapon	Mega Beam Laser II	
+I	7123	Energy Weapon	Mega Modal Laser I	
+I	7083	Energy Weapon	Mega Modal Pulse Laser I	
+I	7127	Energy Weapon	Mega Modulated Energy Beam I	
+I	7087	Energy Weapon	Mega Modulated Pulse Energy Beam I	
+I	462	Energy Weapon	Mega Pulse Laser I	
+I	3057	Energy Weapon	Mega Pulse Laser II	
+I	41115	Energy Weapon	Modal Enduring Dual Giga Beam Laser	
+I	41100	Energy Weapon	Modal Enduring Dual Giga Pulse Laser	
+I	41063	Energy Weapon	Modal Enduring Quad Mega Pulse Laser	
+I	41114	Energy Weapon	Modulated Compact Dual Giga Beam Laser	
+I	41099	Energy Weapon	Modulated Compact Dual Giga Pulse Laser	
+I	37297	Energy Weapon	Modulated Compact Quad Mega Pulse Laser	
+I	85015	Energy Weapon	Nija's Modified Heavy Pulse Laser	
+I	34274	Energy Weapon	Polarized Heavy Pulse Laser	
+I	34276	Energy Weapon	Polarized Mega Pulse Laser	
+I	34272	Energy Weapon	Polarized Small Focused Pulse Laser	
+I	6759	Energy Weapon	Quad Afocal Light Laser I	
+I	6763	Energy Weapon	Quad Anode Light Particle Stream I	
+I	455	Energy Weapon	Quad Light Beam Laser I	
+I	3285	Energy Weapon	Quad Light Beam Laser II	
+I	37290	Energy Weapon	Quad Mega Pulse Laser I	
+I	37296	Energy Weapon	Quad Mega Pulse Laser II	
+I	6757	Energy Weapon	Quad Modal Light Laser I	
+I	6761	Energy Weapon	Quad Modulated Light Energy Beam I	
+I	14421	Energy Weapon	Raysere's Modified Dual Heavy Beam Laser	
+I	14437	Energy Weapon	Raysere's Modified Mega Beam Laser	
+I	14453	Energy Weapon	Raysere's Modified Tachyon Beam Laser	
+I	85014	Energy Weapon	Ryhad's Modified Heavy Pulse Laser	
+I	14417	Energy Weapon	Selynne's Modified Dual Heavy Beam Laser	
+I	14433	Energy Weapon	Selynne's Modified Mega Beam Laser	
+I	14449	Energy Weapon	Selynne's Modified Tachyon Beam Laser	
+I	6717	Energy Weapon	Small Focused Afocal Laser I	
+I	6673	Energy Weapon	Small Focused Afocal Pulse Laser I	
+I	6721	Energy Weapon	Small Focused Anode Particle Stream I	
+I	6677	Energy Weapon	Small Focused Anode Pulse Particle Stream I	
+I	454	Energy Weapon	Small Focused Beam Laser I	
+I	3033	Energy Weapon	Small Focused Beam Laser II	
+I	6715	Energy Weapon	Small Focused Modal Laser I	
+I	6671	Energy Weapon	Small Focused Modal Pulse Laser I	
+I	6719	Energy Weapon	Small Focused Modulated Energy Beam I	
+I	6675	Energy Weapon	Small Focused Modulated Pulse Energy Beam I	
+I	453	Energy Weapon	Small Focused Pulse Laser I	
+I	3041	Energy Weapon	Small Focused Pulse Laser II	
+I	7169	Energy Weapon	Tachyon Afocal Laser I	
+I	7173	Energy Weapon	Tachyon Anode Particle Stream I	
+I	464	Energy Weapon	Tachyon Beam Laser I	
+I	3065	Energy Weapon	Tachyon Beam Laser II	
+I	7167	Energy Weapon	Tachyon Modal Laser I	
+I	7171	Energy Weapon	Tachyon Modulated Energy Beam I	
+I	14425	Energy Weapon	Tairei's Modified Dual Heavy Pulse Laser	
+I	14441	Energy Weapon	Tairei's Modified Mega Pulse Laser	
+I	41119	Energy Weapon	True Sansha Dual Giga Beam Laser	
+I	41104	Energy Weapon	True Sansha Dual Giga Pulse Laser	
+I	13820	Energy Weapon	True Sansha Dual Heavy Beam Laser	
+I	13821	Energy Weapon	True Sansha Dual Heavy Pulse Laser	
+I	13822	Energy Weapon	True Sansha Dual Light Beam Laser	
+I	13823	Energy Weapon	True Sansha Dual Light Pulse Laser	
+I	13824	Energy Weapon	True Sansha Focused Medium Beam Laser	
+I	13825	Energy Weapon	True Sansha Focused Medium Pulse Laser	
+I	13826	Energy Weapon	True Sansha Gatling Pulse Laser	
+I	13827	Energy Weapon	True Sansha Heavy Beam Laser	
+I	13828	Energy Weapon	True Sansha Heavy Pulse Laser	
+I	13831	Energy Weapon	True Sansha Mega Beam Laser	
+I	13832	Energy Weapon	True Sansha Mega Pulse Laser	
+I	13833	Energy Weapon	True Sansha Quad Beam Laser	
+I	41067	Energy Weapon	True Sansha Quad Mega Pulse Laser	
+I	13829	Energy Weapon	True Sansha Small Focused Beam Laser	
+I	13830	Energy Weapon	True Sansha Small Focused Pulse Laser	
+I	13834	Energy Weapon	True Sansha Tachyon Beam Laser	
+I	85013	Energy Weapon	Usaras' Modified Small Focused Pulse Laser	
+I	14431	Energy Weapon	Vizan's Modified Dual Heavy Pulse Laser	
+I	14447	Energy Weapon	Vizan's Modified Mega Pulse Laser	
+I	40309	Entosis Link	Affirmative. Modified Entosis Link	
+I	34593	Entosis Link	Entosis Link I	
+I	34595	Entosis Link	Entosis Link II	
+I	40307	Entosis Link	Noir. Modified Entosis Link	
+I	40310	Entosis Link	Pandemic SPHERE Modified Entosis Link	
+I	40308	Entosis Link	Spectre Fleet's Modified Entosis Link	
+I	41515	Flex Armor Hardener	Capital Flex Armor Hardener I	
+I	41525	Flex Armor Hardener	Capital Flex Armor Hardener II	
+I	41526	Flex Armor Hardener	Dark Blood Capital Flex Armor Hardener	
+I	41527	Flex Armor Hardener	Shadow Serpentis Capital Flex Armor Hardener	
+I	41516	Flex Shield Hardener	Capital Flex Shield Hardener I	
+I	41528	Flex Shield Hardener	Capital Flex Shield Hardener II	
+I	41531	Flex Shield Hardener	Domination Capital Flex Shield Hardener	
+I	41530	Flex Shield Hardener	Dread Guristas Capital Flex Shield Hardener	
+I	41529	Flex Shield Hardener	True Sansha Capital Flex Shield Hardener	
+I	90474	Frequency Mining Laser	Abyssal Modulated Deep Core Miner	
+I	90487	Frequency Mining Laser	Abyssal Modulated Deep Core Strip Miner	
+I	90467	Frequency Mining Laser	Abyssal Modulated Strip Miner	
+I	18068	Frequency Mining Laser	Modulated Deep Core Miner II	
+I	24305	Frequency Mining Laser	Modulated Deep Core Strip Miner II	
+I	17912	Frequency Mining Laser	Modulated Strip Miner II	
+I	90593	Gas Cloud Harvesters	Abyssal Gas Cloud Harvester	
+I	60313	Gas Cloud Harvesters	Gas Cloud Harvester I	
+I	60314	Gas Cloud Harvesters	Gas Cloud Harvester II	
+I	60315	Gas Cloud Harvesters	ORE Gas Cloud Harvester	
+I	25540	Gas Cloud Scoops	'Crop' Gas Cloud Scoop	
+I	25542	Gas Cloud Scoops	'Plow' Gas Cloud Scoop	
+I	90529	Gas Cloud Scoops	Abyssal Gas Cloud Scoop	
+I	25266	Gas Cloud Scoops	Gas Cloud Scoop I	
+I	25812	Gas Cloud Scoops	Gas Cloud Scoop II	
+I	28788	Gas Cloud Scoops	Syndicate Gas Cloud Scoop	
+I	41511	Hull Repair Unit	Capital Hull Repairer I	
+I	41514	Hull Repair Unit	Capital Hull Repairer II	
+I	41512	Hull Repair Unit	Capital I-b Enduring Hull Repairer	
+I	41513	Hull Repair Unit	Capital IEF Compact Hull Repairer	
+I	5755	Hull Repair Unit	Large 'Hope' Hull Reconstructor I	
+I	21508	Hull Repair Unit	Large 'Integrative' Hull Repair Unit	
+I	5757	Hull Repair Unit	Large Automated Structural Restoration	
+I	3663	Hull Repair Unit	Large Hull Repairer I	
+I	3665	Hull Repair Unit	Large Hull Repairer II	
+I	5759	Hull Repair Unit	Large I-b Polarized Structural Regenerator	
+I	5697	Hull Repair Unit	Large Inefficient Hull Repair Unit	
+I	5719	Hull Repair Unit	Medium 'Hope' Hull Reconstructor I	
+I	21506	Hull Repair Unit	Medium 'Integrative' Hull Repair Unit	
+I	5721	Hull Repair Unit	Medium Automated Structural Restoration	
+I	3653	Hull Repair Unit	Medium Hull Repairer I	
+I	3655	Hull Repair Unit	Medium Hull Repairer II	
+I	5723	Hull Repair Unit	Medium I-b Polarized Structural Regenerator	
+I	5683	Hull Repair Unit	Medium Inefficient Hull Repair Unit	
+I	5743	Hull Repair Unit	Small 'Hope' Hull Reconstructor I	
+I	21504	Hull Repair Unit	Small 'Integrative' Hull Repair Unit	
+I	5745	Hull Repair Unit	Small Automated Structural Restoration	
+I	524	Hull Repair Unit	Small Hull Repairer I	
+I	2355	Hull Repair Unit	Small Hull Repairer II	
+I	5747	Hull Repair Unit	Small I-b Polarized Structural Regenerator	
+I	5693	Hull Repair Unit	Small Inefficient Hull Repair Unit	
+I	22899	Hybrid Weapon	'Corporate' Light Electron Blaster I	
+I	22901	Hybrid Weapon	'Dealer' Light Ion Blaster I	
+I	22913	Hybrid Weapon	'Felon' Ion Blaster Cannon I	
+I	22907	Hybrid Weapon	'Hooligan' Heavy Ion Blaster I	
+I	22909	Hybrid Weapon	'Hustler' Heavy Neutron Blaster I	
+I	22903	Hybrid Weapon	'Racket' Light Neutron Blaster I	
+I	22905	Hybrid Weapon	'Slither' Heavy Electron Blaster I	
+I	22911	Hybrid Weapon	'Swindler' Electron Blaster Cannon I	
+I	22915	Hybrid Weapon	'Underhand' Neutron Blaster Cannon I	
+I	10688	Hybrid Weapon	125mm 'Scout' Accelerator Cannon	
+I	10690	Hybrid Weapon	125mm Carbide Railgun I	
+I	10692	Hybrid Weapon	125mm Compressed Coil Gun I	
+I	10694	Hybrid Weapon	125mm Prototype Gauss Gun	
+I	10678	Hybrid Weapon	125mm Railgun I	
+I	10680	Hybrid Weapon	125mm Railgun II	
+I	20587	Hybrid Weapon	150mm 'Musket' Railgun	
+I	7289	Hybrid Weapon	150mm 'Scout' Accelerator Cannon	
+I	7291	Hybrid Weapon	150mm Carbide Railgun I	
+I	7293	Hybrid Weapon	150mm Compressed Coil Gun I	
+I	7287	Hybrid Weapon	150mm Prototype Gauss Gun	
+I	565	Hybrid Weapon	150mm Railgun I	
+I	3074	Hybrid Weapon	150mm Railgun II	
+I	14274	Hybrid Weapon	200mm 'Scout' Accelerator Cannon	
+I	14272	Hybrid Weapon	200mm Carbide Railgun I	
+I	14276	Hybrid Weapon	200mm Compressed Coil Gun I	
+I	14278	Hybrid Weapon	200mm Prototype Gauss Gun	
+I	12344	Hybrid Weapon	200mm Railgun I	
+I	12346	Hybrid Weapon	200mm Railgun II	
+I	20589	Hybrid Weapon	250mm 'Flintlock' Railgun	
+I	7369	Hybrid Weapon	250mm 'Scout' Accelerator Cannon	
+I	7371	Hybrid Weapon	250mm Carbide Railgun I	
+I	7373	Hybrid Weapon	250mm Compressed Coil Gun I	
+I	7367	Hybrid Weapon	250mm Prototype Gauss Gun	
+I	570	Hybrid Weapon	250mm Railgun I	
+I	3082	Hybrid Weapon	250mm Railgun II	
+I	14282	Hybrid Weapon	350mm 'Scout' Accelerator Cannon	
+I	14280	Hybrid Weapon	350mm Carbide Railgun I	
+I	14284	Hybrid Weapon	350mm Compressed Coil Gun I	
+I	14286	Hybrid Weapon	350mm Prototype Gauss Gun	
+I	12354	Hybrid Weapon	350mm Railgun I	
+I	12356	Hybrid Weapon	350mm Railgun II	
+I	20591	Hybrid Weapon	425mm 'Popper' Railgun	
+I	7449	Hybrid Weapon	425mm 'Scout' Accelerator Cannon	
+I	7451	Hybrid Weapon	425mm Carbide Railgun I	
+I	7453	Hybrid Weapon	425mm Compressed Coil Gun I	
+I	7447	Hybrid Weapon	425mm Prototype Gauss Gun	
+I	574	Hybrid Weapon	425mm Railgun I	
+I	3090	Hybrid Weapon	425mm Railgun II	
+I	7249	Hybrid Weapon	75mm 'Scout' Accelerator Cannon	
+I	7251	Hybrid Weapon	75mm Carbide Railgun I	
+I	7253	Hybrid Weapon	75mm Compressed Coil Gun I	
+I	561	Hybrid Weapon	75mm Gatling Rail I	
+I	3098	Hybrid Weapon	75mm Gatling Rail II	
+I	7247	Hybrid Weapon	75mm Prototype Gauss Gun	
+I	7625	Hybrid Weapon	Anode Electron Particle Cannon I	
+I	7669	Hybrid Weapon	Anode Ion Particle Cannon I	
+I	7493	Hybrid Weapon	Anode Light Electron Particle Cannon I	
+I	7541	Hybrid Weapon	Anode Light Ion Particle Cannon I	
+I	7585	Hybrid Weapon	Anode Light Neutron Particle Cannon I	
+I	7749	Hybrid Weapon	Anode Mega Electron Particle Cannon I	
+I	7833	Hybrid Weapon	Anode Mega Ion Particle Cannon I	
+I	7789	Hybrid Weapon	Anode Mega Neutron Particle Cannon I	
+I	7709	Hybrid Weapon	Anode Neutron Particle Cannon I	
+I	41128	Hybrid Weapon	Anode Scoped Ion Siege Blaster	
+I	41077	Hybrid Weapon	Anode Scoped Triple Neutron Blaster Cannon	
+I	85008	Hybrid Weapon	Asine's Modified Light Neutron Blaster	
+I	14387	Hybrid Weapon	Brynn's Modified 350mm Railgun	
+I	14397	Hybrid Weapon	Brynn's Modified 425mm Railgun	
+I	14407	Hybrid Weapon	Brynn's Modified Dual 250mm Railgun	
+I	3550	Hybrid Weapon	CONCORD Dual 1000mm Railgun	
+I	3546	Hybrid Weapon	CONCORD Ion Siege Blaster	
+I	15824	Hybrid Weapon	Caldari Navy 125mm Railgun	
+I	15823	Hybrid Weapon	Caldari Navy 150mm Railgun	
+I	15821	Hybrid Weapon	Caldari Navy 200mm Railgun	
+I	15820	Hybrid Weapon	Caldari Navy 250mm Railgun	
+I	15818	Hybrid Weapon	Caldari Navy 350mm Railgun	
+I	15817	Hybrid Weapon	Caldari Navy 425mm Railgun	
+I	15816	Hybrid Weapon	Caldari Navy 75mm Railgun	
+I	15815	Hybrid Weapon	Caldari Navy Dual 150mm Railgun	
+I	15814	Hybrid Weapon	Caldari Navy Dual 250mm Railgun	
+I	41138	Hybrid Weapon	Carbide Compact Dual 1000mm Railgun	
+I	41139	Hybrid Weapon	Compressed Enduring Dual 1000mm Railgun	
+I	14377	Hybrid Weapon	Cormack's Modified Electron Blaster Cannon	
+I	14379	Hybrid Weapon	Cormack's Modified Ion Blaster Cannon	
+I	14385	Hybrid Weapon	Cormack's Modified Neutron Blaster Cannon	
+I	13865	Hybrid Weapon	Dread Guristas 125mm Railgun	
+I	13867	Hybrid Weapon	Dread Guristas 150mm Railgun	
+I	13870	Hybrid Weapon	Dread Guristas 200mm Railgun	
+I	13873	Hybrid Weapon	Dread Guristas 250mm Railgun	
+I	13876	Hybrid Weapon	Dread Guristas 350mm Railgun	
+I	13879	Hybrid Weapon	Dread Guristas 425mm Railgun	
+I	13893	Hybrid Weapon	Dread Guristas 75mm Railgun	
+I	13881	Hybrid Weapon	Dread Guristas Dual 150mm Railgun	
+I	13883	Hybrid Weapon	Dread Guristas Dual 250mm Railgun	
+I	20448	Hybrid Weapon	Dual 1000mm Railgun I	
+I	37303	Hybrid Weapon	Dual 1000mm Railgun II	
+I	7329	Hybrid Weapon	Dual 150mm 'Scout' Accelerator Cannon	
+I	7331	Hybrid Weapon	Dual 150mm Carbide Railgun I	
+I	7333	Hybrid Weapon	Dual 150mm Compressed Coil Gun I	
+I	7327	Hybrid Weapon	Dual 150mm Prototype Gauss Gun	
+I	567	Hybrid Weapon	Dual 150mm Railgun I	
+I	3106	Hybrid Weapon	Dual 150mm Railgun II	
+I	7409	Hybrid Weapon	Dual 250mm 'Scout' Accelerator Cannon	
+I	7411	Hybrid Weapon	Dual 250mm Carbide Railgun I	
+I	7413	Hybrid Weapon	Dual 250mm Compressed Coil Gun I	
+I	7407	Hybrid Weapon	Dual 250mm Prototype Gauss Gun	
+I	572	Hybrid Weapon	Dual 250mm Railgun I	
+I	3114	Hybrid Weapon	Dual 250mm Railgun II	
+I	571	Hybrid Weapon	Electron Blaster Cannon I	
+I	3122	Hybrid Weapon	Electron Blaster Cannon II	
+I	14395	Hybrid Weapon	Estamel's Modified 350mm Railgun	
+I	14405	Hybrid Weapon	Estamel's Modified 425mm Railgun	
+I	14415	Hybrid Weapon	Estamel's Modified Dual 250mm Railgun	
+I	15844	Hybrid Weapon	Federation Navy 125mm Railgun	
+I	15843	Hybrid Weapon	Federation Navy 150mm Railgun	
+I	15841	Hybrid Weapon	Federation Navy 200mm Railgun	
+I	15840	Hybrid Weapon	Federation Navy 250mm Railgun	
+I	15838	Hybrid Weapon	Federation Navy 350mm Railgun	
+I	15837	Hybrid Weapon	Federation Navy 425mm Railgun	
+I	15836	Hybrid Weapon	Federation Navy 75mm Railgun	
+I	15835	Hybrid Weapon	Federation Navy Dual 150mm Railgun	
+I	15834	Hybrid Weapon	Federation Navy Dual 250mm Railgun	
+I	15833	Hybrid Weapon	Federation Navy Electron Blaster Cannon	
+I	15832	Hybrid Weapon	Federation Navy Heavy Electron Blaster	
+I	15831	Hybrid Weapon	Federation Navy Heavy Ion Blaster	
+I	15830	Hybrid Weapon	Federation Navy Heavy Neutron Blaster	
+I	15829	Hybrid Weapon	Federation Navy Ion Blaster Cannon	
+I	15828	Hybrid Weapon	Federation Navy Light Electron Blaster	
+I	15827	Hybrid Weapon	Federation Navy Light Ion Blaster	
+I	15826	Hybrid Weapon	Federation Navy Light Neutron Blaster	
+I	15825	Hybrid Weapon	Federation Navy Neutron Blaster Cannon	
+I	85009	Hybrid Weapon	Gara's Modified Heavy Neutron Blaster	
+I	566	Hybrid Weapon	Heavy Electron Blaster I	
+I	3130	Hybrid Weapon	Heavy Electron Blaster II	
+I	569	Hybrid Weapon	Heavy Ion Blaster I	
+I	3138	Hybrid Weapon	Heavy Ion Blaster II	
+I	568	Hybrid Weapon	Heavy Neutron Blaster I	
+I	3146	Hybrid Weapon	Heavy Neutron Blaster II	
+I	575	Hybrid Weapon	Ion Blaster Cannon I	
+I	3154	Hybrid Weapon	Ion Blaster Cannon II	
+I	20450	Hybrid Weapon	Ion Siege Blaster I	
+I	37302	Hybrid Weapon	Ion Siege Blaster II	
+I	14391	Hybrid Weapon	Kaikka's Modified 350mm Railgun	
+I	14401	Hybrid Weapon	Kaikka's Modified 425mm Railgun	
+I	14411	Hybrid Weapon	Kaikka's Modified Dual 250mm Railgun	
+I	562	Hybrid Weapon	Light Electron Blaster I	
+I	3162	Hybrid Weapon	Light Electron Blaster II	
+I	563	Hybrid Weapon	Light Ion Blaster I	
+I	3170	Hybrid Weapon	Light Ion Blaster II	
+I	564	Hybrid Weapon	Light Neutron Blaster I	
+I	3178	Hybrid Weapon	Light Neutron Blaster II	
+I	7745	Hybrid Weapon	Limited Electron Blaster Cannon I	
+I	7621	Hybrid Weapon	Limited Electron Blaster I	
+I	7665	Hybrid Weapon	Limited Ion Blaster I	
+I	7489	Hybrid Weapon	Limited Light Electron Blaster I	
+I	7537	Hybrid Weapon	Limited Light Ion Blaster I	
+I	7581	Hybrid Weapon	Limited Light Neutron Blaster I	
+I	7829	Hybrid Weapon	Limited Mega Ion Blaster I	
+I	7785	Hybrid Weapon	Limited Mega Neutron Blaster I	
+I	7705	Hybrid Weapon	Limited Neutron Blaster I	
+I	41129	Hybrid Weapon	Limited Precise Ion Siege Blaster	
+I	41078	Hybrid Weapon	Limited Precise Triple Neutron Blaster Cannon	
+I	7619	Hybrid Weapon	Modal Electron Particle Accelerator I	
+I	41127	Hybrid Weapon	Modal Enduring Ion Siege Blaster	
+I	41076	Hybrid Weapon	Modal Enduring Triple Neutron Blaster Cannon	
+I	7663	Hybrid Weapon	Modal Ion Particle Accelerator I	
+I	7487	Hybrid Weapon	Modal Light Electron Particle Accelerator I	
+I	7535	Hybrid Weapon	Modal Light Ion Particle Accelerator I	
+I	7579	Hybrid Weapon	Modal Light Neutron Particle Accelerator I	
+I	7743	Hybrid Weapon	Modal Mega Electron Particle Accelerator I	
+I	7827	Hybrid Weapon	Modal Mega Ion Particle Accelerator I	
+I	7783	Hybrid Weapon	Modal Mega Neutron Particle Accelerator I	
+I	7703	Hybrid Weapon	Modal Neutron Particle Accelerator I	
+I	573	Hybrid Weapon	Neutron Blaster Cannon I	
+I	3186	Hybrid Weapon	Neutron Blaster Cannon II	
+I	34280	Hybrid Weapon	Polarized Heavy Neutron Blaster	
+I	34278	Hybrid Weapon	Polarized Light Neutron Blaster	
+I	34282	Hybrid Weapon	Polarized Neutron Blaster Cannon	
+I	41141	Hybrid Weapon	Prototype Precise Dual 1000mm Railgun	
+I	41126	Hybrid Weapon	Regulated Compact Ion Siege Blaster	
+I	37301	Hybrid Weapon	Regulated Compact Triple Neutron Blaster Cannon	
+I	7623	Hybrid Weapon	Regulated Electron Phase Cannon I	
+I	7667	Hybrid Weapon	Regulated Ion Phase Cannon I	
+I	7491	Hybrid Weapon	Regulated Light Electron Phase Cannon I	
+I	7539	Hybrid Weapon	Regulated Light Ion Phase Cannon I	
+I	7583	Hybrid Weapon	Regulated Light Neutron Phase Cannon I	
+I	7747	Hybrid Weapon	Regulated Mega Electron Phase Cannon I	
+I	7831	Hybrid Weapon	Regulated Mega Ion Phase Cannon I	
+I	7787	Hybrid Weapon	Regulated Mega Neutron Phase Cannon I	
+I	7707	Hybrid Weapon	Regulated Neutron Phase Cannon I	
+I	41140	Hybrid Weapon	Scout Scoped Dual 1000mm Railgun	
+I	14389	Hybrid Weapon	Setele's Modified 350mm Railgun	
+I	14399	Hybrid Weapon	Setele's Modified 425mm Railgun	
+I	14409	Hybrid Weapon	Setele's Modified Dual 250mm Railgun	
+I	13864	Hybrid Weapon	Shadow Serpentis 125mm Railgun	
+I	13866	Hybrid Weapon	Shadow Serpentis 150mm Railgun	
+I	13868	Hybrid Weapon	Shadow Serpentis 200mm Railgun	
+I	13872	Hybrid Weapon	Shadow Serpentis 250mm Railgun	
+I	13874	Hybrid Weapon	Shadow Serpentis 350mm Railgun	
+I	13878	Hybrid Weapon	Shadow Serpentis 425mm Railgun	
+I	13894	Hybrid Weapon	Shadow Serpentis 75mm Railgun	
+I	41142	Hybrid Weapon	Shadow Serpentis Dual 1000mm Railgun	
+I	13880	Hybrid Weapon	Shadow Serpentis Dual 150mm Railgun	
+I	13882	Hybrid Weapon	Shadow Serpentis Dual 250mm Railgun	
+I	13889	Hybrid Weapon	Shadow Serpentis Electron Blaster Cannon	
+I	13884	Hybrid Weapon	Shadow Serpentis Heavy Electron Blaster	
+I	13885	Hybrid Weapon	Shadow Serpentis Heavy Ion Blaster	
+I	13892	Hybrid Weapon	Shadow Serpentis Heavy Neutron Blaster	
+I	13890	Hybrid Weapon	Shadow Serpentis Ion Blaster Cannon	
+I	41130	Hybrid Weapon	Shadow Serpentis Ion Siege Blaster	
+I	13886	Hybrid Weapon	Shadow Serpentis Light Electron Blaster	
+I	13887	Hybrid Weapon	Shadow Serpentis Light Ion Blaster	
+I	13888	Hybrid Weapon	Shadow Serpentis Light Neutron Blaster	
+I	13891	Hybrid Weapon	Shadow Serpentis Neutron Blaster Cannon	
+I	41079	Hybrid Weapon	Shadow Serpentis Triple Neutron Blaster Cannon	
+I	37291	Hybrid Weapon	Triple Neutron Blaster Cannon I	
+I	37300	Hybrid Weapon	Triple Neutron Blaster Cannon II	
+I	14375	Hybrid Weapon	Tuvan's Modified Electron Blaster Cannon	
+I	14381	Hybrid Weapon	Tuvan's Modified Ion Blaster Cannon	
+I	14383	Hybrid Weapon	Tuvan's Modified Neutron Blaster Cannon	
+I	14393	Hybrid Weapon	Vepas' Modified 350mm Railgun	
+I	14403	Hybrid Weapon	Vepas' Modified 425mm Railgun	
+I	14413	Hybrid Weapon	Vepas' Modified Dual 250mm Railgun	
+I	58966	Interdiction Nullifier	Compact Interdiction Nullifier	
+I	58971	Interdiction Nullifier	Enduring Interdiction Nullifier	
+I	58919	Interdiction Nullifier	Interdiction Nullifier I	
+I	58972	Interdiction Nullifier	Interdiction Nullifier II	
+I	23523	Logistic Drone	Heavy Armor Maintenance Bot I	
+I	28197	Logistic Drone	Heavy Armor Maintenance Bot II	
+I	33671	Logistic Drone	Heavy Hull Maintenance Bot I	
+I	33708	Logistic Drone	Heavy Hull Maintenance Bot II	
+I	22765	Logistic Drone	Heavy Shield Maintenance Bot I	
+I	28199	Logistic Drone	Heavy Shield Maintenance Bot II	
+I	23711	Logistic Drone	Light Armor Maintenance Bot I	
+I	28201	Logistic Drone	Light Armor Maintenance Bot II	
+I	33706	Logistic Drone	Light Hull Maintenance Bot I	
+I	33712	Logistic Drone	Light Hull Maintenance Bot II	
+I	23719	Logistic Drone	Light Shield Maintenance Bot I	
+I	28203	Logistic Drone	Light Shield Maintenance Bot II	
+I	23709	Logistic Drone	Medium Armor Maintenance Bot I	
+I	28205	Logistic Drone	Medium Armor Maintenance Bot II	
+I	33704	Logistic Drone	Medium Hull Maintenance Bot I	
+I	33710	Logistic Drone	Medium Hull Maintenance Bot II	
+I	23717	Logistic Drone	Medium Shield Maintenance Bot I	
+I	28207	Logistic Drone	Medium Shield Maintenance Bot II	
+I	4383	Micro Jump Drive	Large Micro Jump Drive	
+I	33915	Micro Jump Drive	Medium Micro Jump Drive	
+I	88710	Micro Jump Drive	Xarasier Large Micro Jump Drive	
+I	88711	Micro Jump Drive	Xarasier Medium Micro Jump Drive	
+I	22921	Mining Laser	'Habitat' Miner I	
+I	22923	Mining Laser	'Wild' Miner I	
+I	90483	Mining Laser	Abyssal Deep Core Mining Laser	
+I	90502	Mining Laser	Abyssal Ice Mining Laser	
+I	90460	Mining Laser	Abyssal Mining Laser	
+I	3651	Mining Laser	Civilian Miner	
+I	12108	Mining Laser	Deep Core Mining Laser I	
+I	5239	Mining Laser	EP-S Gaussian Scoped Mining Laser	
+I	21841	Mining Laser	Gallente Mining Laser	
+I	37450	Mining Laser	Ice Mining Laser I	
+I	37451	Mining Laser	Ice Mining Laser II	
+I	483	Mining Laser	Miner I	
+I	482	Mining Laser	Miner II	
+I	28748	Mining Laser	ORE Deep Core Mining Laser	
+I	37452	Mining Laser	ORE Ice Mining Laser	
+I	28750	Mining Laser	ORE Miner	
+I	5245	Mining Laser	Particle Bore Compact Mining Laser	
+I	5233	Mining Laser	Single Diode Basic Mining Laser	
+I	35789	Missile Guidance Computer	Astro-Inertial Compact Missile Guidance Computer	
+I	94063	Missile Guidance Computer	Caldari Navy Missile Guidance Computer	
+I	35788	Missile Guidance Computer	Missile Guidance Computer I	
+I	35790	Missile Guidance Computer	Missile Guidance Computer II	
+I	94064	Missile Guidance Computer	Republic Fleet Missile Guidance Computer	
+I	27914	Missile Launcher Bomb	Bomb Launcher I	
+I	4256	Missile Launcher Bomb	Bomb Launcher II	
+I	16519	Missile Launcher Cruise	'Arbalest' Cruise Launcher I	
+I	16515	Missile Launcher Cruise	'Limos' Cruise Launcher I	
+I	16513	Missile Launcher Cruise	'Malkuth' Cruise Launcher I	
+I	20601	Missile Launcher Cruise	'Noose' Cruise Missile Launcher	
+I	16062	Missile Launcher Cruise	Caldari Navy Cruise Missile Launcher	
+I	13320	Missile Launcher Cruise	Cruise Missile Launcher I	
+I	19739	Missile Launcher Cruise	Cruise Missile Launcher II	
+I	13927	Missile Launcher Cruise	Domination Cruise Missile Launcher	
+I	13929	Missile Launcher Cruise	Dread Guristas Cruise Missile Launcher	
+I	14678	Missile Launcher Cruise	Estamel's Modified Cruise Missile Launcher	
+I	14520	Missile Launcher Cruise	Gotan's Modified Cruise Missile Launcher	
+I	14518	Missile Launcher Cruise	Hakim's Modified Cruise Missile Launcher	
+I	14672	Missile Launcher Cruise	Kaikka's Modified Cruise Missile Launcher	
+I	14516	Missile Launcher Cruise	Mizuro's Modified Cruise Missile Launcher	
+I	17485	Missile Launcher Cruise	Republic Fleet Cruise Missile Launcher	
+I	14674	Missile Launcher Cruise	Thon's Modified Cruise Missile Launcher	
+I	14522	Missile Launcher Cruise	Tobias' Modified Cruise Missile Launcher	
+I	22568	Missile Launcher Cruise	True Sansha Cruise Missile Launcher	
+I	14676	Missile Launcher Cruise	Vepas' Modified Cruise Missile Launcher	
+I	16517	Missile Launcher Cruise	XT-9000 Cruise Launcher	
+I	44102	Missile Launcher Defender	Defender Launcher I	
+I	8105	Missile Launcher Heavy	'Arbalest' Heavy Missile Launcher	
+I	8101	Missile Launcher Heavy	'Malkuth' Heavy Missile Launcher I	
+I	20599	Missile Launcher Heavy	'Undertaker' Heavy Missile Launcher	
+I	8103	Missile Launcher Heavy	Advanced 'Limos' Heavy Missile Bay I	
+I	16064	Missile Launcher Heavy	Caldari Navy Heavy Missile Launcher	
+I	13921	Missile Launcher Heavy	Domination Heavy Missile Launcher	
+I	13922	Missile Launcher Heavy	Dread Guristas Heavy Missile Launcher	
+I	501	Missile Launcher Heavy	Heavy Missile Launcher I	
+I	2410	Missile Launcher Heavy	Heavy Missile Launcher II	
+I	17487	Missile Launcher Heavy	Republic Fleet Heavy Missile Launcher	
+I	22567	Missile Launcher Heavy	True Sansha Heavy Missile Launcher	
+I	7997	Missile Launcher Heavy	XR-3200 Heavy Missile Bay	
+I	28377	Missile Launcher Heavy Assault	Caldari Navy Heavy Assault Missile Launcher	
+I	28379	Missile Launcher Heavy Assault	Domination Heavy Assault Missile Launcher	
+I	28381	Missile Launcher Heavy Assault	Dread Guristas Heavy Assault Missile Launcher	
+I	25713	Missile Launcher Heavy Assault	Experimental XT-2800 Heavy Assault Missile Launcher I	
+I	85023	Missile Launcher Heavy Assault	Hanaruwa's Modified Heavy Assault Missile Launcher	
+I	20138	Missile Launcher Heavy Assault	Heavy Assault Missile Launcher I	
+I	25715	Missile Launcher Heavy Assault	Heavy Assault Missile Launcher II	
+I	28565	Missile Launcher Heavy Assault	Khanid Navy Heavy Assault Missile Launcher	
+I	25711	Missile Launcher Heavy Assault	Limited 'Limos' Heavy Assault Missile Launcher I	
+I	34292	Missile Launcher Heavy Assault	Polarized Heavy Assault Missile Launcher	
+I	25707	Missile Launcher Heavy Assault	Prototype 'Arbalest' Heavy Assault Missile Launcher I	
+I	28375	Missile Launcher Heavy Assault	Republic Fleet Heavy Assault Missile Launcher	
+I	28383	Missile Launcher Heavy Assault	True Sansha Heavy Assault Missile Launcher	
+I	25709	Missile Launcher Heavy Assault	Upgraded 'Malkuth' Heavy Assault Missile Launcher I	
+I	20595	Missile Launcher Light	'Gallows' Light Missile Launcher	
+I	8089	Missile Launcher Light	Arbalest Compact Light Missile Launcher	
+I	16068	Missile Launcher Light	Caldari Navy Light Missile Launcher	
+I	32461	Missile Launcher Light	Civilian Light Missile Launcher	
+I	13925	Missile Launcher Light	Domination Light Missile Launcher	
+I	13926	Missile Launcher Light	Dread Guristas Light Missile Launcher	
+I	499	Missile Launcher Light	Light Missile Launcher I	
+I	2404	Missile Launcher Light	Light Missile Launcher II	
+I	17491	Missile Launcher Light	Republic Fleet Light Missile Launcher	
+I	8091	Missile Launcher Light	TE-2100 Ample Light Missile Launcher	
+I	22565	Missile Launcher Light	True Sansha Light Missile Launcher	
+I	33440	Missile Launcher Rapid Heavy	'Arbalest' Rapid Heavy Missile Launcher I	
+I	33441	Missile Launcher Rapid Heavy	'Limos' Rapid Heavy Missile Launcher I	
+I	33442	Missile Launcher Rapid Heavy	'Malkuth' Rapid Heavy Missile Launcher I	
+I	33446	Missile Launcher Rapid Heavy	Caldari Navy Rapid Heavy Missile Launcher	
+I	33452	Missile Launcher Rapid Heavy	Domination Rapid Heavy Missile Launcher	
+I	33453	Missile Launcher Rapid Heavy	Dread Guristas Rapid Heavy Missile Launcher	
+I	33454	Missile Launcher Rapid Heavy	Estamel's Modified Rapid Heavy Missile Launcher	
+I	33455	Missile Launcher Rapid Heavy	Gotan's Modified Rapid Heavy Missile Launcher	
+I	33456	Missile Launcher Rapid Heavy	Hakim's Modified Rapid Heavy Missile Launcher	
+I	33457	Missile Launcher Rapid Heavy	Kaikka's Modified Rapid Heavy Missile Launcher	
+I	33458	Missile Launcher Rapid Heavy	Mizuro's Modified Rapid Heavy Missile Launcher	
+I	33448	Missile Launcher Rapid Heavy	Rapid Heavy Missile Launcher I	
+I	33450	Missile Launcher Rapid Heavy	Rapid Heavy Missile Launcher II	
+I	33459	Missile Launcher Rapid Heavy	Republic Fleet Rapid Heavy Missile Launcher	
+I	33461	Missile Launcher Rapid Heavy	Shaqil's Modified Rapid Heavy Missile Launcher	
+I	33462	Missile Launcher Rapid Heavy	Thon's Modified Rapid Heavy Missile Launcher	
+I	33463	Missile Launcher Rapid Heavy	Tobias' Modified Rapid Heavy Missile Launcher	
+I	33464	Missile Launcher Rapid Heavy	True Sansha Rapid Heavy Missile Launcher	
+I	33465	Missile Launcher Rapid Heavy	Vepas' Modified Rapid Heavy Missile Launcher	
+I	33466	Missile Launcher Rapid Heavy	YO-5000 Rapid Heavy Missile Launcher	
+I	20597	Missile Launcher Rapid Light	'Pickaxe' Rapid Light Missile Launcher	
+I	16061	Missile Launcher Rapid Light	Caldari Navy Rapid Light Missile Launcher	
+I	13919	Missile Launcher Rapid Light	Domination Rapid Light Missile Launcher	
+I	13920	Missile Launcher Rapid Light	Dread Guristas Rapid Light Missile Launcher	
+I	8007	Missile Launcher Rapid Light	Experimental SV-2000 Rapid Light Missile Launcher	
+I	8025	Missile Launcher Rapid Light	Limited 'Limos' Rapid Light Missile Launcher	
+I	8027	Missile Launcher Rapid Light	Prototype 'Arbalest' Rapid Light Missile Launcher	
+I	1875	Missile Launcher Rapid Light	Rapid Light Missile Launcher I	
+I	1877	Missile Launcher Rapid Light	Rapid Light Missile Launcher II	
+I	17484	Missile Launcher Rapid Light	Republic Fleet Rapid Light Missile Launcher	
+I	22566	Missile Launcher Rapid Light	True Sansha Rapid Light Missile Launcher	
+I	8023	Missile Launcher Rapid Light	Upgraded 'Malkuth' Rapid Light Missile Launcher	
+I	41223	Missile Launcher Rapid Torpedo	Arbalest Compact Rapid Torpedo Launcher	
+I	37293	Missile Launcher Rapid Torpedo	Dread Guristas Rapid Torpedo Launcher	
+I	37288	Missile Launcher Rapid Torpedo	Rapid Torpedo Launcher I	
+I	37292	Missile Launcher Rapid Torpedo	Rapid Torpedo Launcher II	
+I	41224	Missile Launcher Rapid Torpedo	TE-2100 Ample Rapid Torpedo Launcher	
+I	16527	Missile Launcher Rocket	'Arbalest' Rocket Launcher I	
+I	20593	Missile Launcher Rocket	'Balefire' Rocket Launcher	
+I	16523	Missile Launcher Rocket	'Limos' Rocket Launcher I	
+I	16521	Missile Launcher Rocket	'Malkuth' Rocket Launcher I	
+I	16065	Missile Launcher Rocket	Caldari Navy Rocket Launcher	
+I	13931	Missile Launcher Rocket	Domination Rocket Launcher	
+I	13933	Missile Launcher Rocket	Dread Guristas Rocket Launcher	
+I	28511	Missile Launcher Rocket	Khanid Navy Rocket Launcher	
+I	21542	Missile Launcher Rocket	N-1 Neon Type Rocket Bay	
+I	16525	Missile Launcher Rocket	OE-5200 Rocket Launcher	
+I	85021	Missile Launcher Rocket	Panola's Modified Rocket Launcher	
+I	34290	Missile Launcher Rocket	Polarized Rocket Launcher	
+I	17488	Missile Launcher Rocket	Republic Fleet Rocket Launcher	
+I	10629	Missile Launcher Rocket	Rocket Launcher I	
+I	10631	Missile Launcher Rocket	Rocket Launcher II	
+I	22564	Missile Launcher Rocket	True Sansha Rocket Launcher	
+I	20603	Missile Launcher Torpedo	'Barrage' Torpedo Launcher	
+I	16067	Missile Launcher Torpedo	Caldari Navy Torpedo Launcher	
+I	13923	Missile Launcher Torpedo	Domination Torpedo Launcher	
+I	13924	Missile Launcher Torpedo	Dread Guristas Torpedo Launcher	
+I	14683	Missile Launcher Torpedo	Estamel's Modified Torpedo Launcher	
+I	8001	Missile Launcher Torpedo	Experimental ZW-4100 Torpedo Launcher	
+I	14526	Missile Launcher Torpedo	Gotan's Modified Torpedo Launcher	
+I	14525	Missile Launcher Torpedo	Hakim's Modified Torpedo Launcher	
+I	14680	Missile Launcher Torpedo	Kaikka's Modified Torpedo Launcher	
+I	28513	Missile Launcher Torpedo	Khanid Navy Torpedo Launcher	
+I	8115	Missile Launcher Torpedo	Limited 'Limos' Torpedo Launcher	
+I	14524	Missile Launcher Torpedo	Mizuro's Modified Torpedo Launcher	
+I	34294	Missile Launcher Torpedo	Polarized Torpedo Launcher	
+I	8117	Missile Launcher Torpedo	Prototype 'Arbalest' Torpedo Launcher	
+I	17490	Missile Launcher Torpedo	Republic Fleet Torpedo Launcher	
+I	14681	Missile Launcher Torpedo	Thon's Modified Torpedo Launcher	
+I	14527	Missile Launcher Torpedo	Tobias' Modified Torpedo Launcher	
+I	503	Missile Launcher Torpedo	Torpedo Launcher I	
+I	2420	Missile Launcher Torpedo	Torpedo Launcher II	
+I	22569	Missile Launcher Torpedo	True Sansha Torpedo Launcher	
+I	8113	Missile Launcher Torpedo	Upgraded 'Malkuth' Torpedo Launcher	
+I	14682	Missile Launcher Torpedo	Vepas' Modified Torpedo Launcher	
+I	41175	Missile Launcher XL Cruise	Arbalest Compact XL Cruise Missile Launcher	
+I	3563	Missile Launcher XL Cruise	CONCORD XL Cruise Missile Launcher	
+I	41174	Missile Launcher XL Cruise	Dread Guristas XL Cruise Missile Launcher	
+I	41176	Missile Launcher XL Cruise	TE-2100 Ample XL Cruise Missile Launcher	
+I	32444	Missile Launcher XL Cruise	XL Cruise Missile Launcher I	
+I	37295	Missile Launcher XL Cruise	XL Cruise Missile Launcher II	
+I	41180	Missile Launcher XL Torpedo	Arbalest Compact XL Torpedo Launcher	
+I	3565	Missile Launcher XL Torpedo	CONCORD XL Torpedo Launcher	
+I	41182	Missile Launcher XL Torpedo	Dread Guristas XL Torpedo Launcher	
+I	41181	Missile Launcher XL Torpedo	TE-2100 Ample XL Torpedo Launcher	
+I	20539	Missile Launcher XL Torpedo	XL Torpedo Launcher I	
+I	37294	Missile Launcher XL Torpedo	XL Torpedo Launcher II	
+I	49772	Mutadaptive Remote Armor Repairer	Heavy Mutadaptive Compact Remote Armor Repairer	
+I	49770	Mutadaptive Remote Armor Repairer	Heavy Mutadaptive Remote Armor Repairer I	
+I	49773	Mutadaptive Remote Armor Repairer	Heavy Mutadaptive Remote Armor Repairer II	
+I	49771	Mutadaptive Remote Armor Repairer	Heavy Mutadaptive Scoped Remote Armor Repairer	
+I	49774	Mutadaptive Remote Armor Repairer	Perun Heavy Mutadaptive Remote Armor Repairer	
+I	47916	Precursor Weapon	Heavy Compact Entropic Disintegrator	
+I	47273	Precursor Weapon	Heavy Entropic Disintegrator I	
+I	47918	Precursor Weapon	Heavy Entropic Disintegrator II	
+I	47917	Precursor Weapon	Heavy Scoped Entropic Disintegrator	
+I	47912	Precursor Weapon	Light Compact Entropic Disintegrator	
+I	47272	Precursor Weapon	Light Entropic Disintegrator I	
+I	47914	Precursor Weapon	Light Entropic Disintegrator II	
+I	47913	Precursor Weapon	Light Scoped Entropic Disintegrator	
+I	47920	Precursor Weapon	Supratidal Compact Entropic Disintegrator	
+I	47274	Precursor Weapon	Supratidal Entropic Disintegrator I	
+I	47922	Precursor Weapon	Supratidal Entropic Disintegrator II	
+I	47921	Precursor Weapon	Supratidal Scoped Entropic Disintegrator	
+I	52915	Precursor Weapon	Ultratidal Entropic Disintegrator I	
+I	92514	Precursor Weapon	Ultratidal Entropic Disintegrator II	
+I	47919	Precursor Weapon	Veles Heavy Entropic Disintegrator	
+I	47915	Precursor Weapon	Veles Light Entropic Disintegrator	
+I	47923	Precursor Weapon	Veles Supratidal Entropic Disintegrator	
+I	52238	Precursor Weapon	Zorya's Heavy Entropic Disintegrator	
+I	52236	Precursor Weapon	Zorya's Light Entropic Disintegrator	
+I	52240	Precursor Weapon	Zorya's Supratidal Entropic Disintegrator	
+I	97712	Precursor Weapon	Zorya's Ultratidal Entropic Disintegrator	
+I	497	Projectile Weapon	1200mm Artillery Cannon I	
+I	2865	Projectile Weapon	1200mm Artillery Cannon II	
+I	21559	Projectile Weapon	1200mm Heavy 'Jolt' Artillery I	
+I	9367	Projectile Weapon	1200mm Heavy 'Scout' Artillery I	
+I	9369	Projectile Weapon	1200mm Heavy Carbine Howitzer I	
+I	9371	Projectile Weapon	1200mm Heavy Gallium Cannon	
+I	9377	Projectile Weapon	1200mm Heavy Prototype Siege Cannon	
+I	484	Projectile Weapon	125mm Gatling AutoCannon I	
+I	2873	Projectile Weapon	125mm Gatling AutoCannon II	
+I	8759	Projectile Weapon	125mm Light 'Scout' Autocannon I	
+I	8785	Projectile Weapon	125mm Light Carbine Repeating Cannon I	
+I	8787	Projectile Weapon	125mm Light Gallium Machine Gun	
+I	8789	Projectile Weapon	125mm Light Prototype Automatic Cannon	
+I	21561	Projectile Weapon	1400mm 'Jolt' Artillery I	
+I	9491	Projectile Weapon	1400mm 'Scout' Artillery I	
+I	9493	Projectile Weapon	1400mm Carbine Howitzer I	
+I	9495	Projectile Weapon	1400mm Gallium Cannon	
+I	498	Projectile Weapon	1400mm Howitzer Artillery I	
+I	2961	Projectile Weapon	1400mm Howitzer Artillery II	
+I	9497	Projectile Weapon	1400mm Prototype Siege Cannon	
+I	8815	Projectile Weapon	150mm Light 'Scout' Autocannon I	
+I	485	Projectile Weapon	150mm Light AutoCannon I	
+I	2881	Projectile Weapon	150mm Light AutoCannon II	
+I	8817	Projectile Weapon	150mm Light Carbine Repeating Cannon I	
+I	8819	Projectile Weapon	150mm Light Gallium Machine Gun	
+I	8821	Projectile Weapon	150mm Light Prototype Automatic Cannon	
+I	486	Projectile Weapon	200mm AutoCannon I	
+I	2889	Projectile Weapon	200mm AutoCannon II	
+I	21545	Projectile Weapon	200mm Light 'Jolt' Autocannon I	
+I	8863	Projectile Weapon	200mm Light 'Scout' Autocannon I	
+I	8865	Projectile Weapon	200mm Light Carbine Repeating Cannon I	
+I	8867	Projectile Weapon	200mm Light Gallium Machine Gun	
+I	8869	Projectile Weapon	200mm Light Prototype Automatic Cannon	
+I	9127	Projectile Weapon	220mm Medium 'Scout' Autocannon I	
+I	9129	Projectile Weapon	220mm Medium Carbine Repeating Cannon I	
+I	9131	Projectile Weapon	220mm Medium Gallium Machine Gun	
+I	9133	Projectile Weapon	220mm Medium Prototype Automatic Cannon	
+I	490	Projectile Weapon	220mm Vulcan AutoCannon I	
+I	2897	Projectile Weapon	220mm Vulcan AutoCannon II	
+I	21547	Projectile Weapon	250mm Light 'Jolt' Artillery I	
+I	8903	Projectile Weapon	250mm Light 'Scout' Artillery I	
+I	487	Projectile Weapon	250mm Light Artillery Cannon I	
+I	2905	Projectile Weapon	250mm Light Artillery Cannon II	
+I	8905	Projectile Weapon	250mm Light Carbine Howitzer I	
+I	8907	Projectile Weapon	250mm Light Gallium Cannon	
+I	8909	Projectile Weapon	250mm Light Prototype Siege Cannon	
+I	21549	Projectile Weapon	280mm 'Jolt' Artillery I	
+I	9411	Projectile Weapon	280mm 'Scout' Artillery I	
+I	9413	Projectile Weapon	280mm Carbine Howitzer I	
+I	9415	Projectile Weapon	280mm Gallium Cannon	
+I	488	Projectile Weapon	280mm Howitzer Artillery I	
+I	2977	Projectile Weapon	280mm Howitzer Artillery II	
+I	9417	Projectile Weapon	280mm Prototype Siege Cannon	
+I	491	Projectile Weapon	425mm AutoCannon I	
+I	2913	Projectile Weapon	425mm AutoCannon II	
+I	21551	Projectile Weapon	425mm Medium 'Jolt' Autocannon I	
+I	9135	Projectile Weapon	425mm Medium 'Scout' Autocannon I	
+I	9137	Projectile Weapon	425mm Medium Carbine Repeating Cannon I	
+I	9139	Projectile Weapon	425mm Medium Gallium Machine Gun	
+I	9141	Projectile Weapon	425mm Medium Prototype Automatic Cannon	
+I	492	Projectile Weapon	650mm Artillery Cannon I	
+I	2921	Projectile Weapon	650mm Artillery Cannon II	
+I	21553	Projectile Weapon	650mm Medium 'Jolt' Artillery I	
+I	9207	Projectile Weapon	650mm Medium 'Scout' Artillery I	
+I	9209	Projectile Weapon	650mm Medium Carbine Howitzer I	
+I	9211	Projectile Weapon	650mm Medium Gallium Cannon	
+I	9213	Projectile Weapon	650mm Medium Prototype Siege Cannon	
+I	21555	Projectile Weapon	720mm 'Jolt' Artillery I	
+I	9451	Projectile Weapon	720mm 'Scout' Artillery I	
+I	9453	Projectile Weapon	720mm Carbine Howitzer I	
+I	9455	Projectile Weapon	720mm Gallium Cannon	
+I	493	Projectile Weapon	720mm Howitzer Artillery I	
+I	2969	Projectile Weapon	720mm Howitzer Artillery II	
+I	9457	Projectile Weapon	720mm Prototype Siege Cannon	
+I	21557	Projectile Weapon	800mm Heavy 'Jolt' Repeating Cannon I	
+I	9327	Projectile Weapon	800mm Heavy 'Scout' Repeating Cannon I	
+I	9329	Projectile Weapon	800mm Heavy Carbine Repeating Cannon I	
+I	9331	Projectile Weapon	800mm Heavy Gallium Repeating Cannon	
+I	9333	Projectile Weapon	800mm Heavy Prototype Automatic Cannon	
+I	496	Projectile Weapon	800mm Repeating Cannon I	
+I	2929	Projectile Weapon	800mm Repeating Cannon II	
+I	41080	Projectile Weapon	Ample Gallium Quad 800mm Repeating Cannon	
+I	3573	Projectile Weapon	CONCORD Hexa 2500mm Repeating Cannon	
+I	3571	Projectile Weapon	CONCORD Quad 3500mm Siege Artillery	
+I	41156	Projectile Weapon	Carbide Compact Quad 3500mm Siege Artillery	
+I	41150	Projectile Weapon	Carbine Compact Hexa 2500mm Repeating Cannon	
+I	37305	Projectile Weapon	Compact Carbine Quad 800mm Repeating Cannon	
+I	13774	Projectile Weapon	Domination 1200mm Artillery	
+I	13773	Projectile Weapon	Domination 125mm Autocannon	
+I	13775	Projectile Weapon	Domination 1400mm Howitzer Artillery	
+I	13776	Projectile Weapon	Domination 150mm Autocannon	
+I	13777	Projectile Weapon	Domination 200mm Autocannon	
+I	13778	Projectile Weapon	Domination 220mm Autocannon	
+I	13779	Projectile Weapon	Domination 250mm Artillery	
+I	13781	Projectile Weapon	Domination 280mm Howitzer Artillery	
+I	13782	Projectile Weapon	Domination 425mm Autocannon	
+I	13783	Projectile Weapon	Domination 650mm Artillery	
+I	13784	Projectile Weapon	Domination 720mm Howitzer Artillery	
+I	13785	Projectile Weapon	Domination 800mm Repeating Cannon	
+I	13786	Projectile Weapon	Domination Dual 180mm Autocannon	
+I	13787	Projectile Weapon	Domination Dual 425mm Autocannon	
+I	13788	Projectile Weapon	Domination Dual 650mm Repeating Cannon	
+I	41154	Projectile Weapon	Domination Hexa 2500mm Repeating Cannon	
+I	41160	Projectile Weapon	Domination Quad 3500mm Siege Artillery	
+I	41083	Projectile Weapon	Domination Quad 800mm Repeating Cannon	
+I	9071	Projectile Weapon	Dual 180mm 'Scout' Autocannon I	
+I	489	Projectile Weapon	Dual 180mm AutoCannon I	
+I	2937	Projectile Weapon	Dual 180mm AutoCannon II	
+I	9073	Projectile Weapon	Dual 180mm Carbine Repeating Cannon I	
+I	9091	Projectile Weapon	Dual 180mm Gallium Machine Gun	
+I	9093	Projectile Weapon	Dual 180mm Prototype Automatic Cannon	
+I	9247	Projectile Weapon	Dual 425mm 'Scout' Autocannon I	
+I	494	Projectile Weapon	Dual 425mm AutoCannon I	
+I	2945	Projectile Weapon	Dual 425mm AutoCannon II	
+I	9249	Projectile Weapon	Dual 425mm Carbine Repeating Cannon I	
+I	9251	Projectile Weapon	Dual 425mm Gallium Machine Gun	
+I	9253	Projectile Weapon	Dual 425mm Prototype Automatic Cannon	
+I	9287	Projectile Weapon	Dual 650mm 'Scout' Repeating Cannon I	
+I	9289	Projectile Weapon	Dual 650mm Carbine Repeating Cannon I	
+I	9291	Projectile Weapon	Dual 650mm Gallium Repeating Cannon	
+I	9293	Projectile Weapon	Dual 650mm Prototype Automatic Cannon	
+I	495	Projectile Weapon	Dual 650mm Repeating Cannon I	
+I	2953	Projectile Weapon	Dual 650mm Repeating Cannon II	
+I	41151	Projectile Weapon	Gallium Ample Hexa 2500mm Repeating Cannon	
+I	41157	Projectile Weapon	Gallium Ample Quad 3500mm Siege Artillery	
+I	14459	Projectile Weapon	Gotan's Modified 800mm Repeating Cannon	
+I	14471	Projectile Weapon	Gotan's Modified Dual 425mm AutoCannon	
+I	14475	Projectile Weapon	Gotan's Modified Dual 650mm Repeating Cannon	
+I	14461	Projectile Weapon	Hakim's Modified 1200mm Artillery Cannon	
+I	14465	Projectile Weapon	Hakim's Modified 1400mm Howitzer Artillery	
+I	20452	Projectile Weapon	Hexa 2500mm Repeating Cannon I	
+I	37306	Projectile Weapon	Hexa 2500mm Repeating Cannon II	
+I	14457	Projectile Weapon	Mizuro's Modified 800mm Repeating Cannon	
+I	14469	Projectile Weapon	Mizuro's Modified Dual 425mm AutoCannon	
+I	14473	Projectile Weapon	Mizuro's Modified Dual 650mm Repeating Cannon	
+I	34284	Projectile Weapon	Polarized 200mm AutoCannon	
+I	34286	Projectile Weapon	Polarized 425mm AutoCannon	
+I	34288	Projectile Weapon	Polarized 800mm Repeating Cannon	
+I	41153	Projectile Weapon	Prototype Precise Hexa 2500mm Repeating Cannon	
+I	41159	Projectile Weapon	Prototype Precise Quad 3500mm Siege Artillery	
+I	41082	Projectile Weapon	Prototype Precise Quad 800mm Repeating Cannon	
+I	20454	Projectile Weapon	Quad 3500mm Siege Artillery I	
+I	37307	Projectile Weapon	Quad 3500mm Siege Artillery II	
+I	37289	Projectile Weapon	Quad 800mm Repeating Cannon I	
+I	37304	Projectile Weapon	Quad 800mm Repeating Cannon II	
+I	85010	Projectile Weapon	Ramaku's Modified 200mm AutoCannon	
+I	16047	Projectile Weapon	Republic Fleet 1200mm Artillery	
+I	16046	Projectile Weapon	Republic Fleet 125mm Autocannon	
+I	16048	Projectile Weapon	Republic Fleet 1400mm Howitzer Artillery	
+I	16049	Projectile Weapon	Republic Fleet 150mm Autocannon	
+I	16050	Projectile Weapon	Republic Fleet 200mm Autocannon	
+I	16051	Projectile Weapon	Republic Fleet 220mm Autocannon	
+I	16052	Projectile Weapon	Republic Fleet 250mm Artillery	
+I	16053	Projectile Weapon	Republic Fleet 280mm Howitzer Artillery	
+I	16054	Projectile Weapon	Republic Fleet 425mm Autocannon	
+I	16055	Projectile Weapon	Republic Fleet 650mm Artillery	
+I	16056	Projectile Weapon	Republic Fleet 720mm Howitzer Artillery	
+I	16057	Projectile Weapon	Republic Fleet 800mm Repeating Cannon	
+I	16058	Projectile Weapon	Republic Fleet Dual 180mm Autocannon	
+I	16059	Projectile Weapon	Republic Fleet Dual 425mm Autocannon	
+I	16060	Projectile Weapon	Republic Fleet Dual 650mm Repeating Cannon	
+I	41152	Projectile Weapon	Scout Scoped Hexa 2500mm Repeating Cannon	
+I	41158	Projectile Weapon	Scout Scoped Quad 3500mm Siege Artillery	
+I	41081	Projectile Weapon	Scout Scoped Quad 800mm Repeating Cannon	
+I	85011	Projectile Weapon	Sila's Modified 425mm Autocannon	
+I	14463	Projectile Weapon	Tobias' Modified 1200mm Artillery Cannon	
+I	14467	Projectile Weapon	Tobias' Modified 1400mm Howitzer Artillery	
+I	56305	Propulsion Module	10000MN Abyssal Afterburner	
+I	41236	Propulsion Module	10000MN Afterburner I	
+I	41239	Propulsion Module	10000MN Afterburner II	
+I	41238	Propulsion Module	10000MN Monopropellant Enduring Afterburner	
+I	41237	Propulsion Module	10000MN Y-S8 Compact Afterburner	
+I	47757	Propulsion Module	100MN Abyssal Afterburner	
+I	12066	Propulsion Module	100MN Afterburner I	
+I	12068	Propulsion Module	100MN Afterburner II	
+I	21474	Propulsion Module	100MN Analog Booster Afterburner	
+I	5955	Propulsion Module	100MN Monopropellant Enduring Afterburner	
+I	35657	Propulsion Module	100MN Y-S8 Compact Afterburner	
+I	47753	Propulsion Module	10MN Abyssal Afterburner	
+I	12056	Propulsion Module	10MN Afterburner I	
+I	12058	Propulsion Module	10MN Afterburner II	
+I	21472	Propulsion Module	10MN Analog Booster Afterburner	
+I	6005	Propulsion Module	10MN Monopropellant Enduring Afterburner	
+I	35656	Propulsion Module	10MN Y-S8 Compact Afterburner	
+I	47749	Propulsion Module	1MN Abyssal Afterburner	
+I	439	Propulsion Module	1MN Afterburner I	
+I	438	Propulsion Module	1MN Afterburner II	
+I	21470	Propulsion Module	1MN Analog Booster Afterburner	
+I	21857	Propulsion Module	1MN Civilian Afterburner	
+I	6003	Propulsion Module	1MN Monopropellant Enduring Afterburner	
+I	6001	Propulsion Module	1MN Y-S8 Compact Afterburner	
+I	56306	Propulsion Module	50000MN Abyssal Microwarpdrive	
+I	41252	Propulsion Module	50000MN Cold-Gas Enduring Microwarpdrive	
+I	41249	Propulsion Module	50000MN Microwarpdrive I	
+I	41253	Propulsion Module	50000MN Microwarpdrive II	
+I	41251	Propulsion Module	50000MN Quad LiF Restrained Microwarpdrive	
+I	41250	Propulsion Module	50000MN Y-T8 Compact Microwarpdrive	
+I	47745	Propulsion Module	500MN Abyssal Microwarpdrive	
+I	5945	Propulsion Module	500MN Cold-Gas Enduring Microwarpdrive	
+I	21480	Propulsion Module	500MN Digital Booster Microwarpdrive	
+I	12054	Propulsion Module	500MN Microwarpdrive I	
+I	12084	Propulsion Module	500MN Microwarpdrive II	
+I	35662	Propulsion Module	500MN Quad LiF Restrained Microwarpdrive	
+I	35661	Propulsion Module	500MN Y-T8 Compact Microwarpdrive	
+I	47408	Propulsion Module	50MN Abyssal Microwarpdrive	
+I	5975	Propulsion Module	50MN Cold-Gas Enduring Microwarpdrive	
+I	21478	Propulsion Module	50MN Digital Booster Microwarpdrive	
+I	12052	Propulsion Module	50MN Microwarpdrive I	
+I	12076	Propulsion Module	50MN Microwarpdrive II	
+I	35660	Propulsion Module	50MN Quad LiF Restrained Microwarpdrive	
+I	35659	Propulsion Module	50MN Y-T8 Compact Microwarpdrive	
+I	47740	Propulsion Module	5MN Abyssal Microwarpdrive	
+I	5971	Propulsion Module	5MN Cold-Gas Enduring Microwarpdrive	
+I	21476	Propulsion Module	5MN Digital Booster Microwarpdrive	
+I	434	Propulsion Module	5MN Microwarpdrive I	
+I	440	Propulsion Module	5MN Microwarpdrive II	
+I	35658	Propulsion Module	5MN Quad LiF Restrained Microwarpdrive	
+I	5973	Propulsion Module	5MN Y-T8 Compact Microwarpdrive	
+I	84966	Propulsion Module	Asine's Modified 1MN Afterburner	
+I	84962	Propulsion Module	Asine's Modified 5MN Microwarpdrive	
+I	14500	Propulsion Module	Brynn's Modified 100MN Afterburner	
+I	14508	Propulsion Module	Brynn's Modified 500MN Microwarpdrive	
+I	18696	Propulsion Module	Core A-Type 100MN Afterburner	
+I	19329	Propulsion Module	Core A-Type 500MN Microwarpdrive	
+I	18690	Propulsion Module	Core B-Type 100MN Afterburner	
+I	19323	Propulsion Module	Core B-Type 500MN Microwarpdrive	
+I	18684	Propulsion Module	Core C-Type 100MN Afterburner	
+I	19317	Propulsion Module	Core C-Type 500MN Microwarpdrive	
+I	18698	Propulsion Module	Core X-Type 100MN Afterburner	
+I	19335	Propulsion Module	Core X-Type 500MN Microwarpdrive	
+I	18692	Propulsion Module	Coreli A-Type 1MN Afterburner	
+I	19325	Propulsion Module	Coreli A-Type 5MN Microwarpdrive	
+I	18686	Propulsion Module	Coreli B-Type 1MN Afterburner	
+I	19319	Propulsion Module	Coreli B-Type 5MN Microwarpdrive	
+I	18680	Propulsion Module	Coreli C-Type 1MN Afterburner	
+I	19313	Propulsion Module	Coreli C-Type 5MN Microwarpdrive	
+I	18694	Propulsion Module	Corelum A-Type 10MN Afterburner	
+I	19327	Propulsion Module	Corelum A-Type 50MN Microwarpdrive	
+I	18688	Propulsion Module	Corelum B-Type 10MN Afterburner	
+I	19321	Propulsion Module	Corelum B-Type 50MN Microwarpdrive	
+I	18682	Propulsion Module	Corelum C-Type 10MN Afterburner	
+I	19315	Propulsion Module	Corelum C-Type 50MN Microwarpdrive	
+I	14506	Propulsion Module	Cormack's Modified 100MN Afterburner	
+I	14514	Propulsion Module	Cormack's Modified 500MN Microwarpdrive	
+I	41240	Propulsion Module	Domination 10000MN Afterburner	
+I	14102	Propulsion Module	Domination 100MN Afterburner	
+I	14106	Propulsion Module	Domination 10MN Afterburner	
+I	14110	Propulsion Module	Domination 1MN Afterburner	
+I	41254	Propulsion Module	Domination 50000MN Microwarpdrive	
+I	14114	Propulsion Module	Domination 500MN Microwarpdrive	
+I	14118	Propulsion Module	Domination 50MN Microwarpdrive	
+I	14122	Propulsion Module	Domination 5MN Microwarpdrive	
+I	15770	Propulsion Module	Federation Navy 100MN Afterburner	
+I	15766	Propulsion Module	Federation Navy 10MN Afterburner	
+I	15761	Propulsion Module	Federation Navy 1MN Afterburner	
+I	15768	Propulsion Module	Federation Navy 500MN Microwarpdrive	
+I	15764	Propulsion Module	Federation Navy 50MN Microwarpdrive	
+I	15759	Propulsion Module	Federation Navy 5MN Microwarpdrive	
+I	84968	Propulsion Module	Gara's Modified 10MN Afterburner	
+I	84965	Propulsion Module	Gara's Modified 50MN Microwarpdrive	
+I	18674	Propulsion Module	Gist A-Type 100MN Afterburner	
+I	19353	Propulsion Module	Gist A-Type 500MN Microwarpdrive	
+I	18668	Propulsion Module	Gist B-Type 100MN Afterburner	
+I	19347	Propulsion Module	Gist B-Type 500MN Microwarpdrive	
+I	18662	Propulsion Module	Gist C-Type 100MN Afterburner	
+I	19341	Propulsion Module	Gist C-Type 500MN Microwarpdrive	
+I	18676	Propulsion Module	Gist X-Type 100MN Afterburner	
+I	19359	Propulsion Module	Gist X-Type 500MN Microwarpdrive	
+I	18670	Propulsion Module	Gistii A-Type 1MN Afterburner	
+I	19349	Propulsion Module	Gistii A-Type 5MN Microwarpdrive	
+I	18664	Propulsion Module	Gistii B-Type 1MN Afterburner	
+I	19343	Propulsion Module	Gistii B-Type 5MN Microwarpdrive	
+I	18658	Propulsion Module	Gistii C-Type 1MN Afterburner	
+I	19337	Propulsion Module	Gistii C-Type 5MN Microwarpdrive	
+I	18672	Propulsion Module	Gistum A-Type 10MN Afterburner	
+I	19351	Propulsion Module	Gistum A-Type 50MN Microwarpdrive	
+I	18666	Propulsion Module	Gistum B-Type 10MN Afterburner	
+I	19345	Propulsion Module	Gistum B-Type 50MN Microwarpdrive	
+I	18660	Propulsion Module	Gistum C-Type 10MN Afterburner	
+I	19339	Propulsion Module	Gistum C-Type 50MN Microwarpdrive	
+I	14488	Propulsion Module	Gotan's Modified 100MN Afterburner	
+I	14496	Propulsion Module	Gotan's Modified 500MN Microwarpdrive	
+I	14486	Propulsion Module	Hakim's Modified 100MN Afterburner	
+I	14494	Propulsion Module	Hakim's Modified 500MN Microwarpdrive	
+I	14484	Propulsion Module	Mizuro's Modified 100MN Afterburner	
+I	14492	Propulsion Module	Mizuro's Modified 500MN Microwarpdrive	
+I	85026	Propulsion Module	Nija's Modified 10MN Afterburner	
+I	84967	Propulsion Module	Ramaku's Modified 1MN Afterburner	
+I	84963	Propulsion Module	Ramaku's Modified 5MN Microwarpdrive	
+I	15757	Propulsion Module	Republic Fleet 100MN Afterburner	
+I	15753	Propulsion Module	Republic Fleet 10MN Afterburner	
+I	15749	Propulsion Module	Republic Fleet 1MN Afterburner	
+I	15755	Propulsion Module	Republic Fleet 500MN Microwarpdrive	
+I	15751	Propulsion Module	Republic Fleet 50MN Microwarpdrive	
+I	15747	Propulsion Module	Republic Fleet 5MN Microwarpdrive	
+I	14504	Propulsion Module	Setele's Modified 100MN Afterburner	
+I	14512	Propulsion Module	Setele's Modified 500MN Microwarpdrive	
+I	41241	Propulsion Module	Shadow Serpentis 10000MN Afterburner	
+I	14104	Propulsion Module	Shadow Serpentis 100MN Afterburner	
+I	14108	Propulsion Module	Shadow Serpentis 10MN Afterburner	
+I	14112	Propulsion Module	Shadow Serpentis 1MN Afterburner	
+I	41255	Propulsion Module	Shadow Serpentis 50000MN Microwarpdrive	
+I	14116	Propulsion Module	Shadow Serpentis 500MN Microwarpdrive	
+I	14120	Propulsion Module	Shadow Serpentis 50MN Microwarpdrive	
+I	14124	Propulsion Module	Shadow Serpentis 5MN Microwarpdrive	
+I	84969	Propulsion Module	Sila's Modified 10MN Afterburner	
+I	84964	Propulsion Module	Sila's Modified 50MN Microwarpdrive	
+I	14490	Propulsion Module	Tobias' Modified 100MN Afterburner	
+I	14498	Propulsion Module	Tobias' Modified 500MN Microwarpdrive	
+I	85032	Propulsion Module	True Sansha 10MN Afterburner	
+I	85031	Propulsion Module	True Sansha 1MN Afterburner	
+I	14502	Propulsion Module	Tuvan's Modified 100MN Afterburner	
+I	14510	Propulsion Module	Tuvan's Modified 500MN Microwarpdrive	
+I	85025	Propulsion Module	Usaras' Modified 1MN Afterburner	
+I	22947	Remote Armor Repairer	'Beatnik' Small Remote Armor Repairer	
+I	22949	Remote Armor Repairer	'Love' Medium Remote Armor Repairer	
+I	23416	Remote Armor Repairer	'Peace' Large Remote Armor Repairer	
+I	84985	Remote Armor Repairer	Asine's Modified Small Remote Armor Repairer	
+I	3536	Remote Armor Repairer	CONCORD Capital Remote Armor Repairer	
+I	97648	Remote Armor Repairer	Capital Abyssal Remote Armor Repairer	
+I	41464	Remote Armor Repairer	Capital Coaxial Compact Remote Armor Repairer	
+I	41463	Remote Armor Repairer	Capital I-ax Enduring Remote Armor Repairer	
+I	24569	Remote Armor Repairer	Capital Remote Armor Repairer I	
+I	41466	Remote Armor Repairer	Capital Remote Armor Repairer II	
+I	41465	Remote Armor Repairer	Capital Solace Scoped Remote Armor Repairer	
+I	19051	Remote Armor Repairer	Centii A-Type Small Remote Armor Repairer	
+I	19049	Remote Armor Repairer	Centii B-Type Small Remote Armor Repairer	
+I	19047	Remote Armor Repairer	Centii C-Type Small Remote Armor Repairer	
+I	19057	Remote Armor Repairer	Centum A-Type Medium Remote Armor Repairer	
+I	19055	Remote Armor Repairer	Centum B-Type Medium Remote Armor Repairer	
+I	19053	Remote Armor Repairer	Centum C-Type Medium Remote Armor Repairer	
+I	32469	Remote Armor Repairer	Civilian Small Remote Armor Repairer	
+I	18985	Remote Armor Repairer	Coreli A-Type Small Remote Armor Repairer	
+I	18983	Remote Armor Repairer	Coreli B-Type Small Remote Armor Repairer	
+I	18981	Remote Armor Repairer	Coreli C-Type Small Remote Armor Repairer	
+I	18991	Remote Armor Repairer	Corelum A-Type Medium Remote Armor Repairer	
+I	18989	Remote Armor Repairer	Corelum B-Type Medium Remote Armor Repairer	
+I	18987	Remote Armor Repairer	Corelum C-Type Medium Remote Armor Repairer	
+I	41467	Remote Armor Repairer	Dark Blood Capital Remote Armor Repairer	
+I	93841	Remote Armor Repairer	Federation Navy Large Remote Armor Repairer	
+I	84987	Remote Armor Repairer	Gara's Modified Medium Remote Armor Repairer	
+I	93840	Remote Armor Repairer	Imperial Navy Large Remote Armor Repairer	
+I	97657	Remote Armor Repairer	Large Abyssal Remote Armor Repairer	
+I	16451	Remote Armor Repairer	Large Coaxial Compact Remote Armor Repairer	
+I	16449	Remote Armor Repairer	Large I-ax Enduring Remote Armor Repairer	
+I	11359	Remote Armor Repairer	Large Remote Armor Repairer I	
+I	26914	Remote Armor Repairer	Large Remote Armor Repairer II	
+I	16455	Remote Armor Repairer	Large Solace Scoped Remote Armor Repairer	
+I	84986	Remote Armor Repairer	Makra's Modified Small Remote Armor Repairer	
+I	97668	Remote Armor Repairer	Medium Abyssal Remote Armor Repairer	
+I	16443	Remote Armor Repairer	Medium Coaxial Compact Remote Armor Repairer	
+I	16441	Remote Armor Repairer	Medium I-ax Enduring Remote Armor Repairer	
+I	11357	Remote Armor Repairer	Medium Remote Armor Repairer I	
+I	26913	Remote Armor Repairer	Medium Remote Armor Repairer II	
+I	16447	Remote Armor Repairer	Medium Solace Scoped Remote Armor Repairer	
+I	84988	Remote Armor Repairer	Ryhad's Modified Medium Remote Armor Repairer	
+I	41468	Remote Armor Repairer	Shadow Serpentis Capital Remote Armor Repairer	
+I	97675	Remote Armor Repairer	Small Abyssal Remote Armor Repairer	
+I	16435	Remote Armor Repairer	Small Coaxial Compact Remote Armor Repairer	
+I	16433	Remote Armor Repairer	Small I-ax Enduring Remote Armor Repairer	
+I	11355	Remote Armor Repairer	Small Remote Armor Repairer I	
+I	26912	Remote Armor Repairer	Small Remote Armor Repairer II	
+I	16439	Remote Armor Repairer	Small Solace Scoped Remote Armor Repairer	
+I	23856	Remote Capacitor Transmitter	'Chivalry' Large Remote Capacitor Transmitter	
+I	23854	Remote Capacitor Transmitter	'Knight' Medium Remote Capacitor Transmitter	
+I	23852	Remote Capacitor Transmitter	'Squire' Small Remote Capacitor Transmitter	
+I	3575	Remote Capacitor Transmitter	CONCORD Capital Remote Capacitor Transmitter	
+I	41566	Remote Capacitor Transmitter	Capital Inductive Compact Remote Capacitor Transmitter	
+I	41565	Remote Capacitor Transmitter	Capital Radiative Scoped Remote Capacitor Transmitter	
+I	12219	Remote Capacitor Transmitter	Capital Remote Capacitor Transmitter I	
+I	12223	Remote Capacitor Transmitter	Capital Remote Capacitor Transmitter II	
+I	19075	Remote Capacitor Transmitter	Centii A-Type Small Remote Capacitor Transmitter	
+I	19073	Remote Capacitor Transmitter	Centii B-Type Small Remote Capacitor Transmitter	
+I	19071	Remote Capacitor Transmitter	Centii C-Type Small Remote Capacitor Transmitter	
+I	19087	Remote Capacitor Transmitter	Centum A-Type Medium Remote Capacitor Transmitter	
+I	19085	Remote Capacitor Transmitter	Centum B-Type Medium Remote Capacitor Transmitter	
+I	19083	Remote Capacitor Transmitter	Centum C-Type Medium Remote Capacitor Transmitter	
+I	19069	Remote Capacitor Transmitter	Corpii A-Type Small Remote Capacitor Transmitter	
+I	19067	Remote Capacitor Transmitter	Corpii B-Type Small Remote Capacitor Transmitter	
+I	19065	Remote Capacitor Transmitter	Corpii C-Type Small Remote Capacitor Transmitter	
+I	19081	Remote Capacitor Transmitter	Corpum A-Type Medium Remote Capacitor Transmitter	
+I	19079	Remote Capacitor Transmitter	Corpum B-Type Medium Remote Capacitor Transmitter	
+I	19077	Remote Capacitor Transmitter	Corpum C-Type Medium Remote Capacitor Transmitter	
+I	31946	Remote Capacitor Transmitter	Imperial Navy Large Remote Capacitor Transmitter	
+I	31948	Remote Capacitor Transmitter	Imperial Navy Medium Remote Capacitor Transmitter	
+I	31950	Remote Capacitor Transmitter	Imperial Navy Small Remote Capacitor Transmitter	
+I	16487	Remote Capacitor Transmitter	Large Inductive Compact Remote Capacitor Transmitter	
+I	16481	Remote Capacitor Transmitter	Large Radiative Scoped Remote Capacitor Transmitter	
+I	12225	Remote Capacitor Transmitter	Large Remote Capacitor Transmitter I	
+I	12102	Remote Capacitor Transmitter	Large Remote Capacitor Transmitter II	
+I	16495	Remote Capacitor Transmitter	Medium Inductive Compact Remote Capacitor Transmitter	
+I	16489	Remote Capacitor Transmitter	Medium Radiative Scoped Remote Capacitor Transmitter	
+I	12217	Remote Capacitor Transmitter	Medium Remote Capacitor Transmitter I	
+I	12221	Remote Capacitor Transmitter	Medium Remote Capacitor Transmitter II	
+I	85034	Remote Capacitor Transmitter	Nija's Modified Medium Remote Capacitor Transmitter	
+I	5091	Remote Capacitor Transmitter	Small Inductive Compact Remote Capacitor Transmitter	
+I	5093	Remote Capacitor Transmitter	Small Radiative Scoped Remote Capacitor Transmitter	
+I	529	Remote Capacitor Transmitter	Small Remote Capacitor Transmitter I	
+I	1190	Remote Capacitor Transmitter	Small Remote Capacitor Transmitter II	
+I	85033	Remote Capacitor Transmitter	Usaras' Modified Small Remote Capacitor Transmitter	
+I	27934	Remote Hull Repairer	Capital Remote Hull Repairer I	
+I	41475	Remote Hull Repairer	Capital Remote Hull Repairer II	
+I	27904	Remote Hull Repairer	Large Remote Hull Repairer I	
+I	3986	Remote Hull Repairer	Large Remote Hull Repairer II	
+I	27930	Remote Hull Repairer	Medium Remote Hull Repairer I	
+I	4296	Remote Hull Repairer	Medium Remote Hull Repairer II	
+I	27932	Remote Hull Repairer	Small Remote Hull Repairer I	
+I	4299	Remote Hull Repairer	Small Remote Hull Repairer II	
+I	22925	Remote Sensor Booster	'Bootleg' Remote Sensor Booster	
+I	5281	Remote Sensor Booster	Coadjunct Scoped Remote Sensor Booster	
+I	5279	Remote Sensor Booster	F-23 Compact Remote Sensor Booster	
+I	5282	Remote Sensor Booster	Linked Enduring Remote Sensor Booster	
+I	1963	Remote Sensor Booster	Remote Sensor Booster I	
+I	1964	Remote Sensor Booster	Remote Sensor Booster II	
+I	41198	Remote Sensor Booster	Sentient Remote Sensor Booster	
+I	41199	Remote Sensor Booster	Shadow Serpentis Remote Sensor Booster	
+I	405	Remote Shield Booster	'Micro' Remote Shield Booster	
+I	3544	Remote Shield Booster	CONCORD Capital Remote Shield Booster	
+I	93838	Remote Shield Booster	Caldari Navy Large Remote Shield Booster	
+I	41469	Remote Shield Booster	Capital Asymmetric Enduring Remote Shield Booster	
+I	41470	Remote Shield Booster	Capital Murky Compact Remote Shield Booster	
+I	3616	Remote Shield Booster	Capital Remote Shield Booster I	
+I	3618	Remote Shield Booster	Capital Remote Shield Booster II	
+I	41471	Remote Shield Booster	Capital S95a Scoped Remote Shield Booster	
+I	32467	Remote Shield Booster	Civilian Small Remote Shield Booster	
+I	41474	Remote Shield Booster	Domination Capital Remote Shield Booster	
+I	41473	Remote Shield Booster	Dread Guristas Capital Remote Shield Booster	
+I	19133	Remote Shield Booster	Gistii A-Type Small Remote Shield Booster	
+I	19131	Remote Shield Booster	Gistii B-Type Small Remote Shield Booster	
+I	19129	Remote Shield Booster	Gistii C-Type Small Remote Shield Booster	
+I	19145	Remote Shield Booster	Gistum A-Type Medium Remote Shield Booster	
+I	19143	Remote Shield Booster	Gistum B-Type Medium Remote Shield Booster	
+I	19141	Remote Shield Booster	Gistum C-Type Medium Remote Shield Booster	
+I	84996	Remote Shield Booster	Hanaruwa's Modified Medium Remote Shield Booster	
+I	8639	Remote Shield Booster	Large Asymmetric Enduring Remote Shield Booster	
+I	8635	Remote Shield Booster	Large Murky Compact Remote Shield Booster	
+I	3606	Remote Shield Booster	Large Remote Shield Booster I	
+I	3608	Remote Shield Booster	Large Remote Shield Booster II	
+I	8641	Remote Shield Booster	Large S95a Scoped Remote Shield Booster	
+I	8583	Remote Shield Booster	Medium Asymmetric Enduring Remote Shield Booster	
+I	8579	Remote Shield Booster	Medium Murky Compact Remote Shield Booster	
+I	3596	Remote Shield Booster	Medium Remote Shield Booster I	
+I	3598	Remote Shield Booster	Medium Remote Shield Booster II	
+I	8585	Remote Shield Booster	Medium S95a Scoped Remote Shield Booster	
+I	84994	Remote Shield Booster	Panola's Modified Small Remote Shield Booster	
+I	19139	Remote Shield Booster	Pithi A-Type Small Remote Shield Booster	
+I	19137	Remote Shield Booster	Pithi B-Type Small Remote Shield Booster	
+I	19135	Remote Shield Booster	Pithi C-Type Small Remote Shield Booster	
+I	19151	Remote Shield Booster	Pithum A-Type Medium Remote Shield Booster	
+I	19149	Remote Shield Booster	Pithum B-Type Medium Remote Shield Booster	
+I	19147	Remote Shield Booster	Pithum C-Type Medium Remote Shield Booster	
+I	84995	Remote Shield Booster	Ramaku's Modified Small Remote Shield Booster	
+I	93839	Remote Shield Booster	Republic Fleet Large Remote Shield Booster	
+I	84997	Remote Shield Booster	Sila's Modified Medium Remote Shield Booster	
+I	8535	Remote Shield Booster	Small Asymmetric Enduring Remote Shield Booster	
+I	8531	Remote Shield Booster	Small Murky Compact Remote Shield Booster	
+I	3586	Remote Shield Booster	Small Remote Shield Booster I	
+I	3588	Remote Shield Booster	Small Remote Shield Booster II	
+I	8537	Remote Shield Booster	Small S95a Scoped Remote Shield Booster	
+I	41472	Remote Shield Booster	True Sansha Capital Remote Shield Booster	
+I	22937	Remote Tracking Computer	'Enterprise' Remote Tracking Computer	
+I	5342	Remote Tracking Computer	Alfven Enduring Remote Tracking Computer	
+I	5339	Remote Tracking Computer	F-293 Scoped Remote Tracking Computer	
+I	15967	Remote Tracking Computer	Federation Navy Remote Tracking Computer	
+I	5340	Remote Tracking Computer	P-S Compact Remote Tracking Computer	
+I	2103	Remote Tracking Computer	Remote Tracking Computer I	
+I	2104	Remote Tracking Computer	Remote Tracking Computer II	
+I	14240	Remote Tracking Computer	Shadow Serpentis Remote Tracking Computer	
+I	98168	Salvager	Conquest Salvager	
+I	97880	Salvager	Navy Salvager	
+I	25861	Salvager	Salvager I	
+I	30836	Salvager	Salvager II	
+I	22895	Sensor Booster	'Shady' Sensor Booster	
+I	6159	Sensor Booster	Alumel-Wired Enduring Sensor Booster	
+I	15276	Sensor Booster	Brynn's Modified Sensor Booster	
+I	15282	Sensor Booster	Cormack's Modified Sensor Booster	
+I	6160	Sensor Booster	F-90 Compact Sensor Booster	
+I	17520	Sensor Booster	Federation Navy Sensor Booster	
+I	1973	Sensor Booster	Sensor Booster I	
+I	1952	Sensor Booster	Sensor Booster II	
+I	41191	Sensor Booster	Sentient Sensor Booster	
+I	15280	Sensor Booster	Setele's Modified Sensor Booster	
+I	14236	Sensor Booster	Shadow Serpentis Sensor Booster	
+I	15278	Sensor Booster	Tuvan's Modified Sensor Booster	
+I	41192	Sensor Booster	Unit D-34343's Modified Sensor Booster	
+I	41193	Sensor Booster	Unit F-435454's Modified Sensor Booster	
+I	41194	Sensor Booster	Unit P-343554's Modified Sensor Booster	
+I	41195	Sensor Booster	Unit W-634's Modified Sensor Booster	
+I	22945	Sensor Dampener	'Executive' Remote Sensor Dampener	
+I	5301	Sensor Dampener	Kapteyn Compact Sensor Dampener	
+I	5299	Sensor Dampener	LFT Enduring Sensor Dampener	
+I	5302	Sensor Dampener	Phased Muon Scoped Sensor Dampener	
+I	1968	Sensor Dampener	Remote Sensor Dampener I	
+I	1969	Sensor Dampener	Remote Sensor Dampener II	
+I	3542	Shield Booster	CONCORD Capital Shield Booster	
+I	15900	Shield Booster	Caldari Navy Large Shield Booster	
+I	15899	Shield Booster	Caldari Navy Medium Shield Booster	
+I	15898	Shield Booster	Caldari Navy Small Shield Booster	
+I	15897	Shield Booster	Caldari Navy X-Large Shield Booster	
+I	56309	Shield Booster	Capital Abyssal Shield Booster	
+I	41505	Shield Booster	Capital C-5L Compact Shield Booster	
+I	41506	Shield Booster	Capital Clarity Ward Enduring Shield Booster	
+I	20703	Shield Booster	Capital Shield Booster I	
+I	41507	Shield Booster	Capital Shield Booster II	
+I	10039	Shield Booster	Civilian Shield Booster	
+I	41510	Shield Booster	Domination Capital Shield Booster	
+I	13948	Shield Booster	Domination Large Shield Booster	
+I	13950	Shield Booster	Domination Medium Shield Booster	
+I	13952	Shield Booster	Domination Small Shield Booster	
+I	13954	Shield Booster	Domination X-Large Shield Booster	
+I	41509	Shield Booster	Dread Guristas Capital Shield Booster	
+I	13947	Shield Booster	Dread Guristas Large Shield Booster	
+I	13949	Shield Booster	Dread Guristas Medium Shield Booster	
+I	13951	Shield Booster	Dread Guristas Small Shield Booster	
+I	13953	Shield Booster	Dread Guristas X-Large Shield Booster	
+I	14703	Shield Booster	Estamel's Modified Large Shield Booster	
+I	14707	Shield Booster	Estamel's Modified X-Large Shield Booster	
+I	19199	Shield Booster	Gist A-Type Large Shield Booster	
+I	19197	Shield Booster	Gist A-Type X-Large Shield Booster	
+I	19194	Shield Booster	Gist B-Type Large Shield Booster	
+I	19196	Shield Booster	Gist B-Type X-Large Shield Booster	
+I	19193	Shield Booster	Gist C-Type Large Shield Booster	
+I	19195	Shield Booster	Gist C-Type X-Large Shield Booster	
+I	19200	Shield Booster	Gist X-Type Large Shield Booster	
+I	19198	Shield Booster	Gist X-Type X-Large Shield Booster	
+I	19173	Shield Booster	Gistii A-Type Small Shield Booster	
+I	19171	Shield Booster	Gistii B-Type Small Shield Booster	
+I	19169	Shield Booster	Gistii C-Type Small Shield Booster	
+I	19185	Shield Booster	Gistum A-Type Medium Shield Booster	
+I	19183	Shield Booster	Gistum B-Type Medium Shield Booster	
+I	19181	Shield Booster	Gistum C-Type Medium Shield Booster	
+I	14597	Shield Booster	Hakim's Modified Large Shield Booster	
+I	14601	Shield Booster	Hakim's Modified X-Large Shield Booster	
+I	85001	Shield Booster	Hanaruwa's Modified Medium Shield Booster	
+I	14700	Shield Booster	Kaikka's Modified Large Shield Booster	
+I	14704	Shield Booster	Kaikka's Modified X-Large Shield Booster	
+I	20621	Shield Booster	Large 'Outlaw' Shield Booster	
+I	47789	Shield Booster	Large Abyssal Shield Booster	
+I	10880	Shield Booster	Large C5-L Compact Shield Booster	
+I	10876	Shield Booster	Large Clarity Ward Enduring Shield Booster	
+I	10838	Shield Booster	Large Shield Booster I	
+I	10858	Shield Booster	Large Shield Booster II	
+I	20619	Shield Booster	Medium 'Lone Ranger' Shield Booster	
+I	47785	Shield Booster	Medium Abyssal Shield Booster	
+I	10872	Shield Booster	Medium C5-L Compact Shield Booster	
+I	10868	Shield Booster	Medium Clarity Ward Enduring Shield Booster	
+I	10836	Shield Booster	Medium Shield Booster I	
+I	10850	Shield Booster	Medium Shield Booster II	
+I	84999	Shield Booster	Panola's Modified Small Shield Booster	
+I	19205	Shield Booster	Pith A-Type Large Shield Booster	
+I	19206	Shield Booster	Pith A-Type X-Large Shield Booster	
+I	19203	Shield Booster	Pith B-Type Large Shield Booster	
+I	19204	Shield Booster	Pith B-Type X-Large Shield Booster	
+I	19201	Shield Booster	Pith C-Type Large Shield Booster	
+I	19202	Shield Booster	Pith C-Type X-Large Shield Booster	
+I	19207	Shield Booster	Pith X-Type Large Shield Booster	
+I	19208	Shield Booster	Pith X-Type X-Large Shield Booster	
+I	19179	Shield Booster	Pithi A-Type Small Shield Booster	
+I	19177	Shield Booster	Pithi B-Type Small Shield Booster	
+I	19175	Shield Booster	Pithi C-Type Small Shield Booster	
+I	19191	Shield Booster	Pithum A-Type Medium Shield Booster	
+I	19189	Shield Booster	Pithum B-Type Medium Shield Booster	
+I	19187	Shield Booster	Pithum C-Type Medium Shield Booster	
+I	84998	Shield Booster	Ramaku's Modified Small Shield Booster	
+I	15904	Shield Booster	Republic Fleet Large Shield Booster	
+I	15903	Shield Booster	Republic Fleet Medium Shield Booster	
+I	15902	Shield Booster	Republic Fleet Small Shield Booster	
+I	15901	Shield Booster	Republic Fleet X-Large Shield Booster	
+I	85000	Shield Booster	Sila's Modified Medium Shield Booster	
+I	20617	Shield Booster	Small 'Settler' Shield Booster	
+I	47781	Shield Booster	Small Abyssal Shield Booster	
+I	6437	Shield Booster	Small C5-L Compact Shield Booster	
+I	6441	Shield Booster	Small Clarity Ward Enduring Shield Booster	
+I	399	Shield Booster	Small Shield Booster I	
+I	400	Shield Booster	Small Shield Booster II	
+I	14701	Shield Booster	Thon's Modified Large Shield Booster	
+I	14705	Shield Booster	Thon's Modified X-Large Shield Booster	
+I	14599	Shield Booster	Tobias' Modified Large Shield Booster	
+I	14603	Shield Booster	Tobias' Modified X-Large Shield Booster	
+I	41508	Shield Booster	True Sansha Capital Shield Booster	
+I	14702	Shield Booster	Vepas' Modified Large Shield Booster	
+I	14706	Shield Booster	Vepas' Modified X-Large Shield Booster	
+I	20623	Shield Booster	X-Large 'Locomotive' Shield Booster	
+I	47793	Shield Booster	X-Large Abyssal Shield Booster	
+I	10888	Shield Booster	X-Large C5-L Compact Shield Booster	
+I	10884	Shield Booster	X-Large Clarity Ward Enduring Shield Booster	
+I	10840	Shield Booster	X-Large Shield Booster I	
+I	10842	Shield Booster	X-Large Shield Booster II	
+I	20635	Shield Hardener	'Desert Heat' Thermal Shield Hardener	
+I	20633	Shield Hardener	'Nugget' Kinetic Shield Hardener	
+I	20639	Shield Hardener	'Poacher' EM Shield Hardener	
+I	20637	Shield Hardener	'Posse' Multispectrum Shield Hardener	
+I	20641	Shield Hardener	'Snake Eyes' Explosive Shield Hardener	
+I	17499	Shield Hardener	Caldari Navy EM Shield Hardener	
+I	17496	Shield Hardener	Caldari Navy Explosive Shield Hardener	
+I	17495	Shield Hardener	Caldari Navy Kinetic Shield Hardener	
+I	17498	Shield Hardener	Caldari Navy Multispectrum Shield Hardener	
+I	17497	Shield Hardener	Caldari Navy Thermal Shield Hardener	
+I	30420	Shield Hardener	Civilian EM Shield Hardener	
+I	30422	Shield Hardener	Civilian Explosive Shield Hardener	
+I	30424	Shield Hardener	Civilian Kinetic Shield Hardener	
+I	30342	Shield Hardener	Civilian Thermal Shield Hardener	
+I	9622	Shield Hardener	Compact EM Shield Hardener	
+I	9646	Shield Hardener	Compact Explosive Shield Hardener	
+I	9608	Shield Hardener	Compact Kinetic Shield Hardener	
+I	9632	Shield Hardener	Compact Multispectrum Shield Hardener	
+I	9660	Shield Hardener	Compact Thermal Shield Hardener	
+I	13994	Shield Hardener	Domination EM Shield Hardener	
+I	13996	Shield Hardener	Domination Explosive Shield Hardener	
+I	13997	Shield Hardener	Domination Kinetic Shield Hardener	
+I	13998	Shield Hardener	Domination Multispectrum Shield Hardener	
+I	13995	Shield Hardener	Domination Thermal Shield Hardener	
+I	13965	Shield Hardener	Dread Guristas EM Shield Hardener	
+I	13967	Shield Hardener	Dread Guristas Explosive Shield Hardener	
+I	13968	Shield Hardener	Dread Guristas Kinetic Shield Hardener	
+I	13969	Shield Hardener	Dread Guristas Multispectrum Shield Hardener	
+I	13966	Shield Hardener	Dread Guristas Thermal Shield Hardener	
+I	2293	Shield Hardener	EM Shield Hardener I	
+I	2301	Shield Hardener	EM Shield Hardener II	
+I	54292	Shield Hardener	Enduring EM Shield Hardener	
+I	54293	Shield Hardener	Enduring Explosive Shield Hardener	
+I	54294	Shield Hardener	Enduring Kinetic Shield Hardener	
+I	54291	Shield Hardener	Enduring Multispectrum Shield Hardener	
+I	54295	Shield Hardener	Enduring Thermal Shield Hardener	
+I	14755	Shield Hardener	Estamel's Modified EM Shield Hardener	
+I	14759	Shield Hardener	Estamel's Modified Explosive Shield Hardener	
+I	14751	Shield Hardener	Estamel's Modified Kinetic Shield Hardener	
+I	14767	Shield Hardener	Estamel's Modified Multispectrum Shield Hardener	
+I	14763	Shield Hardener	Estamel's Modified Thermal Shield Hardener	
+I	2289	Shield Hardener	Explosive Shield Hardener I	
+I	2297	Shield Hardener	Explosive Shield Hardener II	
+I	19279	Shield Hardener	Gist A-Type EM Shield Hardener	
+I	19275	Shield Hardener	Gist A-Type Explosive Shield Hardener	
+I	19273	Shield Hardener	Gist A-Type Kinetic Shield Hardener	
+I	19277	Shield Hardener	Gist A-Type Thermal Shield Hardener	
+I	19265	Shield Hardener	Gist B-Type EM Shield Hardener	
+I	19269	Shield Hardener	Gist B-Type Explosive Shield Hardener	
+I	19271	Shield Hardener	Gist B-Type Kinetic Shield Hardener	
+I	19267	Shield Hardener	Gist B-Type Thermal Shield Hardener	
+I	19263	Shield Hardener	Gist C-Type EM Shield Hardener	
+I	19259	Shield Hardener	Gist C-Type Explosive Shield Hardener	
+I	19257	Shield Hardener	Gist C-Type Kinetic Shield Hardener	
+I	19261	Shield Hardener	Gist C-Type Thermal Shield Hardener	
+I	19281	Shield Hardener	Gist X-Type EM Shield Hardener	
+I	19285	Shield Hardener	Gist X-Type Explosive Shield Hardener	
+I	19287	Shield Hardener	Gist X-Type Kinetic Shield Hardener	
+I	19283	Shield Hardener	Gist X-Type Thermal Shield Hardener	
+I	4346	Shield Hardener	Gistum A-Type Multispectrum Shield Hardener	
+I	4345	Shield Hardener	Gistum B-Type Multispectrum Shield Hardener	
+I	2050	Shield Hardener	Gistum C-Type Multispectrum Shield Hardener	
+I	14752	Shield Hardener	Kaikka's Modified EM Shield Hardener	
+I	14756	Shield Hardener	Kaikka's Modified Explosive Shield Hardener	
+I	14748	Shield Hardener	Kaikka's Modified Kinetic Shield Hardener	
+I	14764	Shield Hardener	Kaikka's Modified Multispectrum Shield Hardener	
+I	14760	Shield Hardener	Kaikka's Modified Thermal Shield Hardener	
+I	2291	Shield Hardener	Kinetic Shield Hardener I	
+I	2299	Shield Hardener	Kinetic Shield Hardener II	
+I	578	Shield Hardener	Multispectrum Shield Hardener I	
+I	2281	Shield Hardener	Multispectrum Shield Hardener II	
+I	19280	Shield Hardener	Pith A-Type EM Shield Hardener	
+I	19276	Shield Hardener	Pith A-Type Explosive Shield Hardener	
+I	19274	Shield Hardener	Pith A-Type Kinetic Shield Hardener	
+I	19278	Shield Hardener	Pith A-Type Thermal Shield Hardener	
+I	19266	Shield Hardener	Pith B-Type EM Shield Hardener	
+I	19270	Shield Hardener	Pith B-Type Explosive Shield Hardener	
+I	19272	Shield Hardener	Pith B-Type Kinetic Shield Hardener	
+I	19268	Shield Hardener	Pith B-Type Thermal Shield Hardener	
+I	19264	Shield Hardener	Pith C-Type EM Shield Hardener	
+I	19260	Shield Hardener	Pith C-Type Explosive Shield Hardener	
+I	19258	Shield Hardener	Pith C-Type Kinetic Shield Hardener	
+I	19262	Shield Hardener	Pith C-Type Thermal Shield Hardener	
+I	19282	Shield Hardener	Pith X-Type EM Shield Hardener	
+I	19286	Shield Hardener	Pith X-Type Explosive Shield Hardener	
+I	19288	Shield Hardener	Pith X-Type Kinetic Shield Hardener	
+I	19284	Shield Hardener	Pith X-Type Thermal Shield Hardener	
+I	4347	Shield Hardener	Pithum A-Type Multispectrum Shield Hardener	
+I	4348	Shield Hardener	Pithum B-Type Multispectrum Shield Hardener	
+I	4349	Shield Hardener	Pithum C-Type Multispectrum Shield Hardener	
+I	88262	Shield Hardener	Strategos' Modified Multispectrum Shield Hardener	
+I	2295	Shield Hardener	Thermal Shield Hardener I	
+I	2303	Shield Hardener	Thermal Shield Hardener II	
+I	14753	Shield Hardener	Thon's Modified EM Shield Hardener	
+I	14757	Shield Hardener	Thon's Modified Explosive Shield Hardener	
+I	14749	Shield Hardener	Thon's Modified Kinetic Shield Hardener	
+I	14765	Shield Hardener	Thon's Modified Multispectrum Shield Hardener	
+I	14761	Shield Hardener	Thon's Modified Thermal Shield Hardener	
+I	14754	Shield Hardener	Vepas' Modified EM Shield Hardener	
+I	14758	Shield Hardener	Vepas' Modified Explosive Shield Hardener	
+I	14750	Shield Hardener	Vepas' Modified Kinetic Shield Hardener	
+I	14766	Shield Hardener	Vepas' Modified Multispectrum Shield Hardener	
+I	14762	Shield Hardener	Vepas' Modified Thermal Shield Hardener	
+I	56313	Siege Module	Abyssal Siege Module	
+I	33400	Siege Module	Bastion Module I	
+I	94010	Siege Module	Caldari Navy Bastion Module	
+I	28583	Siege Module	Capital Industrial Core I	
+I	42890	Siege Module	Capital Industrial Core II	
+I	94009	Siege Module	Federation Navy Bastion Module	
+I	93999	Siege Module	Imperial Navy Bastion Module	
+I	58945	Siege Module	Large Industrial Core I	
+I	58950	Siege Module	Large Industrial Core II	
+I	62590	Siege Module	Medium Industrial Core I	
+I	62591	Siege Module	Medium Industrial Core II	
+I	94008	Siege Module	Republic Fleet Bastion Module	
+I	20280	Siege Module	Siege Module I	
+I	4292	Siege Module	Siege Module II	
+I	88266	Siege Module	Strategos' Modified Siege Module	
+I	27951	Siege Module	Triage Module I	
+I	4294	Siege Module	Triage Module II	
+I	84495	Smart Bomb	'Blasting' Large Graviton Smartbomb	
+I	84498	Smart Bomb	'Boiling' Medium Plasma Smartbomb	
+I	84497	Smart Bomb	'Booming' Medium Graviton Smartbomb	
+I	9668	Smart Bomb	'Concussion' Compact Large Graviton Smartbomb	
+I	9728	Smart Bomb	'Concussion' Compact Medium Graviton Smartbomb	
+I	9670	Smart Bomb	'Concussion' Compact Small Graviton Smartbomb	
+I	21534	Smart Bomb	'Degenerative' Small Proton Smartbomb	
+I	21536	Smart Bomb	'Dwindling' Medium Proton Smartbomb	
+I	23866	Smart Bomb	'Lance' Medium EMP Smartbomb	
+I	9772	Smart Bomb	'Notos' Compact Large Proton Smartbomb	
+I	9762	Smart Bomb	'Notos' Compact Medium Proton Smartbomb	
+I	9744	Smart Bomb	'Notos' Compact Small Proton Smartbomb	
+I	23864	Smart Bomb	'Pike' Small EMP Smartbomb	
+I	21538	Smart Bomb	'Regressive' Large Proton Smartbomb	
+I	84499	Smart Bomb	'Roaring' Small Graviton Smartbomb	
+I	84496	Smart Bomb	'Scalding' Large Plasma Smartbomb	
+I	84500	Smart Bomb	'Seething' Small Plasma Smartbomb	
+I	9678	Smart Bomb	'Vehemence' Compact Large EMP Smartbomb	
+I	9734	Smart Bomb	'Vehemence' Compact Medium EMP Smartbomb	
+I	9680	Smart Bomb	'Vehemence' Compact Small EMP Smartbomb	
+I	23868	Smart Bomb	'Warhammer' Large EMP Smartbomb	
+I	9808	Smart Bomb	'YF-12a' Compact Large Plasma Smartbomb	
+I	9800	Smart Bomb	'YF-12a' Compact Medium Plasma Smartbomb	
+I	9784	Smart Bomb	'YF-12a' Compact Small Plasma Smartbomb	
+I	14794	Smart Bomb	Ahremen's Modified Large EMP Smartbomb	
+I	84740	Smart Bomb	Allecto's Modified Medium Multispectrum Smartbomb	
+I	15947	Smart Bomb	Ammatar Navy Large EMP Smartbomb	
+I	15945	Smart Bomb	Ammatar Navy Medium EMP Smartbomb	
+I	15943	Smart Bomb	Ammatar Navy Micro EMP Smartbomb	
+I	15941	Smart Bomb	Ammatar Navy Small EMP Smartbomb	
+I	14784	Smart Bomb	Brokara's Modified Large EMP Smartbomb	
+I	15152	Smart Bomb	Brynn's Modified Large Plasma Smartbomb	
+I	15931	Smart Bomb	Caldari Navy Large Graviton Smartbomb	
+I	15929	Smart Bomb	Caldari Navy Medium Graviton Smartbomb	
+I	15927	Smart Bomb	Caldari Navy Micro Graviton Smartbomb	
+I	15925	Smart Bomb	Caldari Navy Small Graviton Smartbomb	
+I	14796	Smart Bomb	Chelm's Modified Large EMP Smartbomb	
+I	15158	Smart Bomb	Cormack's Modified Large Plasma Smartbomb	
+I	14188	Smart Bomb	Dark Blood Large EMP Smartbomb	
+I	14192	Smart Bomb	Dark Blood Medium EMP Smartbomb	
+I	14196	Smart Bomb	Dark Blood Micro EMP Smartbomb	
+I	14200	Smart Bomb	Dark Blood Small EMP Smartbomb	
+I	14208	Smart Bomb	Domination Large Proton Smartbomb	
+I	14222	Smart Bomb	Domination Medium Proton Smartbomb	
+I	14224	Smart Bomb	Domination Micro Proton Smartbomb	
+I	14226	Smart Bomb	Domination Small Proton Smartbomb	
+I	14798	Smart Bomb	Draclira's Modified Large EMP Smartbomb	
+I	14204	Smart Bomb	Dread Guristas Large Graviton Smartbomb	
+I	14210	Smart Bomb	Dread Guristas Medium Graviton Smartbomb	
+I	14212	Smart Bomb	Dread Guristas Micro Graviton Smartbomb	
+I	14214	Smart Bomb	Dread Guristas Small Graviton Smartbomb	
+I	14698	Smart Bomb	Estamel's Modified Large Graviton Smartbomb	
+I	15955	Smart Bomb	Federation Navy Large Plasma Smartbomb	
+I	15953	Smart Bomb	Federation Navy Medium Plasma Smartbomb	
+I	15951	Smart Bomb	Federation Navy Micro Plasma Smartbomb	
+I	15949	Smart Bomb	Federation Navy Small Plasma Smartbomb	
+I	14548	Smart Bomb	Gotan's Modified Large Proton Smartbomb	
+I	14546	Smart Bomb	Hakim's Modified Large Proton Smartbomb	
+I	15963	Smart Bomb	Imperial Navy Large EMP Smartbomb	
+I	15961	Smart Bomb	Imperial Navy Medium EMP Smartbomb	
+I	15959	Smart Bomb	Imperial Navy Micro EMP Smartbomb	
+I	15957	Smart Bomb	Imperial Navy Small EMP Smartbomb	
+I	14692	Smart Bomb	Kaikka's Modified Large Graviton Smartbomb	
+I	28545	Smart Bomb	Khanid Navy Large EMP Smartbomb	
+I	28550	Smart Bomb	Khanid Navy Medium EMP Smartbomb	
+I	28557	Smart Bomb	Khanid Navy Small EMP Smartbomb	
+I	84434	Smart Bomb	Large Abyssal EMP Smartbomb	
+I	84436	Smart Bomb	Large Abyssal Graviton Smartbomb	
+I	84435	Smart Bomb	Large Abyssal Plasma Smartbomb	
+I	84437	Smart Bomb	Large Abyssal Proton Smartbomb	
+I	3993	Smart Bomb	Large EMP Smartbomb I	
+I	3995	Smart Bomb	Large EMP Smartbomb II	
+I	3981	Smart Bomb	Large Graviton Smartbomb I	
+I	3983	Smart Bomb	Large Graviton Smartbomb II	
+I	3987	Smart Bomb	Large Plasma Smartbomb I	
+I	3989	Smart Bomb	Large Plasma Smartbomb II	
+I	3977	Smart Bomb	Large Proton Smartbomb I	
+I	3979	Smart Bomb	Large Proton Smartbomb II	
+I	84438	Smart Bomb	Medium Abyssal EMP Smartbomb	
+I	84440	Smart Bomb	Medium Abyssal Graviton Smartbomb	
+I	84439	Smart Bomb	Medium Abyssal Plasma Smartbomb	
+I	84441	Smart Bomb	Medium Abyssal Proton Smartbomb	
+I	3953	Smart Bomb	Medium EMP Smartbomb I	
+I	3955	Smart Bomb	Medium EMP Smartbomb II	
+I	3941	Smart Bomb	Medium Graviton Smartbomb I	
+I	3943	Smart Bomb	Medium Graviton Smartbomb II	
+I	3947	Smart Bomb	Medium Plasma Smartbomb I	
+I	3949	Smart Bomb	Medium Plasma Smartbomb II	
+I	3937	Smart Bomb	Medium Proton Smartbomb I	
+I	3939	Smart Bomb	Medium Proton Smartbomb II	
+I	9750	Smart Bomb	Micro 'Notos' Explosive Charge I	
+I	9706	Smart Bomb	Micro 'Vehemence' Shockwave Charge	
+I	21532	Smart Bomb	Micro Degenerative Concussion Bomb I	
+I	3913	Smart Bomb	Micro EMP Smartbomb I	
+I	3915	Smart Bomb	Micro EMP Smartbomb II	
+I	3901	Smart Bomb	Micro Graviton Smartbomb I	
+I	3903	Smart Bomb	Micro Graviton Smartbomb II	
+I	3907	Smart Bomb	Micro Plasma Smartbomb I	
+I	3909	Smart Bomb	Micro Plasma Smartbomb II	
+I	3897	Smart Bomb	Micro Proton Smartbomb I	
+I	3899	Smart Bomb	Micro Proton Smartbomb II	
+I	9702	Smart Bomb	Micro Rudimentary Concussion Bomb I	
+I	9790	Smart Bomb	Micro YF-12a Smartbomb	
+I	14544	Smart Bomb	Mizuro's Modified Large Proton Smartbomb	
+I	14790	Smart Bomb	Raysere's Modified Large EMP Smartbomb	
+I	15939	Smart Bomb	Republic Fleet Large Proton Smartbomb	
+I	15937	Smart Bomb	Republic Fleet Medium Proton Smartbomb	
+I	15933	Smart Bomb	Republic Fleet Micro Proton Smartbomb	
+I	15935	Smart Bomb	Republic Fleet Small Proton Smartbomb	
+I	14788	Smart Bomb	Selynne's Modified Large EMP Smartbomb	
+I	15156	Smart Bomb	Setele's Modified Large Plasma Smartbomb	
+I	14206	Smart Bomb	Shadow Serpentis Large Plasma Smartbomb	
+I	14220	Smart Bomb	Shadow Serpentis Medium Plasma Smartbomb	
+I	14218	Smart Bomb	Shadow Serpentis Micro Plasma Smartbomb	
+I	14228	Smart Bomb	Shadow Serpentis Small Plasma Smartbomb	
+I	84442	Smart Bomb	Small Abyssal EMP Smartbomb	
+I	84444	Smart Bomb	Small Abyssal Graviton Smartbomb	
+I	84443	Smart Bomb	Small Abyssal Plasma Smartbomb	
+I	84445	Smart Bomb	Small Abyssal Proton Smartbomb	
+I	1563	Smart Bomb	Small EMP Smartbomb I	
+I	1565	Smart Bomb	Small EMP Smartbomb II	
+I	1551	Smart Bomb	Small Graviton Smartbomb I	
+I	1553	Smart Bomb	Small Graviton Smartbomb II	
+I	1557	Smart Bomb	Small Plasma Smartbomb I	
+I	1559	Smart Bomb	Small Plasma Smartbomb II	
+I	1547	Smart Bomb	Small Proton Smartbomb I	
+I	1549	Smart Bomb	Small Proton Smartbomb II	
+I	14786	Smart Bomb	Tairei's Modified Large EMP Smartbomb	
+I	14694	Smart Bomb	Thon's Modified Large Graviton Smartbomb	
+I	14550	Smart Bomb	Tobias' Modified Large Proton Smartbomb	
+I	14190	Smart Bomb	True Sansha Large EMP Smartbomb	
+I	14194	Smart Bomb	True Sansha Medium EMP Smartbomb	
+I	14198	Smart Bomb	True Sansha Micro EMP Smartbomb	
+I	14202	Smart Bomb	True Sansha Small EMP Smartbomb	
+I	15154	Smart Bomb	Tuvan's Modified Large Plasma Smartbomb	
+I	14696	Smart Bomb	Vepas' Modified Large Graviton Smartbomb	
+I	14792	Smart Bomb	Vizan's Modified Large EMP Smartbomb	
+I	41059	Stasis Grappler	Domination Heavy Stasis Grappler	
+I	41054	Stasis Grappler	Heavy Gunnar Compact Stasis Grappler	
+I	41056	Stasis Grappler	Heavy Jigoro Enduring Stasis Grappler	
+I	41055	Stasis Grappler	Heavy Karelin Scoped Stasis Grappler	
+I	41040	Stasis Grappler	Heavy Stasis Grappler I	
+I	41057	Stasis Grappler	Heavy Stasis Grappler II	
+I	41058	Stasis Grappler	Shadow Serpentis Heavy Stasis Grappler	
+I	84743	Stasis Grappler	Strategos' Modified Heavy Stasis Grappler	
+I	47702	Stasis Web	Abyssal Stasis Webifier	
+I	17500	Stasis Web	Caldari Navy Stasis Webifier	
+I	30328	Stasis Web	Civilian Stasis Webifier	
+I	97955	Stasis Web	Compact Imperial Navy Stasis Webifier	
+I	14262	Stasis Web	Dark Blood Stasis Webifier	
+I	14264	Stasis Web	Domination Stasis Webifier	
+I	14266	Stasis Web	Dread Guristas Stasis Webifier	
+I	17559	Stasis Web	Federation Navy Stasis Webifier	
+I	4027	Stasis Web	Fleeting Compact Stasis Webifier	
+I	14652	Stasis Web	Gotan's Modified Stasis Webifier	
+I	14650	Stasis Web	Hakim's Modified Stasis Webifier	
+I	98845	Stasis Web	Imperial Navy Stasis Webifier	
+I	28514	Stasis Web	Khanid Navy Stasis Webifier	
+I	14648	Stasis Web	Mizuro's Modified Stasis Webifier	
+I	41038	Stasis Web	Republic Fleet Stasis Webifier	
+I	14270	Stasis Web	Shadow Serpentis Stasis Webifier	
+I	526	Stasis Web	Stasis Webifier I	
+I	527	Stasis Web	Stasis Webifier II	
+I	14654	Stasis Web	Tobias' Modified Stasis Webifier	
+I	14268	Stasis Web	True Sansha Stasis Webifier	
+I	4025	Stasis Web	X5 Enduring Stasis Webifier	
+I	90498	Strip Miner	Abyssal Deep Core Strip Miner	
+I	90524	Strip Miner	Abyssal Ice Harvester	
+I	90493	Strip Miner	Abyssal Strip Miner	
+I	16278	Strip Miner	Ice Harvester I	
+I	22229	Strip Miner	Ice Harvester II	
+I	87562	Strip Miner	ORE Deep Core Strip Miner	
+I	28752	Strip Miner	ORE Ice Harvester	
+I	28754	Strip Miner	ORE Strip Miner	
+I	17482	Strip Miner	Strip Miner I	
+I	21540	Target Painter	'Inception' Target Painter	
+I	32414	Target Painter	Domination Target Painter	
+I	19812	Target Painter	Parallel Enduring Target Painter	
+I	19810	Target Painter	Peripheral Compact Target Painter	
+I	19814	Target Painter	Phased Scoped Target Painter	
+I	31944	Target Painter	Republic Fleet Target Painter	
+I	12709	Target Painter	Target Painter I	
+I	19806	Target Painter	Target Painter II	
+I	84742	Target Painter	Tisiphone's Modified Target Painter	
+I	22929	Tracking Computer	'Marketeer' Tracking Computer	
+I	15284	Tracking Computer	Brynn's Modified Tracking Computer	
+I	15290	Tracking Computer	Cormack's Modified Tracking Computer	
+I	6176	Tracking Computer	F-12 Enduring Tracking Computer	
+I	15792	Tracking Computer	Federation Navy Tracking Computer	
+I	6173	Tracking Computer	Optical Compact Tracking Computer	
+I	15288	Tracking Computer	Setele's Modified Tracking Computer	
+I	14238	Tracking Computer	Shadow Serpentis Tracking Computer	
+I	1977	Tracking Computer	Tracking Computer I	
+I	1978	Tracking Computer	Tracking Computer II	
+I	15286	Tracking Computer	Tuvan's Modified Tracking Computer	
+I	24644	Tractor Beam	Capital Tractor Beam I	
+I	4252	Tractor Beam	Capital Tractor Beam II	
+I	81949	Tractor Beam	Consortium Capital Tractor Beam	
+I	81948	Tractor Beam	Consortium Small Tractor Beam	
+I	24348	Tractor Beam	Small Tractor Beam I	
+I	4250	Tractor Beam	Small Tractor Beam II	
+I	54751	Vorton Projector	Large Compact Vorton Projector	
+I	54754	Vorton Projector	Large Consortium Vorton Projector	
+I	54752	Vorton Projector	Large Scoped Vorton Projector	
+I	54750	Vorton Projector	Large Vorton Projector I	
+I	54753	Vorton Projector	Large Vorton Projector II	
+I	54746	Vorton Projector	Medium Compact Vorton Projector	
+I	54749	Vorton Projector	Medium Consortium Vorton Projector	
+I	54747	Vorton Projector	Medium Scoped Vorton Projector	
+I	54745	Vorton Projector	Medium Vorton Projector I	
+I	54748	Vorton Projector	Medium Vorton Projector II	
+I	54740	Vorton Projector	Small Compact Vorton Projector	
+I	54743	Vorton Projector	Small Consortium Vorton Projector	
+I	54741	Vorton Projector	Small Scoped Vorton Projector	
+I	54739	Vorton Projector	Small Vorton Projector I	
+I	54742	Vorton Projector	Small Vorton Projector II	
+I	37613	Warp Disrupt Field Generator	CONCORD Warp Disruption Field Generator	
+I	37610	Warp Disrupt Field Generator	Clutch Restrained Warp Disruption Field Generator	
+I	37611	Warp Disrupt Field Generator	M-36 Enduring Warp Disruption Field Generator	
+I	85035	Warp Disrupt Field Generator	Nija's Modified Warp Disruption Field Generator	
+I	37608	Warp Disrupt Field Generator	Pitfall Compact Warp Disruption Field Generator	
+I	37612	Warp Disrupt Field Generator	True Sansha Warp Disruption Field Generator	
+I	28654	Warp Disrupt Field Generator	Warp Disruption Field Generator I	
+I	4248	Warp Disrupt Field Generator	Warp Disruption Field Generator II	
+I	21512	Warp Scrambler	'Delineative' Warp Scrambler	Warp scramble
+I	21510	Warp Scrambler	'Interruptive' Warp Disruptor	Warp disruption
+I	47736	Warp Scrambler	Abyssal Warp Disruptor	Warp disruption
+I	47732	Warp Scrambler	Abyssal Warp Scrambler	Warp scramble
+I	15889	Warp Scrambler	Caldari Navy Warp Disruptor	Warp disruption
+I	15887	Warp Scrambler	Caldari Navy Warp Scrambler	Warp scramble
+I	32459	Warp Scrambler	Civilian Warp Disruptor	Warp disruption
+I	14242	Warp Scrambler	Dark Blood Warp Disruptor	Warp disruption
+I	14252	Warp Scrambler	Dark Blood Warp Scrambler	Warp scramble
+I	40737	Warp Scrambler	Domination Heavy Warp Disruptor	Warp disruption
+I	40764	Warp Scrambler	Domination Heavy Warp Scrambler	Warp scramble
+I	14244	Warp Scrambler	Domination Warp Disruptor	Warp disruption
+I	14254	Warp Scrambler	Domination Warp Scrambler	Warp scramble
+I	14246	Warp Scrambler	Dread Guristas Warp Disruptor	Warp disruption
+I	14256	Warp Scrambler	Dread Guristas Warp Scrambler	Warp scramble
+I	5443	Warp Scrambler	Faint Epsilon Scoped Warp Scrambler	Warp scramble
+I	5403	Warp Scrambler	Faint Scoped Warp Disruptor	Warp disruption
+I	41062	Warp Scrambler	Federation Navy Warp Disruptor	Warp disruption
+I	41061	Warp Scrambler	Federation Navy Warp Scrambler	Warp scramble
+I	14660	Warp Scrambler	Gotan's Modified Heavy Warp Disruptor	Warp disruption
+I	14668	Warp Scrambler	Gotan's Modified Heavy Warp Scrambler	Warp scramble
+I	14658	Warp Scrambler	Hakim's Modified Heavy Warp Disruptor	Warp disruption
+I	14666	Warp Scrambler	Hakim's Modified Heavy Warp Scrambler	Warp scramble
+I	56304	Warp Scrambler	Heavy Abyssal Warp Disruptor	Warp disruption
+I	56303	Warp Scrambler	Heavy Abyssal Warp Scrambler	Warp scramble
+I	40756	Warp Scrambler	Heavy Faint Epsilon Scoped Warp Scrambler	Warp scramble
+I	40733	Warp Scrambler	Heavy Faint Scoped Warp Disruptor	Warp disruption
+I	40731	Warp Scrambler	Heavy Fleeting Compact Warp Disruptor	Warp disruption
+I	40752	Warp Scrambler	Heavy Initiated Compact Warp Scrambler	Warp scramble
+I	40732	Warp Scrambler	Heavy J5 Enduring Warp Disruptor	Warp disruption
+I	40754	Warp Scrambler	Heavy J5b Enduring Warp Scrambler	Warp scramble
+I	40730	Warp Scrambler	Heavy Warp Disruptor I	Warp disruption
+I	40734	Warp Scrambler	Heavy Warp Disruptor II	Warp disruption
+I	40750	Warp Scrambler	Heavy Warp Scrambler I	Warp scramble
+I	40758	Warp Scrambler	Heavy Warp Scrambler II	Warp scramble
+I	97957	Warp Scrambler	Imperial Navy Warp Disruptor	Warp disruption
+I	97956	Warp Scrambler	Imperial Navy Warp Scrambler	Warp scramble
+I	5405	Warp Scrambler	Initiated Compact Warp Disruptor	Warp disruption
+I	5445	Warp Scrambler	Initiated Compact Warp Scrambler	Warp scramble
+I	5399	Warp Scrambler	J5 Enduring Warp Disruptor	Warp disruption
+I	5439	Warp Scrambler	J5b Enduring Warp Scrambler	Warp scramble
+I	28516	Warp Scrambler	Khanid Navy Warp Disruptor	Warp disruption
+I	28518	Warp Scrambler	Khanid Navy Warp Scrambler	Warp scramble
+I	14656	Warp Scrambler	Mizuro's Modified Heavy Warp Disruptor	Warp disruption
+I	14664	Warp Scrambler	Mizuro's Modified Heavy Warp Scrambler	Warp scramble
+I	15891	Warp Scrambler	Republic Fleet Warp Disruptor	Warp disruption
+I	15893	Warp Scrambler	Republic Fleet Warp Scrambler	Warp scramble
+I	40736	Warp Scrambler	Shadow Serpentis Heavy Warp Disruptor	Warp disruption
+I	40762	Warp Scrambler	Shadow Serpentis Heavy Warp Scrambler	Warp scramble
+I	14250	Warp Scrambler	Shadow Serpentis Warp Disruptor	Warp disruption
+I	14260	Warp Scrambler	Shadow Serpentis Warp Scrambler	Warp scramble
+I	14662	Warp Scrambler	Tobias' Modified Heavy Warp Disruptor	Warp disruption
+I	14670	Warp Scrambler	Tobias' Modified Heavy Warp Scrambler	Warp scramble
+I	14248	Warp Scrambler	True Sansha Warp Disruptor	Warp disruption
+I	14258	Warp Scrambler	True Sansha Warp Scrambler	Warp scramble
+I	3242	Warp Scrambler	Warp Disruptor I	Warp disruption
+I	3244	Warp Scrambler	Warp Disruptor II	Warp disruption
+I	447	Warp Scrambler	Warp Scrambler I	Warp scramble
+I	448	Warp Scrambler	Warp Scrambler II	Warp scramble
+I	22931	Weapon Disruptor	'Distributor' Guidance Disruptor	
+I	22933	Weapon Disruptor	'Investor' Tracking Disruptor I	
+I	37545	Weapon Disruptor	A-211 Enduring Guidance Disruptor	
+I	5319	Weapon Disruptor	Baker Nunn Enduring Tracking Disruptor I	
+I	5320	Weapon Disruptor	Balmer Series Compact Tracking Disruptor I	
+I	5321	Weapon Disruptor	C-IR Compact Guidance Disruptor	
+I	5322	Weapon Disruptor	DDO Scoped Tracking Disruptor I	
+I	37543	Weapon Disruptor	Guidance Disruptor I	
+I	37546	Weapon Disruptor	Guidance Disruptor II	
+I	37544	Weapon Disruptor	Highstroke Scoped Guidance Disruptor	
+I	92451	Weapon Disruptor	Tenzin’s Modified Guidance Disruptor	
+I	2108	Weapon Disruptor	Tracking Disruptor I	
+I	2109	Weapon Disruptor	Tracking Disruptor II	
+C	Missile Launcher Light	Caldari Navy Inferno Light Missile
+C	Missile Launcher Light	Caldari Navy Mjolnir Light Missile
+C	Missile Launcher Light	Caldari Navy Nova Light Missile
+C	Missile Launcher Light	Caldari Navy Scourge Light Missile
+C	Missile Launcher Light	Civilian Scourge Light Missile
+C	Missile Launcher Light	Dread Guristas Inferno Light Missile
+C	Missile Launcher Light	Dread Guristas Mjolnir Light Missile
+C	Missile Launcher Light	Dread Guristas Nova Light Missile
+C	Missile Launcher Light	Dread Guristas Scourge Light Missile
+C	Missile Launcher Light	Guristas Inferno Light Missile
+C	Missile Launcher Light	Guristas Mjolnir Light Missile
+C	Missile Launcher Light	Guristas Nova Light Missile
+C	Missile Launcher Light	Guristas Scourge Light Missile
+C	Missile Launcher Light	Inferno Auto-Targeting Light Missile I
+C	Missile Launcher Light	Inferno Fury Light Missile
+C	Missile Launcher Light	Inferno Light Missile
+C	Missile Launcher Light	Inferno Precision Light Missile
+C	Missile Launcher Light	Legion Inferno Auto-Targeting Light Missile
+C	Missile Launcher Light	Legion Mjolnir Auto-Targeting Light Missile
+C	Missile Launcher Light	Legion Nova Auto-Targeting Light Missile
+C	Missile Launcher Light	Legion Scourge Auto-Targeting Light Missile
+C	Missile Launcher Light	Mjolnir Auto-Targeting Light Missile I
+C	Missile Launcher Light	Mjolnir Fury Light Missile
+C	Missile Launcher Light	Mjolnir Light Missile
+C	Missile Launcher Light	Mjolnir Precision Light Missile
+C	Missile Launcher Light	Nova Auto-Targeting Light Missile I
+C	Missile Launcher Light	Nova Fury Light Missile
+C	Missile Launcher Light	Nova Light Missile
+C	Missile Launcher Light	Nova Precision Light Missile
+C	Missile Launcher Light	Scourge Auto-Targeting Light Missile I
+C	Missile Launcher Light	Scourge Fury Light Missile
+C	Missile Launcher Light	Scourge Light Missile
+C	Missile Launcher Light	Scourge Precision Light Missile
+C	Missile Launcher Rapid Light	Caldari Navy Inferno Light Missile
+C	Missile Launcher Rapid Light	Caldari Navy Mjolnir Light Missile
+C	Missile Launcher Rapid Light	Caldari Navy Nova Light Missile
+C	Missile Launcher Rapid Light	Caldari Navy Scourge Light Missile
+C	Missile Launcher Rapid Light	Civilian Scourge Light Missile
+C	Missile Launcher Rapid Light	Dread Guristas Inferno Light Missile
+C	Missile Launcher Rapid Light	Dread Guristas Mjolnir Light Missile
+C	Missile Launcher Rapid Light	Dread Guristas Nova Light Missile
+C	Missile Launcher Rapid Light	Dread Guristas Scourge Light Missile
+C	Missile Launcher Rapid Light	Guristas Inferno Light Missile
+C	Missile Launcher Rapid Light	Guristas Mjolnir Light Missile
+C	Missile Launcher Rapid Light	Guristas Nova Light Missile
+C	Missile Launcher Rapid Light	Guristas Scourge Light Missile
+C	Missile Launcher Rapid Light	Inferno Auto-Targeting Light Missile I
+C	Missile Launcher Rapid Light	Inferno Fury Light Missile
+C	Missile Launcher Rapid Light	Inferno Light Missile
+C	Missile Launcher Rapid Light	Inferno Precision Light Missile
+C	Missile Launcher Rapid Light	Legion Inferno Auto-Targeting Light Missile
+C	Missile Launcher Rapid Light	Legion Mjolnir Auto-Targeting Light Missile
+C	Missile Launcher Rapid Light	Legion Nova Auto-Targeting Light Missile
+C	Missile Launcher Rapid Light	Legion Scourge Auto-Targeting Light Missile
+C	Missile Launcher Rapid Light	Mjolnir Auto-Targeting Light Missile I
+C	Missile Launcher Rapid Light	Mjolnir Fury Light Missile
+C	Missile Launcher Rapid Light	Mjolnir Light Missile
+C	Missile Launcher Rapid Light	Mjolnir Precision Light Missile
+C	Missile Launcher Rapid Light	Nova Auto-Targeting Light Missile I
+C	Missile Launcher Rapid Light	Nova Fury Light Missile
+C	Missile Launcher Rapid Light	Nova Light Missile
+C	Missile Launcher Rapid Light	Nova Precision Light Missile
+C	Missile Launcher Rapid Light	Scourge Auto-Targeting Light Missile I
+C	Missile Launcher Rapid Light	Scourge Fury Light Missile
+C	Missile Launcher Rapid Light	Scourge Light Missile
+C	Missile Launcher Rapid Light	Scourge Precision Light Missile
+C	Missile Launcher Heavy	Caldari Navy Inferno Heavy Missile
+C	Missile Launcher Heavy	Caldari Navy Mjolnir Heavy Missile
+C	Missile Launcher Heavy	Caldari Navy Nova Heavy Missile
+C	Missile Launcher Heavy	Caldari Navy Scourge Heavy Missile
+C	Missile Launcher Heavy	Dread Guristas Inferno Heavy Missile
+C	Missile Launcher Heavy	Dread Guristas Mjolnir Heavy Missile
+C	Missile Launcher Heavy	Dread Guristas Nova Heavy Missile
+C	Missile Launcher Heavy	Dread Guristas Scourge Heavy Missile
+C	Missile Launcher Heavy	Guristas Inferno Heavy Missile
+C	Missile Launcher Heavy	Guristas Mjolnir Heavy Missile
+C	Missile Launcher Heavy	Guristas Nova Heavy Missile
+C	Missile Launcher Heavy	Guristas Scourge Heavy Missile
+C	Missile Launcher Heavy	Inferno Auto-Targeting Heavy Missile I
+C	Missile Launcher Heavy	Inferno Fury Heavy Missile
+C	Missile Launcher Heavy	Inferno Heavy Missile
+C	Missile Launcher Heavy	Inferno Precision Heavy Missile
+C	Missile Launcher Heavy	Legion Inferno Auto-Targeting Heavy Missile
+C	Missile Launcher Heavy	Legion Mjolnir Auto-Targeting Heavy Missile
+C	Missile Launcher Heavy	Legion Nova Auto-Targeting Heavy Missile
+C	Missile Launcher Heavy	Legion Scourge Auto-Targeting Heavy Missile
+C	Missile Launcher Heavy	Mjolnir Auto-Targeting Heavy Missile I
+C	Missile Launcher Heavy	Mjolnir Fury Heavy Missile
+C	Missile Launcher Heavy	Mjolnir Heavy Missile
+C	Missile Launcher Heavy	Mjolnir Precision Heavy Missile
+C	Missile Launcher Heavy	Nova Auto-Targeting Heavy Missile I
+C	Missile Launcher Heavy	Nova Fury Heavy Missile
+C	Missile Launcher Heavy	Nova Heavy Missile
+C	Missile Launcher Heavy	Nova Precision Heavy Missile
+C	Missile Launcher Heavy	Scourge Auto-Targeting Heavy Missile I
+C	Missile Launcher Heavy	Scourge Fury Heavy Missile
+C	Missile Launcher Heavy	Scourge Heavy Missile
+C	Missile Launcher Heavy	Scourge Precision Heavy Missile
+C	Missile Launcher Rapid Heavy	Caldari Navy Inferno Heavy Missile
+C	Missile Launcher Rapid Heavy	Caldari Navy Mjolnir Heavy Missile
+C	Missile Launcher Rapid Heavy	Caldari Navy Nova Heavy Missile
+C	Missile Launcher Rapid Heavy	Caldari Navy Scourge Heavy Missile
+C	Missile Launcher Rapid Heavy	Dread Guristas Inferno Heavy Missile
+C	Missile Launcher Rapid Heavy	Dread Guristas Mjolnir Heavy Missile
+C	Missile Launcher Rapid Heavy	Dread Guristas Nova Heavy Missile
+C	Missile Launcher Rapid Heavy	Dread Guristas Scourge Heavy Missile
+C	Missile Launcher Rapid Heavy	Guristas Inferno Heavy Missile
+C	Missile Launcher Rapid Heavy	Guristas Mjolnir Heavy Missile
+C	Missile Launcher Rapid Heavy	Guristas Nova Heavy Missile
+C	Missile Launcher Rapid Heavy	Guristas Scourge Heavy Missile
+C	Missile Launcher Rapid Heavy	Inferno Auto-Targeting Heavy Missile I
+C	Missile Launcher Rapid Heavy	Inferno Fury Heavy Missile
+C	Missile Launcher Rapid Heavy	Inferno Heavy Missile
+C	Missile Launcher Rapid Heavy	Inferno Precision Heavy Missile
+C	Missile Launcher Rapid Heavy	Legion Inferno Auto-Targeting Heavy Missile
+C	Missile Launcher Rapid Heavy	Legion Mjolnir Auto-Targeting Heavy Missile
+C	Missile Launcher Rapid Heavy	Legion Nova Auto-Targeting Heavy Missile
+C	Missile Launcher Rapid Heavy	Legion Scourge Auto-Targeting Heavy Missile
+C	Missile Launcher Rapid Heavy	Mjolnir Auto-Targeting Heavy Missile I
+C	Missile Launcher Rapid Heavy	Mjolnir Fury Heavy Missile
+C	Missile Launcher Rapid Heavy	Mjolnir Heavy Missile
+C	Missile Launcher Rapid Heavy	Mjolnir Precision Heavy Missile
+C	Missile Launcher Rapid Heavy	Nova Auto-Targeting Heavy Missile I
+C	Missile Launcher Rapid Heavy	Nova Fury Heavy Missile
+C	Missile Launcher Rapid Heavy	Nova Heavy Missile
+C	Missile Launcher Rapid Heavy	Nova Precision Heavy Missile
+C	Missile Launcher Rapid Heavy	Scourge Auto-Targeting Heavy Missile I
+C	Missile Launcher Rapid Heavy	Scourge Fury Heavy Missile
+C	Missile Launcher Rapid Heavy	Scourge Heavy Missile
+C	Missile Launcher Rapid Heavy	Scourge Precision Heavy Missile
+C	Missile Launcher Heavy Assault	Caldari Navy Inferno Heavy Assault Missile
+C	Missile Launcher Heavy Assault	Caldari Navy Mjolnir Heavy Assault Missile
+C	Missile Launcher Heavy Assault	Caldari Navy Nova Heavy Assault Missile
+C	Missile Launcher Heavy Assault	Caldari Navy Scourge Heavy Assault Missile
+C	Missile Launcher Heavy Assault	Dread Guristas Inferno Heavy Assault Missile
+C	Missile Launcher Heavy Assault	Dread Guristas Mjolnir Heavy Assault Missile
+C	Missile Launcher Heavy Assault	Dread Guristas Nova Heavy Assault Missile
+C	Missile Launcher Heavy Assault	Dread Guristas Scourge Heavy Assault Missile
+C	Missile Launcher Heavy Assault	Guristas Inferno Heavy Assault Missile
+C	Missile Launcher Heavy Assault	Guristas Mjolnir Heavy Assault Missile
+C	Missile Launcher Heavy Assault	Guristas Nova Heavy Assault Missile
+C	Missile Launcher Heavy Assault	Guristas Scourge Heavy Assault Missile
+C	Missile Launcher Heavy Assault	Inferno Heavy Assault Missile
+C	Missile Launcher Heavy Assault	Inferno Javelin Heavy Assault Missile
+C	Missile Launcher Heavy Assault	Inferno Rage Heavy Assault Missile
+C	Missile Launcher Heavy Assault	Mjolnir Heavy Assault Missile
+C	Missile Launcher Heavy Assault	Mjolnir Javelin Heavy Assault Missile
+C	Missile Launcher Heavy Assault	Mjolnir Rage Heavy Assault Missile
+C	Missile Launcher Heavy Assault	Nova Heavy Assault Missile
+C	Missile Launcher Heavy Assault	Nova Javelin Heavy Assault Missile
+C	Missile Launcher Heavy Assault	Nova Rage Heavy Assault Missile
+C	Missile Launcher Heavy Assault	Scourge Heavy Assault Missile
+C	Missile Launcher Heavy Assault	Scourge Javelin Heavy Assault Missile
+C	Missile Launcher Heavy Assault	Scourge Rage Heavy Assault Missile
+C	Missile Launcher Cruise	Caldari Navy Inferno Cruise Missile
+C	Missile Launcher Cruise	Caldari Navy Mjolnir Cruise Missile
+C	Missile Launcher Cruise	Caldari Navy Nova Cruise Missile
+C	Missile Launcher Cruise	Caldari Navy Scourge Cruise Missile
+C	Missile Launcher Cruise	Dread Guristas Inferno Cruise Missile
+C	Missile Launcher Cruise	Dread Guristas Mjolnir Cruise Missile
+C	Missile Launcher Cruise	Dread Guristas Nova Cruise Missile
+C	Missile Launcher Cruise	Dread Guristas Scourge Cruise Missile
+C	Missile Launcher Cruise	Guristas Inferno Cruise Missile
+C	Missile Launcher Cruise	Guristas Mjolnir Cruise Missile
+C	Missile Launcher Cruise	Guristas Nova Cruise Missile
+C	Missile Launcher Cruise	Guristas Scourge Cruise Missile
+C	Missile Launcher Cruise	Inferno Auto-Targeting Cruise Missile I
+C	Missile Launcher Cruise	Inferno Cruise Missile
+C	Missile Launcher Cruise	Inferno Fury Cruise Missile
+C	Missile Launcher Cruise	Inferno Precision Cruise Missile
+C	Missile Launcher Cruise	Legion Inferno Auto-Targeting Cruise Missile
+C	Missile Launcher Cruise	Legion Mjolnir Auto-Targeting Cruise Missile
+C	Missile Launcher Cruise	Legion Nova Auto-Targeting Cruise Missile
+C	Missile Launcher Cruise	Legion Scourge Auto-Targeting Cruise Missile
+C	Missile Launcher Cruise	Mjolnir Auto-Targeting Cruise Missile I
+C	Missile Launcher Cruise	Mjolnir Cruise Missile
+C	Missile Launcher Cruise	Mjolnir Fury Cruise Missile
+C	Missile Launcher Cruise	Mjolnir Precision Cruise Missile
+C	Missile Launcher Cruise	Nova Auto-Targeting Cruise Missile I
+C	Missile Launcher Cruise	Nova Cruise Missile
+C	Missile Launcher Cruise	Nova Fury Cruise Missile
+C	Missile Launcher Cruise	Nova Precision Cruise Missile
+C	Missile Launcher Cruise	Scourge Auto-Targeting Cruise Missile I
+C	Missile Launcher Cruise	Scourge Cruise Missile
+C	Missile Launcher Cruise	Scourge Fury Cruise Missile
+C	Missile Launcher Cruise	Scourge Precision Cruise Missile
+C	Missile Launcher Torpedo	Caldari Navy Inferno Torpedo
+C	Missile Launcher Torpedo	Caldari Navy Mjolnir Torpedo
+C	Missile Launcher Torpedo	Caldari Navy Nova Torpedo
+C	Missile Launcher Torpedo	Caldari Navy Scourge Torpedo
+C	Missile Launcher Torpedo	Dread Guristas Inferno Torpedo
+C	Missile Launcher Torpedo	Dread Guristas Mjolnir Torpedo
+C	Missile Launcher Torpedo	Dread Guristas Nova Torpedo
+C	Missile Launcher Torpedo	Dread Guristas Scourge Torpedo
+C	Missile Launcher Torpedo	Guristas Inferno Torpedo
+C	Missile Launcher Torpedo	Guristas Mjolnir Torpedo
+C	Missile Launcher Torpedo	Guristas Nova Torpedo
+C	Missile Launcher Torpedo	Guristas Scourge Torpedo
+C	Missile Launcher Torpedo	Inferno Javelin Torpedo
+C	Missile Launcher Torpedo	Inferno Rage Torpedo
+C	Missile Launcher Torpedo	Inferno Torpedo
+C	Missile Launcher Torpedo	Mjolnir Javelin Torpedo
+C	Missile Launcher Torpedo	Mjolnir Rage Torpedo
+C	Missile Launcher Torpedo	Mjolnir Torpedo
+C	Missile Launcher Torpedo	Nova Javelin Torpedo
+C	Missile Launcher Torpedo	Nova Rage Torpedo
+C	Missile Launcher Torpedo	Nova Torpedo
+C	Missile Launcher Torpedo	Scourge Javelin Torpedo
+C	Missile Launcher Torpedo	Scourge Rage Torpedo
+C	Missile Launcher Torpedo	Scourge Torpedo
+C	Missile Launcher Rapid Torpedo	Caldari Navy Inferno Torpedo
+C	Missile Launcher Rapid Torpedo	Caldari Navy Mjolnir Torpedo
+C	Missile Launcher Rapid Torpedo	Caldari Navy Nova Torpedo
+C	Missile Launcher Rapid Torpedo	Caldari Navy Scourge Torpedo
+C	Missile Launcher Rapid Torpedo	Dread Guristas Inferno Torpedo
+C	Missile Launcher Rapid Torpedo	Dread Guristas Mjolnir Torpedo
+C	Missile Launcher Rapid Torpedo	Dread Guristas Nova Torpedo
+C	Missile Launcher Rapid Torpedo	Dread Guristas Scourge Torpedo
+C	Missile Launcher Rapid Torpedo	Guristas Inferno Torpedo
+C	Missile Launcher Rapid Torpedo	Guristas Mjolnir Torpedo
+C	Missile Launcher Rapid Torpedo	Guristas Nova Torpedo
+C	Missile Launcher Rapid Torpedo	Guristas Scourge Torpedo
+C	Missile Launcher Rapid Torpedo	Inferno Javelin Torpedo
+C	Missile Launcher Rapid Torpedo	Inferno Rage Torpedo
+C	Missile Launcher Rapid Torpedo	Inferno Torpedo
+C	Missile Launcher Rapid Torpedo	Mjolnir Javelin Torpedo
+C	Missile Launcher Rapid Torpedo	Mjolnir Rage Torpedo
+C	Missile Launcher Rapid Torpedo	Mjolnir Torpedo
+C	Missile Launcher Rapid Torpedo	Nova Javelin Torpedo
+C	Missile Launcher Rapid Torpedo	Nova Rage Torpedo
+C	Missile Launcher Rapid Torpedo	Nova Torpedo
+C	Missile Launcher Rapid Torpedo	Scourge Javelin Torpedo
+C	Missile Launcher Rapid Torpedo	Scourge Rage Torpedo
+C	Missile Launcher Rapid Torpedo	Scourge Torpedo
+C	Missile Launcher Rocket	Caldari Navy Inferno Rocket
+C	Missile Launcher Rocket	Caldari Navy Mjolnir Rocket
+C	Missile Launcher Rocket	Caldari Navy Nova Rocket
+C	Missile Launcher Rocket	Caldari Navy Scourge Rocket
+C	Missile Launcher Rocket	Dread Guristas Inferno Rocket
+C	Missile Launcher Rocket	Dread Guristas Mjolnir Rocket
+C	Missile Launcher Rocket	Dread Guristas Nova Rocket
+C	Missile Launcher Rocket	Dread Guristas Scourge Rocket
+C	Missile Launcher Rocket	Guristas Inferno Rocket
+C	Missile Launcher Rocket	Guristas Mjolnir Rocket
+C	Missile Launcher Rocket	Guristas Nova Rocket
+C	Missile Launcher Rocket	Guristas Scourge Rocket
+C	Missile Launcher Rocket	Inferno Javelin Rocket
+C	Missile Launcher Rocket	Inferno Rage Rocket
+C	Missile Launcher Rocket	Inferno Rocket
+C	Missile Launcher Rocket	Mjolnir Javelin Rocket
+C	Missile Launcher Rocket	Mjolnir Rage Rocket
+C	Missile Launcher Rocket	Mjolnir Rocket
+C	Missile Launcher Rocket	Nova Javelin Rocket
+C	Missile Launcher Rocket	Nova Rage Rocket
+C	Missile Launcher Rocket	Nova Rocket
+C	Missile Launcher Rocket	Scourge Javelin Rocket
+C	Missile Launcher Rocket	Scourge Rage Rocket
+C	Missile Launcher Rocket	Scourge Rocket
+C	Missile Launcher XL Cruise	Guristas Inferno XL Cruise Missile
+C	Missile Launcher XL Cruise	Guristas Mjolnir XL Cruise Missile
+C	Missile Launcher XL Cruise	Guristas Nova XL Cruise Missile
+C	Missile Launcher XL Cruise	Guristas Scourge XL Cruise Missile
+C	Missile Launcher XL Cruise	Inferno Fury XL Cruise Missile
+C	Missile Launcher XL Cruise	Inferno Precision XL Cruise Missile
+C	Missile Launcher XL Cruise	Inferno XL Cruise Missile
+C	Missile Launcher XL Cruise	Mjolnir Fury XL Cruise Missile
+C	Missile Launcher XL Cruise	Mjolnir Precision XL Cruise Missile
+C	Missile Launcher XL Cruise	Mjolnir XL Cruise Missile
+C	Missile Launcher XL Cruise	Nova Fury XL Cruise Missile
+C	Missile Launcher XL Cruise	Nova Precision XL Cruise Missile
+C	Missile Launcher XL Cruise	Nova XL Cruise Missile
+C	Missile Launcher XL Cruise	Scourge Fury XL Cruise Missile
+C	Missile Launcher XL Cruise	Scourge Precision XL Cruise Missile
+C	Missile Launcher XL Cruise	Scourge XL Cruise Missile
+C	Missile Launcher XL Torpedo	Guristas Inferno XL Torpedo
+C	Missile Launcher XL Torpedo	Guristas Mjolnir XL Torpedo
+C	Missile Launcher XL Torpedo	Guristas Nova XL Torpedo
+C	Missile Launcher XL Torpedo	Guristas Scourge XL Torpedo
+C	Missile Launcher XL Torpedo	Inferno Javelin XL Torpedo
+C	Missile Launcher XL Torpedo	Inferno Rage XL Torpedo
+C	Missile Launcher XL Torpedo	Inferno XL Torpedo
+C	Missile Launcher XL Torpedo	Mjolnir Javelin XL Torpedo
+C	Missile Launcher XL Torpedo	Mjolnir Rage XL Torpedo
+C	Missile Launcher XL Torpedo	Mjolnir XL Torpedo
+C	Missile Launcher XL Torpedo	Nova Javelin XL Torpedo
+C	Missile Launcher XL Torpedo	Nova Rage XL Torpedo
+C	Missile Launcher XL Torpedo	Nova XL Torpedo
+C	Missile Launcher XL Torpedo	Scourge Javelin XL Torpedo
+C	Missile Launcher XL Torpedo	Scourge Rage XL Torpedo
+C	Missile Launcher XL Torpedo	Scourge XL Torpedo
+C	Missile Launcher Defender	Defender Missile I
+C	Missile Launcher Bomb	Concussion Bomb
+C	Missile Launcher Bomb	Electron Bomb
+C	Missile Launcher Bomb	Focused Void Bomb
+C	Missile Launcher Bomb	Lockbreaker Bomb
+C	Missile Launcher Bomb	Scorch Bomb
+C	Missile Launcher Bomb	Shrapnel Bomb
+C	Missile Launcher Bomb	Standup Heavy Guided Bomb
+C	Missile Launcher Bomb	Standup Light Guided Bomb
+C	Missile Launcher Bomb	Void Bomb
