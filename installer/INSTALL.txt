@@ -1,0 +1,11 @@
+Naga Preview v0.14.1 - install
+
+1. Extract this zip (right-click > Extract All).
+2. Double-click Install.cmd. It copies NagaPreview.exe to %LOCALAPPDATA%\Programs\NagaPreview,
+   adds Start menu and desktop shortcuts and an entry in Settings > Apps, then starts the app.
+   No admin rights or .NET install needed (the runtime is built in).
+
+To uninstall: Settings > Apps > Naga Preview, or run Uninstall.cmd in the install folder.
+Your settings (%LOCALAPPDATA%\NagaPreview\settings.json) are kept.
+
+Or skip installing: NagaPreview.exe runs directly from the extracted folder.
