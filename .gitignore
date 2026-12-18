@@ -1,0 +1,21 @@
+# Build output
+bin/
+obj/
+publish/
+dist/
+
+# IDE / user files
+.vs/
+.idea/
+*.user
+
+# Logs
+*.log
+crash-report.log
+
+# Local backups
+*-backup/
+
+# OS files
+Thumbs.db
+desktop.ini
