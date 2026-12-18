@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>NagaPreview</AssemblyName>
+    <!-- v0.14.1: Naga Preview logo (Assets/make_icons.py builds it from the artwork). Exe, taskbar, Start menu. -->
+    <ApplicationIcon>Assets\naga.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Stargate map for Intel Monitoring (CCP static data export). -->
+    <EmbeddedResource Include="Data\eve-map.txt" LogicalName="NagaPreview.eve-map.txt" />
+    <!-- Module catalogue for Active Alerts (from the EVE static data). -->
+    <EmbeddedResource Include="Data\modules.txt" LogicalName="NagaPreview.modules.txt" />
+    <!-- v0.14: ship and off-map system names for Killboard intel (from the EVE static data). -->
+    <EmbeddedResource Include="Data\killboard-names.txt" LogicalName="NagaPreview.killboard-names.txt" />
+    <!-- v0.14: built-in alert sounds, made for Naga Preview (Sounds\make_sounds.py). -->
+    <EmbeddedResource Include="Sounds\*.wav" LogicalName="NagaPreview.Sounds.%(Filename)%(Extension)" />
+    <!-- v0.14.1: window icon and the logo in the main window's header. -->
+    <Resource Include="Assets\naga.ico" />
+    <Resource Include="Assets\naga-128.png" />
+  </ItemGroup>
+</Project>
