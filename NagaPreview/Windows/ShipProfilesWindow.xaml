@@ -1,0 +1,17 @@
+<Window x:Class="NagaPreview.Windows.ShipProfilesWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Ship profiles" Icon="pack://application:,,,/Assets/naga.ico" Width="760" Height="520" MinWidth="680" MinHeight="460" Background="#0E1528" Foreground="White" WindowStartupLocation="CenterOwner">
+ <Window.Resources><Style TargetType="Button"><Setter Property="Margin" Value="4"/><Setter Property="Padding" Value="10,6"/></Style><Style TargetType="TextBlock"><Setter Property="Margin" Value="4"/></Style><Style TargetType="TextBox"><Setter Property="Margin" Value="4"/><Setter Property="Padding" Value="4"/></Style></Window.Resources>
+ <Grid Margin="14"><Grid.ColumnDefinitions><ColumnDefinition Width="220"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+  <DockPanel Grid.Column="0" Margin="0,0,12,0"><StackPanel DockPanel.Dock="Bottom"><Button Click="Add_Click">Add profile</Button><Button Click="Delete_Click">Delete selected</Button></StackPanel><ListBox x:Name="ProfilesList" SelectionChanged="ProfilesList_SelectionChanged" DisplayMemberPath="Name" Background="#15213F" Foreground="White"/></DockPanel>
+  <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto"><StackPanel>
+   <TextBlock Text="Ship profile" FontSize="22" FontWeight="Bold" Foreground="#3FE0C8"/>
+   <TextBlock Text="Profile name"/><TextBox x:Name="NameBox"/>
+   <TextBlock Text="Ship type (optional)"/><TextBox x:Name="TypeBox"/>
+   <TextBlock Text="Maximum hit points (fitted ship)" FontWeight="Bold" Margin="4,12,4,4"/>
+   <UniformGrid Columns="3"><StackPanel><TextBlock Text="Shield HP"/><TextBox x:Name="ShieldHpBox"/></StackPanel><StackPanel><TextBlock Text="Armor HP"/><TextBox x:Name="ArmorHpBox"/></StackPanel><StackPanel><TextBlock Text="Hull HP"/><TextBox x:Name="HullHpBox"/></StackPanel></UniformGrid>
+   <TextBlock Text="Warn at or below (%)" FontWeight="Bold" Margin="4,12,4,4"/>
+   <UniformGrid Columns="3"><StackPanel><TextBlock Text="Shield %"/><TextBox x:Name="ShieldPctBox"/></StackPanel><StackPanel><TextBlock Text="Armor %"/><TextBox x:Name="ArmorPctBox"/></StackPanel><StackPanel><TextBlock Text="Hull %"/><TextBox x:Name="HullPctBox"/></StackPanel></UniformGrid>
+   <TextBlock Text="Values are saved locally. HP values are used when an external feed supplies current HP; otherwise the feed's percentages are used." TextWrapping="Wrap" Foreground="#E5B67B" Margin="4,12"/>
+   <Button Content="Save profile" HorizontalAlignment="Left" Click="Save_Click"/>
+  </StackPanel></ScrollViewer>
+ </Grid>
+</Window>
