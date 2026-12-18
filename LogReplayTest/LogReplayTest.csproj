@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Console test harness for the combat-log parser. Runs on any OS; does not build the WPF app. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DefineConstants>$(DefineConstants);NEWAPI</DefineConstants>
+    <NoWarn>CS8632</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="../NagaPreview/Models/*.cs" />
+    <Compile Include="../NagaPreview/Services/*.cs" Exclude="../NagaPreview/Services/AlertSoundPlayer.cs" />
+    <EmbeddedResource Include="../NagaPreview/Data/eve-map.txt" LogicalName="NagaPreview.eve-map.txt" />
+    <EmbeddedResource Include="../NagaPreview/Data/modules.txt" LogicalName="NagaPreview.modules.txt" />
+    <EmbeddedResource Include="../NagaPreview/Data/killboard-names.txt" LogicalName="NagaPreview.killboard-names.txt" />
+  </ItemGroup>
+</Project>
