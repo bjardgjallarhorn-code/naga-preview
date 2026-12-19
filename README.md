@@ -157,6 +157,7 @@ Every build is kept as a release: <https://github.com/bjardgjallarhorn-code/naga
 
 | Version | Date | Highlights |
 |---|---|---|
+| [0.14.3](https://github.com/bjardgjallarhorn-code/naga-preview/releases/tag/v0.14.3) | 2026-12-18 | Linux: intel/tank alert sound plays even when the desktop has no event sounds; clearer sound names |
 | [0.14.2](https://github.com/bjardgjallarhorn-code/naga-preview/releases/tag/v0.14.2) | 2026-12-18 | Security hardening: verified release builds, input limits, safer custom sounds |
 | [0.14.1](https://github.com/bjardgjallarhorn-code/naga-preview/releases/tag/v0.14.1) | 2026-12-13 | Stability: safety net, auto-restart, new logo, crash fix |
 | [0.14.0](https://github.com/bjardgjallarhorn-code/naga-preview/releases/tag/v0.14.0) | 2026-12-05 | Killboard intel, Sounds tab |

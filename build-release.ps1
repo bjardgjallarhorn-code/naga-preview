@@ -9,7 +9,7 @@
 # provenance attestation; a zip made here is a local build and carries neither.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$version = '0.14.2'
+$version = '0.14.3'
 Start-Transcript -Path (Join-Path $root 'build.log') -Force | Out-Null
 $code = 0
 try {

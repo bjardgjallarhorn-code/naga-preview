@@ -86,7 +86,7 @@ internal sealed partial class App
         }));
         G.Add(volume, row.VolumeText = G.Width(G.Label("", wrap: false), 42));
         G.Flow(line, volume);
-        G.Flow(line, G.Button("▶ Test", () => { PlayAlertSound(slot); G.Text(_soundStatus, $"Played the {SoundLabel(slot)} sound: {DescribeSound(SoundFor(slot))}."); }, small: true));
+        G.Flow(line, G.Button("▶ Test", () => { G.Text(_soundStatus, $"Testing the {SoundLabel(slot)} sound: {DescribeSound(SoundFor(slot))}."); PlayAlertSound(slot); }, small: true));
         G.Flow(line, G.Button("Set custom sound…", () => PickCustomSound(slot), small: true));
         G.Add(panel, line);
         G.Add(panel, row.Note = Hint(""));
@@ -128,7 +128,7 @@ internal sealed partial class App
             G.Text(row.VolumeText, $"{s.Volume}%");
             bool desktop = SoundCatalog.IsWindows(s.Choice);
             G.Enabled(row.Volume, !desktop);
-            var note = desktop ? (SoundPlayer.Which("canberra-gtk-play") != null ? "Desktop sounds play at the desktop's event-sound volume." : "canberra-gtk-play isn't installed, so a built-in sound plays instead.")
+            var note = desktop ? (SoundPlayer.Which("canberra-gtk-play") != null ? "Desktop sounds play at the desktop's event-sound volume. If the desktop has no such sound, or event sounds are off, a built-in sound plays instead." : "canberra-gtk-play isn't installed, so a built-in sound plays instead.")
                 : s.Choice == SoundCatalog.Custom && !CustomFileOk(s) ? "The custom sound file is missing, so nothing plays. Use Set custom sound… again."
                 : CustomFormatBlocked(s) ? "This custom sound isn't a WAV and other formats are switched off, so nothing plays. Tick \"Also allow other formats\" below, or pick a WAV."
                 : "";
@@ -147,8 +147,8 @@ internal sealed partial class App
         s.Choice = id;
         SettingsStore.Save(_settings);
         Loop.Post(RefreshSoundRows);
-        PlayAlertSound(slot);   // let the user hear what they picked
         G.Text(_soundStatus, $"{SoundLabel(slot)}: {DescribeSound(s)}.");
+        PlayAlertSound(slot);   // let the user hear what they picked (a problem playing it replaces the line above)
     }
 
     // "Set custom sound…": pick a WAV (or, when allowed, another format); a WAV is rewritten as a clean copy, then
