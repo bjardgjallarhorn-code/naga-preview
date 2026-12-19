@@ -57,6 +57,7 @@ internal static unsafe class Gtk
     [DllImport(GLib)] public static extern uint g_unix_fd_add(int fd, int condition, delegate* unmanaged<int, int, nint, int> function, nint data);
     [DllImport(GLib)] public static extern void g_free(nint memory);
     [DllImport(GLib)] public static extern void g_list_free(nint list);
+    [DllImport(GLib)] public static extern void g_slist_free(nint list);
 
     // GObject
     [DllImport(GObject)] public static extern ulong g_signal_connect_data(nint instance, [MarshalAs(UnmanagedType.LPUTF8Str)] string signal,
@@ -210,6 +211,10 @@ internal static unsafe class Gtk
     [DllImport(Lib)] public static extern nint gtk_file_chooser_get_filename(nint chooser);
     [DllImport(Lib)] public static extern int gtk_file_chooser_set_current_folder(nint chooser, [MarshalAs(UnmanagedType.LPUTF8Str)] string folder);
     [DllImport(Lib)] public static extern void gtk_file_chooser_add_filter(nint chooser, nint filter);
+    [DllImport(Lib)] public static extern void gtk_file_chooser_set_show_hidden(nint chooser, int show);
+    [DllImport(Lib)] public static extern void gtk_file_chooser_set_select_multiple(nint chooser, int multiple);
+    [DllImport(Lib)] public static extern nint gtk_file_chooser_get_filenames(nint chooser);   // GSList of char*
+    [DllImport(Lib)] public static extern int gtk_file_chooser_add_shortcut_folder(nint chooser, [MarshalAs(UnmanagedType.LPUTF8Str)] string folder, nint error);
     [DllImport(Lib)] public static extern nint gtk_file_filter_new();
     [DllImport(Lib)] public static extern void gtk_file_filter_set_name(nint filter, [MarshalAs(UnmanagedType.LPUTF8Str)] string name);
     [DllImport(Lib)] public static extern void gtk_file_filter_add_pattern(nint filter, [MarshalAs(UnmanagedType.LPUTF8Str)] string pattern);

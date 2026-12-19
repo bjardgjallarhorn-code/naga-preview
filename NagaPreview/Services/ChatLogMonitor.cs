@@ -55,6 +55,19 @@ public sealed class ChatLogMonitor
         set { if (!string.Equals(_directory, value, StringComparison.OrdinalIgnoreCase)) { _directory = value; _cursors.Clear(); _nextScanAt = 0; } }
     }
 
+    // Linux: more Chatlogs folders read beside Directory (EVE clients in other Wine / Proton prefixes). Empty on Windows.
+    private IReadOnlyList<string> _extraDirectories = Array.Empty<string>();
+    public IReadOnlyList<string> ExtraDirectories
+    {
+        get => _extraDirectories;
+        set
+        {
+            var next = (value ?? Array.Empty<string>()).ToArray();
+            if (next.SequenceEqual(_extraDirectories, StringComparer.Ordinal)) return;
+            _extraDirectories = next; _cursors.Clear(); _nextScanAt = 0;
+        }
+    }
+
     public IReadOnlyDictionary<string, string> CurrentSystems => _systems;
     // The last system on the stargate map each character was in (it stays put while they're in a wormhole or
     // abyssal pocket). Needs IsKnownSpace; read from the whole Local log, so it survives entering J-space mid-session.
@@ -86,35 +99,45 @@ public sealed class ChatLogMonitor
 
     private void Rescan()
     {
-        if (!System.IO.Directory.Exists(_directory)) { _cursors.Clear(); return; }
+        var folders = LogDirectories.Combine(_directory, _extraDirectories).Where(System.IO.Directory.Exists).ToList();
+        if (folders.Count == 0) { _cursors.Clear(); return; }
         var cutoff = DateTime.UtcNow - ActiveWindow;
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var newest = new Dictionary<(string, string), (string Path, DateTime Created)>();
-        try
+        bool anyRead = false;
+        foreach (var folder in folders)
         {
-            var recent = new FileSystemEnumerable<(string Path, string Name, DateTime Created)>(_directory,
-                (ref FileSystemEntry e) => (e.ToFullPath(), e.FileName.ToString(), LogFileTime.Created(e.FileName, e.CreationTimeUtc.UtcDateTime)),
-                new EnumerationOptions { IgnoreInaccessible = true, RecurseSubdirectories = false })
+            try
             {
-                ShouldIncludePredicate = (ref FileSystemEntry e) => !e.IsDirectory &&
-                    e.FileName.EndsWith(".txt", StringComparison.OrdinalIgnoreCase) &&
-                    (e.LastWriteTimeUtc.UtcDateTime >= cutoff || e.CreationTimeUtc.UtcDateTime >= cutoff)
-            };
-            foreach (var (path, name, created) in recent)
+                var recent = new FileSystemEnumerable<(string Path, string Name, DateTime Created)>(folder,
+                    (ref FileSystemEntry e) => (e.ToFullPath(), e.FileName.ToString(), LogFileTime.Created(e.FileName, e.CreationTimeUtc.UtcDateTime)),
+                    new EnumerationOptions { IgnoreInaccessible = true, RecurseSubdirectories = false })
+                {
+                    ShouldIncludePredicate = (ref FileSystemEntry e) => !e.IsDirectory &&
+                        e.FileName.EndsWith(".txt", StringComparison.OrdinalIgnoreCase) &&
+                        (e.LastWriteTimeUtc.UtcDateTime >= cutoff || e.CreationTimeUtc.UtcDateTime >= cutoff)
+                };
+                foreach (var (path, name, created) in recent)
+                {
+                    var m = FileName.Match(name);
+                    if (!m.Success) continue;
+                    var channel = m.Groups["channel"].Value;
+                    _seenChannels.Add(channel);
+                    bool isLocal = channel.Equals("Local", StringComparison.OrdinalIgnoreCase);
+                    if (!isLocal && !_intelChannels.Contains(channel)) continue;
+                    // Only the newest log per channel and character is live (across all folders).
+                    var key = (channel.ToUpperInvariant(), m.Groups["id"].Value);
+                    if (!newest.TryGetValue(key, out var best) || created > best.Created) newest[key] = (path, created);
+                }
+                anyRead = true;
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
             {
-                var m = FileName.Match(name);
-                if (!m.Success) continue;
-                var channel = m.Groups["channel"].Value;
-                _seenChannels.Add(channel);
-                bool isLocal = channel.Equals("Local", StringComparison.OrdinalIgnoreCase);
-                if (!isLocal && !_intelChannels.Contains(channel)) continue;
-                // Only the newest log per channel and character is live.
-                var key = (channel.ToUpperInvariant(), m.Groups["id"].Value);
-                if (!newest.TryGetValue(key, out var best) || created > best.Created) newest[key] = (path, created);
+                // This folder can't be listed right now: keep following the logs already open in it.
+                foreach (var key in _cursors.Keys) if (LogDirectories.Holds(folder, key)) seen.Add(key);
             }
         }
-        catch (IOException) { return; }
-        catch (UnauthorizedAccessException) { return; }
+        if (!anyRead) return;
 
         foreach (var ((channel, id), file) in newest)
         {

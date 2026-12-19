@@ -14,9 +14,13 @@ internal sealed partial class App
 {
     private readonly Dictionary<nint, DateTime> _clientActivity = new();
     private nint _autoMinimizeBox, _idleMinimizeBox, _idleMinutesBox, _neverMinimizePanel, _restartAfterErrorBox, _stabilityStatus;
-    private nint _fpsSlider, _fpsText, _logFolderBox, _logFolderStatus, _autoLogsBox;
+    private nint _fpsSlider, _fpsText, _logFolderStatus, _autoLogsBox, _logFoldersPanel, _logAddEntry, _logFoundRow, _logFoundCombo, _logSummary;
     private int _shownCaught;
-    private string? _detectedLogs;
+    private List<string> _detectedLogs = new();
+    private List<WatchedLogFolder> _watchedLogs = new();
+    private List<string> _foundChoices = new();
+    private string _logSignature = "";
+    private bool _logFoldersMigrated;
     private long _nextLogCheck;
 
     private bool ReadsGameLogs => _settings.CombatAlertsEnabled || _settings.LogTankEstimationEnabled || _settings.IdleMinimizeEnabled || ModuleIconsWanted;
@@ -60,23 +64,35 @@ internal sealed partial class App
         G.Add(page, fps);
         G.Add(page, Hint("How often each preview redraws its client picture. The scaling is done by the X server, but lower is lighter on older machines; 10–20 is plenty for watching other clients. Warnings always animate smoothly."));
 
-        G.Add(page, G.Heading("EVE log folder", 14));
-        G.Add(page, Hint("Combat, tank, idle and module alerts read EVE's game logs; intel reads its chat logs. Under Wine or Proton they are inside the prefix, e.g. ~/.steam/steam/steamapps/compatdata/8500/pfx/drive_c/users/steamuser/Documents/EVE/logs. Naga Preview finds the folder by itself; set it here if it picks the wrong one."));
-        G.Add(page, _autoLogsBox = G.Check("Find EVE's log folder automatically (Steam / Proton, Lutris, Bottles, Wine)", _linux.AutoDetectLogs, on =>
+        G.Add(page, G.Heading("EVE log folders", 14));
+        G.Add(page, Hint("Combat, tank, idle and module alerts read EVE's game logs; intel reads its chat logs. Under Wine or Proton they are inside the prefix EVE runs in, " +
+                         "e.g. ~/.steam/steam/steamapps/compatdata/8500/pfx/drive_c/users/steamuser/Documents/EVE/logs. Add your own folders here if automatic finding misses them, " +
+                         "or if your clients run in more than one prefix: all of them are read together. Any level works: the prefix, Documents, EVE/logs, or the Gamelogs and Chatlogs folders on their own."));
+        G.Add(page, _autoLogsBox = G.Check("Also find EVE's log folders automatically (Steam / Proton, Lutris, Bottles, Heroic, Wine)", _linux.AutoDetectLogs, on =>
         {
             _linux.AutoDetectLogs = on;
             _linux.Save();
-            ApplyLogFolders();
+            ApplyLogFolders(redetect: true);
+            G.Text(_logFolderStatus, on ? "Automatic finding is on: every EVE log folder found on this computer is read, plus your own."
+                                        : "Automatic finding is off: only the folders you added are read.");
         }));
-        var folder = G.HBox(4);
-        G.Add(folder, _logFolderBox = G.Entry(LogFolderSetting() ?? "", 40, text => { SetLogFolder(text.Trim()); }), expand: true);
-        G.Add(folder, G.Button("Browse…", () =>
-        {
-            if (G.PickFolder(_window, "Choose EVE's logs folder (the one holding Gamelogs and Chatlogs)", _detectedLogs) is { } picked) SetLogFolder(picked);
-        }));
-        G.Add(folder, G.Button("Detect again", () => { _linux.AutoDetectLogs = true; G.SetChecked(_autoLogsBox, true); _linux.Save(); ApplyLogFolders(); }));
-        G.Add(page, folder);
+        G.Add(page, G.Margin(_logFoldersPanel = G.VBox(4), 0, 4, 0, 4));
+        var add = G.HBox(4);
+        G.Add(add, _logAddEntry = G.Entry("", 40), expand: true);
+        Gtk.gtk_entry_set_placeholder_text(_logAddEntry, "Type or paste a folder: ~/Games/eve/drive_c/…, file://…, Z:\\home\\…");
+        G.On(_logAddEntry, "activate", AddTypedLogFolder);
+        G.Add(add, G.Button("Add", AddTypedLogFolder));
+        G.Add(add, G.Button("Browse…", BrowseLogFolders, "Hidden folders such as ~/.steam are shown. You can pick several folders at once."));
+        G.Add(page, add);
+        _logFoundRow = G.HBox(4);
+        G.Add(_logFoundRow, G.Label("Found on this computer:", wrap: false));
+        G.Add(_logFoundRow, _logFoundCombo = G.Combo(Array.Empty<string>(), -1, _ => { }), expand: true);
+        G.Add(_logFoundRow, G.Button("Add this one", AddFoundLogFolder));
+        G.Add(_logFoundRow, G.Button("Look again", () => ApplyLogFolders(redetect: true)));
+        G.Add(page, G.Margin(_logFoundRow, 0, 4, 0, 0));
         G.Add(page, _logFolderStatus = G.Label("", "status"));
+        G.Add(page, _logSummary = G.Label("", "hint"));
+        AfterShow += () => ApplyLogFolders();
 
         G.Add(page, G.Heading("Stability", 14));
         G.Add(page, Hint("If something unexpected goes wrong (an unusual log line, a preview that fails to draw), Naga Preview writes the details to crash.log and keeps running. If it hits an error it can't continue from, it can start a fresh copy of itself."));
@@ -205,62 +221,221 @@ internal sealed partial class App
         Gtk.gtk_widget_show_all(_neverMinimizePanel);
     }
 
-    // ---------- EVE log folder ----------
+    // ---------- EVE log folders ----------
+    // Read = the folders the player added (linux.json LogFolders) plus, while automatic finding is on, every EVE logs
+    // folder found in a Wine / Proton prefix. Each resolves to a Gamelogs and/or Chatlogs folder; the game-log monitor
+    // reads all the Gamelogs folders and the chat monitor all the Chatlogs folders.
 
-    // The user's own choice (shared settings keep Gamelogs and Chatlogs separately; both point into one logs folder).
-    private string? LogFolderSetting()
+    private sealed record WatchedLogFolder(string Folder, bool Auto, LogFolders.Resolved Resolved);
+
+    private void ApplyLogFolders(bool redetect = false)
     {
-        var combat = _settings.CombatLogDirectory;
-        if (string.IsNullOrWhiteSpace(combat)) return null;
-        return Path.GetFileName(combat.TrimEnd('/')).Equals("Gamelogs", StringComparison.OrdinalIgnoreCase) ? Path.GetDirectoryName(combat.TrimEnd('/')) : combat;
+        MigrateLogFolders();
+        if (redetect || _linux.AutoDetectLogs) _detectedLogs = LinuxPaths.DetectAllEveLogs();
+        var watched = new List<WatchedLogFolder>();
+        var seenGame = new HashSet<string>(StringComparer.Ordinal);
+        var seenChat = new HashSet<string>(StringComparer.Ordinal);
+        bool Covers(LogFolders.Resolved r) =>
+            (r.GameLogs == null || seenGame.Contains(LogFolders.RealPath(r.GameLogs))) && (r.ChatLogs == null || seenChat.Contains(LogFolders.RealPath(r.ChatLogs)));
+        void Take(string folder, bool auto)
+        {
+            var r = LogFolders.Resolve(folder);
+            if (auto && (!r.Usable || Covers(r))) return;   // found folders already covered by the player's own are not listed twice
+            watched.Add(new(folder, auto, r));
+            if (r.GameLogs != null) seenGame.Add(LogFolders.RealPath(r.GameLogs));
+            if (r.ChatLogs != null) seenChat.Add(LogFolders.RealPath(r.ChatLogs));
+        }
+        foreach (var f in _linux.LogFolders) Take(f, false);
+        if (_linux.AutoDetectLogs) foreach (var f in _detectedLogs) Take(f, true);
+        _watchedLogs = watched;
+
+        var game = Distinct(watched.Select(w => w.Resolved.GameLogs));
+        var chat = Distinct(watched.Select(w => w.Resolved.ChatLogs));
+        _combat.LogDirectory = game.FirstOrDefault() ?? "";
+        _combat.ExtraDirectories = game.Skip(1).ToList();
+        _chat.Directory = chat.FirstOrDefault() ?? "";
+        _chat.ExtraDirectories = chat.Skip(1).ToList();
+
+        // The shared settings keep one Gamelogs and one Chatlogs folder; they hold the first of the player's own.
+        var mine = watched.Where(w => !w.Auto).ToList();
+        var firstGame = mine.Select(w => w.Resolved.GameLogs).FirstOrDefault(g => g != null) ?? "";
+        var firstChat = mine.Select(w => w.Resolved.ChatLogs).FirstOrDefault(c => c != null) ?? "";
+        if (_settings.CombatLogDirectory != firstGame || _settings.ChatLogDirectory != firstChat)
+        {
+            _settings.CombatLogDirectory = firstGame;
+            _settings.ChatLogDirectory = firstChat;
+            SettingsStore.Save(_settings);
+        }
+        _nextLogCheck = Environment.TickCount64 + 30_000;
+        ShowLogFolders(game, chat);
     }
 
-    private void SetLogFolder(string folder)
+    private static List<string> Distinct(IEnumerable<string?> folders)
     {
-        if (folder.Length == 0) { _settings.CombatLogDirectory = ""; _settings.ChatLogDirectory = ""; }
+        var list = new List<string>();
+        var real = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var f in folders)
+            if (f != null && real.Add(LogFolders.RealPath(f))) list.Add(f);
+        return list;
+    }
+
+    // Before v0.14.2 the Linux build kept one chosen folder in the shared settings (CombatLogDirectory / ChatLogDirectory).
+    private void MigrateLogFolders()
+    {
+        if (_logFoldersMigrated) return;
+        _logFoldersMigrated = true;
+        if (_linux.LogFolders.Count > 0 || _linux.AutoDetectLogs) return;
+        foreach (var old in new[] { _settings.CombatLogDirectory, _settings.ChatLogDirectory })
+        {
+            if (string.IsNullOrWhiteSpace(old)) continue;
+            var parent = Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(old));
+            var folder = parent != null && LogFolders.Child(parent, "Gamelogs") != null && LogFolders.Child(parent, "Chatlogs") != null ? parent : old;
+            if (!_linux.LogFolders.Contains(folder, StringComparer.Ordinal)) _linux.LogFolders.Add(folder);
+        }
+        if (_linux.LogFolders.Count > 0) _linux.Save();
+    }
+
+    private void ShowLogFolders(List<string> game, List<string> chat)
+    {
+        if (_logFoldersPanel == 0) return;
+        var signature = string.Join("|", _watchedLogs.Select(w => (w.Auto ? "a:" : "m:") + w.Folder + ">" + w.Resolved.GameLogs + ">" + w.Resolved.ChatLogs + ">" + w.Resolved.Problem)) + "#" + string.Join("|", _detectedLogs);
+        if (signature != _logSignature)
+        {
+            _logSignature = signature;
+            G.Clear(_logFoldersPanel);
+            if (_watchedLogs.Count == 0)
+                G.Add(_logFoldersPanel, Warn(_linux.AutoDetectLogs
+                    ? "No EVE log folder was found yet. Start EVE and log in once (that creates the folder), or add the folder yourself below."
+                    : "No log folders are set. Add EVE's log folder below, or tick automatic finding."));
+            foreach (var w in _watchedLogs) G.Add(_logFoldersPanel, LogFolderRow(w));
+            Gtk.gtk_widget_show_all(_logFoldersPanel);
+
+            // Found folders whose logs aren't read yet (whatever level the player added them at).
+            var readGame = _watchedLogs.Where(w => w.Resolved.GameLogs != null).Select(w => LogFolders.RealPath(w.Resolved.GameLogs!)).ToHashSet(StringComparer.Ordinal);
+            var readChat = _watchedLogs.Where(w => w.Resolved.ChatLogs != null).Select(w => LogFolders.RealPath(w.Resolved.ChatLogs!)).ToHashSet(StringComparer.Ordinal);
+            _foundChoices = _detectedLogs.Where(d =>
+            {
+                var r = LogFolders.Resolve(d);
+                return r.Usable && !((r.GameLogs == null || readGame.Contains(LogFolders.RealPath(r.GameLogs))) && (r.ChatLogs == null || readChat.Contains(LogFolders.RealPath(r.ChatLogs))));
+            }).ToList();
+            G.SetComboItems(_logFoundCombo, _foundChoices.Select(LogFolders.Shorten), _foundChoices.Count > 0 ? 0 : -1);
+            G.Visible(_logFoundRow, _foundChoices.Count > 0);
+        }
         else
         {
-            // Accept the logs folder itself, or its Gamelogs / Chatlogs subfolder.
-            var name = Path.GetFileName(folder.TrimEnd('/'));
-            if (name.Equals("Gamelogs", StringComparison.OrdinalIgnoreCase) || name.Equals("Chatlogs", StringComparison.OrdinalIgnoreCase))
-                folder = Path.GetDirectoryName(folder.TrimEnd('/'))!;
-            _settings.CombatLogDirectory = Path.Combine(folder, "Gamelogs");
-            _settings.ChatLogDirectory = Path.Combine(folder, "Chatlogs");
-            _linux.AutoDetectLogs = false;
-            G.SetChecked(_autoLogsBox, false);
-            _linux.Save();
+            // Same folders: only the activity lines change.
+            var rows = G.Children(_logFoldersPanel);
+            for (int i = 0; i < rows.Count && i < _watchedLogs.Count; i++)
+                if (_rowActivity.TryGetValue(rows[i], out var label)) G.Text(label, ActivityText(_watchedLogs[i].Resolved));
         }
-        SettingsStore.Save(_settings);
-        ApplyLogFolders();
+
+        var summary = $"Reading {Count(game.Count, "Gamelogs folder")} and {Count(chat.Count, "Chatlogs folder")}.";
+        if (game.Count == 0) summary += " Combat, tank, idle and module alerts need a Gamelogs folder.";
+        if (chat.Count == 0) summary += " Intel needs a Chatlogs folder.";
+        G.Text(_logSummary, summary);
     }
 
-    private void ApplyLogFolders()
+    private static string Count(int n, string what) => n == 1 ? "1 " + what : $"{n} {what}s";
+
+    private readonly Dictionary<nint, nint> _rowActivity = new();
+
+    private nint LogFolderRow(WatchedLogFolder w)
     {
-        string? logs = null;
-        if (!_linux.AutoDetectLogs && LogFolderSetting() is { } chosen) logs = chosen;
-        else if (_linux.AutoDetectLogs) logs = _detectedLogs = LinuxPaths.DetectEveLogs();
-        else logs = LogFolderSetting();
-        if (logs != null)
-        {
-            _combat.LogDirectory = _linux.AutoDetectLogs || string.IsNullOrWhiteSpace(_settings.CombatLogDirectory) ? Path.Combine(logs, "Gamelogs") : _settings.CombatLogDirectory;
-            _chat.Directory = _linux.AutoDetectLogs || string.IsNullOrWhiteSpace(_settings.ChatLogDirectory) ? Path.Combine(logs, "Chatlogs") : _settings.ChatLogDirectory;
-        }
-        _nextLogCheck = Environment.TickCount64 + 30_000;
-        if (_logFolderBox == 0) return;
-        G.SetEntry(_logFolderBox, logs ?? "");
-        G.Text(_logFolderStatus, logs == null
-            ? "EVE's log folder wasn't found yet. Start EVE once (it creates the folder), click Detect again, or choose it with Browse…"
-            : (_linux.AutoDetectLogs ? "Found automatically: " : "Using: ") + logs +
-              (Directory.Exists(Path.Combine(logs, "Gamelogs")) ? "" : "  (no Gamelogs folder in it yet)"));
+        var row = G.HBox(8);
+        var text = G.VBox(1);
+        G.Add(text, G.Label(LogFolders.Shorten(w.Folder) + (w.Auto ? "   (found automatically)" : ""), "heading"));
+        var activity = w.Resolved.Problem != null ? Warn(w.Resolved.Problem) : Hint(ActivityText(w.Resolved));
+        G.Add(text, activity);
+        if (w.Resolved.Problem == null && w.Resolved.Note != null) G.Add(text, Hint(w.Resolved.Note));
+        G.Add(row, text, expand: true);
+        var open = w.Resolved.GameLogs is { } g && Directory.Exists(g) ? Path.GetDirectoryName(g)! : w.Folder;
+        G.Add(row, G.Button("Open", () => OpenFolder(open), "Open this folder in the file manager.", small: true));
+        if (w.Auto)
+            G.Add(row, G.Button("Keep", () => { AddLogFolders(new[] { w.Folder }); }, "Add it to your own folders, so it stays read with automatic finding off.", small: true));
+        else
+            G.Add(row, G.Button("Remove", () =>
+            {
+                _linux.LogFolders.Remove(w.Folder);
+                _linux.Save();
+                ApplyLogFolders();
+                G.Text(_logFolderStatus, "Removed " + LogFolders.Shorten(w.Folder) + ".");
+            }, small: true));
+        var card = G.Card(row);
+        if (w.Resolved.Problem == null) _rowActivity[card] = activity;
+        return card;
     }
 
-    // While nothing was found, look again every 30 seconds (EVE creates the folder on its first run).
+    private static string ActivityText(LogFolders.Resolved r)
+    {
+        string Part(string what, string? folder)
+        {
+            if (folder == null) return $"{what}: not in this folder";
+            var a = LogFolders.Describe(folder);
+            return a.Problem != null ? $"{what}: {a.Problem}" : $"{what}: {a.Logs} logs, newest {LogFolders.Age(a.NewestUtc)}";
+        }
+        return Part("Game logs", r.GameLogs) + "   •   " + Part("Chat logs", r.ChatLogs);
+    }
+
+    private void AddTypedLogFolder()
+    {
+        var text = G.EntryText(_logAddEntry);
+        if (text.Trim().Length == 0) { G.Text(_logFolderStatus, "Type or paste a folder first, or use Browse…"); return; }
+        var path = LogFolders.Normalize(text, out var problem);
+        if (path == null) { G.Text(_logFolderStatus, problem ?? "That isn't a folder."); return; }
+        if (AddLogFolders(new[] { path })) G.SetEntry(_logAddEntry, "");
+    }
+
+    private void BrowseLogFolders()
+    {
+        var shortcuts = LinuxPaths.ExistingPrefixes();   // the sidebar shows each prefix by its folder name (pfx, a Lutris game name, ...)
+        var start = _watchedLogs.Select(w => w.Folder).FirstOrDefault(Directory.Exists) ?? LinuxPaths.ExistingPrefixes().FirstOrDefault()
+                    ?? Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        var picked = G.PickFolders(_window, "Choose EVE log folders (the prefix, EVE/logs, Gamelogs or Chatlogs)", start, shortcuts);
+        if (picked.Count > 0) AddLogFolders(picked);
+    }
+
+    private void AddFoundLogFolder()
+    {
+        int i = G.ComboIndex(_logFoundCombo);
+        if (i >= 0 && i < _foundChoices.Count) AddLogFolders(new[] { _foundChoices[i] });
+    }
+
+    // Adds folders to the player's own list. A folder with no EVE logs in it, or whose logs are already read, is not added.
+    private bool AddLogFolders(IEnumerable<string> folders)
+    {
+        var added = new List<string>();
+        var messages = new List<string>();
+        foreach (var raw in folders)
+        {
+            var folder = LogFolders.Normalize(raw, out var problem) ?? raw;
+            var r = LogFolders.Resolve(folder);
+            if (!r.Usable) { messages.Add($"{LogFolders.Shorten(folder)}: {r.Problem}"); continue; }
+            var mine = _watchedLogs.Where(w => !w.Auto).Select(w => w.Resolved).ToList();
+            bool Same(string? a, string? b) => a != null && b != null && LogFolders.RealPath(a) == LogFolders.RealPath(b);
+            if (mine.Any(m => (r.GameLogs == null || Same(m.GameLogs, r.GameLogs)) && (r.ChatLogs == null || Same(m.ChatLogs, r.ChatLogs))))
+            { messages.Add($"{LogFolders.Shorten(folder)} is already in your folders."); continue; }
+            _linux.LogFolders.Add(folder);
+            added.Add(folder);
+        }
+        if (added.Count > 0) { _linux.Save(); ApplyLogFolders(); }
+        var status = added.Count switch { 0 => "", 1 => "Added " + LogFolders.Shorten(added[0]) + ".", _ => $"Added {added.Count} folders." };
+        G.Text(_logFolderStatus, string.Join(" ", new[] { status }.Concat(messages).Where(m => m.Length > 0)));
+        return added.Count > 0;
+    }
+
+    private void OpenFolder(string folder)
+    {
+        try { Process.Start(new ProcessStartInfo("xdg-open", folder) { UseShellExecute = false }); }
+        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or IOException)
+        { G.Text(_logFolderStatus, $"Couldn't open the file manager ({ex.Message}). The folder is {folder}"); }
+    }
+
+    // Every 30 seconds: look for newly created prefixes or log folders (EVE makes them on its first run) and refresh
+    // the activity lines.
     private void CheckLogFolder()
     {
-        if (!_linux.AutoDetectLogs || Environment.TickCount64 < _nextLogCheck) return;
-        _nextLogCheck = Environment.TickCount64 + 30_000;
-        var found = LinuxPaths.DetectEveLogs();
-        if (found != null && found != _detectedLogs) ApplyLogFolders();
+        if (Environment.TickCount64 < _nextLogCheck) return;
+        ApplyLogFolders();
     }
 
     // ---------- stability ----------

@@ -937,3 +937,84 @@ if (mode == "hardening")
     Console.WriteLine(fails == 0 ? "hardening tests: all passed" : $"hardening tests: {fails} FAILED");
     if (fails > 0) Environment.ExitCode = 1;
 }
+
+if (mode == "folders")
+{
+    // Linux: one monitor reads several log folders (EVE clients in different Wine / Proton prefixes). Offline, own files.
+    int fails = 0;
+    void Check(string what, bool ok) { Console.WriteLine($"  {(ok ? "ok  " : "FAIL")} {what}"); if (!ok) fails++; }
+    var tmp = Path.Combine(Path.GetTempPath(), "nagafolders-" + Guid.NewGuid().ToString("N"));
+    string Started() => DateTime.UtcNow.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture);
+    var utf16 = new UnicodeEncoding(false, false);
+    void AppendUtf16(string path, string text) { using var fs = new FileStream(path, FileMode.Append, FileAccess.Write, FileShare.ReadWrite); var b = utf16.GetBytes(text); fs.Write(b, 0, b.Length); }
+    void AppendUtf8(string path, string text) { using var fs = new FileStream(path, FileMode.Append, FileAccess.Write, FileShare.ReadWrite); var b = new UTF8Encoding(false).GetBytes(text); fs.Write(b, 0, b.Length); }
+    string Hit(int n, string from) => $"[ 2026.12.18 12:00:{n % 60:00} ] (combat) <color=0xffcc0000><b>{100 + n}</b> <color=0x77ffffff><font size=10>from</font> <b><color=0xffffffff>{from}</b><font size=10><color=0x77ffffff> - Gun - Hits\r\n";
+    string GameHeader(string pilot) => $"------------------------------------------------------------\r\n  Gamelog\r\n  Listener: {pilot}\r\n  Session Started: 2026.12.18 12:00:00\r\n------------------------------------------------------------\r\n";
+
+    Console.WriteLine("-- game logs in two prefixes");
+    {
+        var a = Path.Combine(tmp, "steam", "Gamelogs"); var b = Path.Combine(tmp, "lutris", "Gamelogs");
+        Directory.CreateDirectory(a); Directory.CreateDirectory(b);
+        // a log that was already in folder B before it was added: its history must not replay
+        var old = Path.Combine(b, $"{Started()}_77.txt");
+        AppendUtf8(old, GameHeader("Old Pilot") + Hit(1, "Ghost"));
+        var combat = new CombatLogMonitor { LogDirectory = a, RescanInterval = TimeSpan.Zero };
+        var events = new List<string>();
+        combat.OnCombatEvent = (pilot, _) => events.Add(pilot);
+        combat.Poll();
+        var pa = Path.Combine(a, $"{Started()}_11.txt");
+        AppendUtf8(pa, GameHeader("Alpha") + Hit(2, "Rat")); combat.Poll();
+        Check($"main folder is read ({string.Join(",", events)})", events.SequenceEqual(new[] { "Alpha" }));
+        combat.ExtraDirectories = new[] { b, b + "/", a };   // duplicates and the main folder again are ignored
+        combat.Poll();
+        Check($"adding a folder tracks its logs once ({combat.TrackedFileCount} logs)", combat.TrackedFileCount == 2);
+        Thread.Sleep(1100);
+        var pb = Path.Combine(b, $"{Started()}_22.txt");
+        AppendUtf8(pb, GameHeader("Bravo") + Hit(3, "Rat")); combat.Poll();
+        AppendUtf8(old, Hit(4, "Ghost")); AppendUtf8(pa, Hit(5, "Rat")); combat.Poll();
+        Check($"new log in the extra folder is read from its start, the old one only from now ({string.Join(",", events)})",
+            events.Order().SequenceEqual(new[] { "Alpha", "Alpha", "Bravo", "Old Pilot" }) && events[1] == "Bravo");
+        combat.ExtraDirectories = new[] { Path.Combine(tmp, "missing", "Gamelogs"), b };
+        combat.Poll(); events.Clear();
+        AppendUtf8(pb, Hit(6, "Rat")); combat.Poll();
+        Check($"a folder that doesn't exist doesn't stop the others ({string.Join(",", events)})", events.SequenceEqual(new[] { "Bravo" }));
+        combat.ExtraDirectories = Array.Empty<string>();
+        combat.Poll(); events.Clear();
+        AppendUtf8(pb, Hit(7, "Rat")); AppendUtf8(pa, Hit(8, "Rat")); combat.Poll();
+        Check($"removing the folder stops reading it ({string.Join(",", events)}, {combat.TrackedFileCount} logs)", events.SequenceEqual(new[] { "Alpha" }) && combat.TrackedFileCount == 1);
+        combat.LogDirectory = ""; combat.ExtraDirectories = new[] { b };
+        combat.Poll(); events.Clear();
+        AppendUtf8(pb, Hit(9, "Rat")); combat.Poll();
+        Check($"only extra folders, no main folder ({string.Join(",", events)})", events.SequenceEqual(new[] { "Bravo" }));
+    }
+
+    Console.WriteLine("-- chat logs in two prefixes");
+    {
+        var a = Path.Combine(tmp, "steam", "Chatlogs"); var b = Path.Combine(tmp, "bottles", "Chatlogs");
+        Directory.CreateDirectory(a); Directory.CreateDirectory(b);
+        string Header(string channel, string pilot) => "\uFEFF\r\n  Channel ID:      x\r\n  Channel Name:    " + channel + "\r\n  Listener:        " + pilot + "\r\n  Session started: 2026.12.18 12:00:00\r\n";
+        var chat = new ChatLogMonitor { Directory = a, ExtraDirectories = new[] { b }, RescanInterval = TimeSpan.Zero };
+        var intel = new List<string>();
+        var systems = new List<string>();
+        chat.OnIntelMessage = m => intel.Add(m.Text);
+        chat.OnSystemChanged = (pilot, s) => systems.Add(pilot + "@" + s);
+        chat.SetIntelChannels(new[] { "Test Intel" });
+        chat.Poll();
+        var ia = Path.Combine(a, $"Test Intel_{Started()}_111.txt");
+        var lb = Path.Combine(b, $"Local_{Started()}_222.txt");
+        AppendUtf16(ia, Header("Test Intel", "Alpha"));
+        AppendUtf16(lb, Header("Local", "Bravo"));
+        chat.Poll();
+        AppendUtf16(ia, "\uFEFF[ 2026.12.18 12:00:10 ] Scout > ZXB-VC red\r\n");
+        AppendUtf16(lb, "\uFEFF[ 2026.12.18 12:00:11 ] EVE System > Channel changed to Local : ZXB-VC\r\n");
+        chat.Poll();
+        Check($"intel from one prefix and Local from another ({string.Join(",", intel)} / {string.Join(",", systems)})",
+            intel.SequenceEqual(new[] { "ZXB-VC red" }) && systems.SequenceEqual(new[] { "Bravo@ZXB-VC" }));
+        Check($"channels seen in both folders are suggested ({string.Join(",", chat.SeenChannels.Order())})", chat.SeenChannels.Contains("Local") && chat.SeenChannels.Contains("Test Intel"));
+        Check($"both logs are tracked ({chat.TrackedFileCount})", chat.TrackedFileCount == 2);
+    }
+
+    try { Directory.Delete(tmp, true); } catch (IOException) { }
+    Console.WriteLine(fails == 0 ? "folders tests: all passed" : $"folders tests: {fails} FAILED");
+    if (fails > 0) Environment.ExitCode = 1;
+}

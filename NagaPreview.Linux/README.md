@@ -28,10 +28,20 @@ Everything works as on Windows (see the main README), with these Linux specifics
 
 - **Finding your clients.** An EVE client is any window whose program is `exefile.exe` (Wine and Proton both
   name it that way). Clients at character select show as "EVE" until you log in.
-- **Finding the logs.** EVE writes its logs inside the Wine prefix. Naga Preview looks in the Steam / Proton
-  prefix (`steamapps/compatdata/8500/pfx`, including other Steam libraries and Flatpak Steam), Lutris, Bottles,
-  Heroic and `~/.wine`, and uses whichever was written to most recently. If it picks the wrong one, set the
-  folder on the **Performance** tab (the `logs` folder that holds `Gamelogs` and `Chatlogs`).
+- **Finding the logs.** EVE writes its logs inside the Wine prefix it runs in. Naga Preview looks in the Steam /
+  Proton prefix (`steamapps/compatdata/8500/pfx`, including other Steam libraries and Flatpak / Snap Steam), Lutris,
+  Bottles, Heroic and `~/.wine`, and reads every EVE log folder it finds, so clients in different prefixes all work.
+- **Choosing your own log folders** (Performance tab > EVE log folders). Add as many as you need:
+  - **Browse…** shows hidden folders (`~/.steam`, `~/.local/share`, ...), lists your Wine / Proton prefixes in the
+    sidebar, and lets you pick several folders at once.
+  - Or type / paste a path: `~/...`, `$HOME/...`, a `file://` address from your file manager, or a Wine path
+    (`Z:\home\you\...`, or `C:\users\you\Documents\EVE\logs`, which is looked up in your prefixes).
+  - Any level works: the prefix itself, `drive_c`, `Documents`, `EVE`, the `logs` folder, or `Gamelogs` and
+    `Chatlogs` on their own, even from different places. Each folder shows what was found in it and how recent the
+    newest log is; a folder with no EVE logs in it is refused with the reason.
+  - Untick *Also find EVE's log folders automatically* to read only your own folders (if it finds a stale one).
+- **Checking from a terminal.** `naga-preview --find-logs` lists the prefixes and EVE log folders found, and
+  `naga-preview --check-log-folder PATH` shows what would be read from a folder. Useful when asking for help.
 - **Preview refresh rate** (Performance tab, default 20 frames per second). The X server scales the pictures;
   lower it on an older machine. Warnings always animate smoothly.
 - **Hotkeys.** On an X11 desktop they work everywhere. On a Wayland desktop they work while an X11 window has

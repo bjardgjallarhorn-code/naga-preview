@@ -25,7 +25,10 @@ Problems are written to `~/.local/share/NagaPreview/crash.log`; please attach it
 - [ ] Idle clients minimize after the set time with no game-log activity.
 
 ## Alerts (need real fights or the test buttons)
-- [ ] The log folder on the Performance tab was found automatically (or note where your logs are).
+- [ ] The log folder(s) on the Performance tab were found automatically (or note where your logs are, and paste the output of `naga-preview --find-logs`).
+- [ ] Browse… shows hidden folders and your prefixes in the sidebar; adding the prefix, the `logs` folder, or `Gamelogs` / `Chatlogs` on their own all work.
+- [ ] Typing or pasting a path (`~/...`, a `file://` address, `C:\users\...\EVE\logs`) adds the folder; a folder with no EVE logs is refused with a reason.
+- [ ] With clients in two prefixes (e.g. Steam and Lutris), alerts work for both; unticking automatic finding reads only your own folders.
 - [ ] Incoming damage, scram / point, neut / nos and ECM glow and show their labels.
 - [ ] Test shield / armor / hull and "Test combat alerts" show on the selected client.
 - [ ] Intel: add your intel channel; a report within range shows the Intel Alert banner and plays the sound.

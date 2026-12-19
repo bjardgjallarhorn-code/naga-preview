@@ -172,7 +172,7 @@ internal sealed partial class App
         int enabled = _settings.IntelChannels.Count(c => c.Enabled);
         G.Text(_intelStatus, !_settings.IntelEnabled ? "Intel monitoring is off."
             : enabled == 0 ? "Add and tick at least one intel channel."
-            : $"Watching {enabled} channel(s) • reading {_chat.TrackedFileCount} chat log(s) in {_chat.Directory} • map {_intel?.Map.SystemCount ?? 0} systems.");
+            : $"Watching {enabled} channel(s) • reading {_chat.TrackedFileCount} chat log(s) in {ChatFolderText()} • map {_intel?.Map.SystemCount ?? 0} systems.");
 
         // Suggest channels seen in the chat logs that aren't in the list yet.
         var suggestions = _chat.SeenChannels
@@ -238,5 +238,11 @@ internal sealed partial class App
         if (_previews.TryGetValue(client.Handle, out var preview)) UpdatePreviewAlerts(preview);
         SetStatus($"Test intel alert on {client.DisplayName} (switch to that client to clear it).");
         _statusHeld = true;
+    }
+
+    private string ChatFolderText()
+    {
+        var folders = LogDirectories.Combine(_chat.Directory, _chat.ExtraDirectories);
+        return folders.Count switch { 0 => "no Chatlogs folder (Performance tab)", 1 => LogFolders.Shorten(folders[0]), _ => $"{folders.Count} Chatlogs folders" };
     }
 }

@@ -422,6 +422,33 @@ separator { background-color: #1E6F77; }
         return RunChooser(dialog);
     }
 
+    // Folder picker for EVE's logs. Shows hidden folders (Wine / Proton prefixes sit under ~/.steam, ~/.local/share and
+    // other dot-folders that GTK hides by default), lists the given folders as shortcuts in the sidebar, and allows
+    // several folders at once. Desktop portals may ignore the shortcuts and hidden setting; typing a path still works.
+    public static List<string> PickFolders(nint parent, string title, string? start, IEnumerable<string> shortcuts)
+    {
+        var dialog = Gtk.gtk_file_chooser_native_new(title, parent, Gtk.FileChooserSelectFolder, "_Add", "_Cancel");
+        Gtk.gtk_file_chooser_set_show_hidden(dialog, 1);
+        Gtk.gtk_file_chooser_set_select_multiple(dialog, 1);
+        foreach (var folder in shortcuts.Where(Directory.Exists).Distinct(StringComparer.Ordinal).Take(12))
+            Gtk.gtk_file_chooser_add_shortcut_folder(dialog, folder, 0);
+        if (start != null && Directory.Exists(start)) Gtk.gtk_file_chooser_set_current_folder(dialog, start);
+        var result = new List<string>();
+        if (Gtk.gtk_native_dialog_run(dialog) == Gtk.ResponseAccept)
+        {
+            var list = Gtk.gtk_file_chooser_get_filenames(dialog);
+            for (var node = list; node != 0; node = Marshal.ReadIntPtr(node, IntPtr.Size))
+            {
+                var name = Marshal.ReadIntPtr(node);
+                if (Gtk.Str(name) is { Length: > 0 } path) result.Add(path);
+                Gtk.g_free(name);
+            }
+            if (list != 0) Gtk.g_slist_free(list);
+        }
+        Gtk.g_object_unref(dialog);
+        return result;
+    }
+
     private static string? RunChooser(nint dialog)
     {
         string? result = null;

@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: [main]
+    branches: [main, linux]
   pull_request:
 
 permissions:
@@ -27,7 +27,7 @@ jobs:
       - name: Run offline tests
         shell: pwsh
         run: |
-          foreach ($mode in 'hardening', 'stability', 'killboard', 'logtime') {
+          foreach ($mode in 'hardening', 'stability', 'killboard', 'logtime', 'folders') {
             Write-Host "=== $mode"
             $lines = @(dotnet run --project LogReplayTest -c Release --no-build -- $mode 2>&1 | ForEach-Object { Write-Host $_; $_ })
             if ($LASTEXITCODE -ne 0 -or ($lines -cmatch 'FAIL')) { throw "$mode tests failed" }
@@ -48,7 +48,7 @@ jobs:
       - name: Run offline tests on Linux
         run: |
           dotnet build LogReplayTest/LogReplayTest.csproj -c Release
-          for mode in hardening scenario order deep killboard stability logtime; do
+          for mode in hardening folders scenario order deep killboard stability logtime; do
             echo "=== $mode"
             dotnet LogReplayTest/bin/Release/net10.0/LogReplayTest.dll $mode | tee out.txt
             status=${PIPESTATUS[0]}

@@ -11,16 +11,27 @@ internal static class LinuxPaths
     private static string Home => Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
 
     // The EVE "logs" folder (holding Gamelogs and Chatlogs) written to most recently, or null.
-    public static string? DetectEveLogs()
+    public static string? DetectEveLogs() => DetectAllEveLogs().FirstOrDefault();
+
+    // Every EVE "logs" folder on this computer (one per Wine / Proton prefix that ran EVE), the most recently written
+    // first. The same folder reached through a link (~/.steam/steam -> ~/.local/share/Steam) is listed once.
+    public static List<string> DetectAllEveLogs()
     {
-        string? best = null;
-        DateTime bestTime = DateTime.MinValue;
-        foreach (var logs in CandidateLogFolders().Distinct(StringComparer.Ordinal))
-        {
-            var time = Newest(logs);
-            if (time > bestTime || best == null) { best = logs; bestTime = time; }
-        }
-        return best;
+        var found = new List<(string Path, DateTime Newest)>();
+        var real = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var logs in CandidateLogFolders())
+            if (real.Add(LogFolders.RealPath(logs))) found.Add((logs, Newest(logs)));
+        return found.OrderByDescending(f => f.Newest).Select(f => f.Path).ToList();
+    }
+
+    // The Wine / Proton prefixes on this computer that have a drive_c, for the folder picker's shortcuts.
+    public static List<string> ExistingPrefixes()
+    {
+        var list = new List<string>();
+        var real = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var prefix in WinePrefixes())
+            if (Directory.Exists(Path.Combine(prefix, "drive_c")) && real.Add(LogFolders.RealPath(prefix))) list.Add(prefix);
+        return list;
     }
 
     private static DateTime Newest(string logs)
@@ -28,8 +39,8 @@ internal static class LinuxPaths
         var newest = DateTime.MinValue;
         foreach (var sub in new[] { "Gamelogs", "Chatlogs" })
         {
-            var dir = Path.Combine(logs, sub);
-            if (!Directory.Exists(dir)) continue;
+            var dir = LogFolders.Child(logs, sub);
+            if (dir == null) continue;
             try
             {
                 foreach (var f in new DirectoryInfo(dir).EnumerateFiles("*.txt"))
@@ -61,7 +72,7 @@ internal static class LinuxPaths
         if (Directory.Exists(plain)) yield return plain;
     }
 
-    private static IEnumerable<string> WinePrefixes()
+    public static IEnumerable<string> WinePrefixes()
     {
         var steamRoots = new[]
         {
@@ -110,7 +121,10 @@ internal static class LinuxPaths
 internal sealed class LinuxSettings
 {
     public int PreviewFps { get; set; } = 20;          // how often previews redraw the client picture
-    public bool AutoDetectLogs { get; set; } = true;    // find EVE's logs folder inside the Wine / Proton prefix
+    public bool AutoDetectLogs { get; set; } = true;    // find EVE's logs folders inside the Wine / Proton prefixes
+    // Log folders the player chose: any level from a prefix down to Gamelogs / Chatlogs (see LogFolders.Resolve).
+    // Read together with the automatically found folders while AutoDetectLogs is on, on their own when it is off.
+    public List<string> LogFolders { get; set; } = new();
 
     private static string PathName => Path.Combine(SettingsStore.DataFolder, "linux.json");
     private static readonly JsonSerializerOptions Options = new() { WriteIndented = true };
@@ -121,6 +135,7 @@ internal sealed class LinuxSettings
         {
             var s = File.Exists(PathName) ? JsonSerializer.Deserialize<LinuxSettings>(File.ReadAllText(PathName)) ?? new() : new();
             s.PreviewFps = Math.Clamp(s.PreviewFps, 1, 60);
+            s.LogFolders = (s.LogFolders ?? new()).Where(f => !string.IsNullOrWhiteSpace(f)).Distinct(StringComparer.Ordinal).ToList();
             return s;
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { return new LinuxSettings(); }

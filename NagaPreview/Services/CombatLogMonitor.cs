@@ -103,6 +103,20 @@ public sealed class CombatLogMonitor
         }
     }
 
+    // Linux: more Gamelogs folders read beside LogDirectory (EVE clients in other Wine / Proton prefixes). Logs that
+    // are already in a folder when it is added count as existing: their history is skipped. Empty on Windows.
+    private IReadOnlyList<string> _extraDirectories = Array.Empty<string>();
+    public IReadOnlyList<string> ExtraDirectories
+    {
+        get => _extraDirectories;
+        set
+        {
+            var next = (value ?? Array.Empty<string>()).ToArray();
+            if (next.SequenceEqual(_extraDirectories, StringComparer.Ordinal)) return;
+            _extraDirectories = next; _cursors.Clear(); _initialScanDone = false; _nextScanAt = 0;
+        }
+    }
+
     public void Poll()
     {
         long now = Environment.TickCount64;
@@ -112,32 +126,42 @@ public sealed class CombatLogMonitor
 
     private void Rescan()
     {
-        if (!Directory.Exists(LogDirectory)) { _cursors.Clear(); return; }
+        var folders = LogDirectories.Combine(LogDirectory, _extraDirectories).Where(Directory.Exists).ToList();
+        if (folders.Count == 0) { _cursors.Clear(); return; }
         var cutoff = DateTime.UtcNow - ActiveWindow;
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        try
+        bool anyRead = false;
+        foreach (var folder in folders)
         {
-            // Timestamps come straight from the directory enumeration; old logs are filtered out
-            // without opening them or even allocating a FileInfo.
-            var recent = new FileSystemEnumerable<(string Path, DateTime Created)>(LogDirectory,
-                (ref FileSystemEntry e) => (e.ToFullPath(), LogFileTime.Created(e.FileName, e.CreationTimeUtc.UtcDateTime)),
-                new EnumerationOptions { IgnoreInaccessible = true, RecurseSubdirectories = false })
+            try
             {
-                ShouldIncludePredicate = (ref FileSystemEntry e) => !e.IsDirectory &&
-                    e.FileName.EndsWith(".txt", StringComparison.OrdinalIgnoreCase) &&
-                    (e.LastWriteTimeUtc.UtcDateTime >= cutoff || e.CreationTimeUtc.UtcDateTime >= cutoff)
-            };
-            foreach (var (path, created) in recent)
+                // Timestamps come straight from the directory enumeration; old logs are filtered out
+                // without opening them or even allocating a FileInfo.
+                var recent = new FileSystemEnumerable<(string Path, DateTime Created)>(folder,
+                    (ref FileSystemEntry e) => (e.ToFullPath(), LogFileTime.Created(e.FileName, e.CreationTimeUtc.UtcDateTime)),
+                    new EnumerationOptions { IgnoreInaccessible = true, RecurseSubdirectories = false })
+                {
+                    ShouldIncludePredicate = (ref FileSystemEntry e) => !e.IsDirectory &&
+                        e.FileName.EndsWith(".txt", StringComparison.OrdinalIgnoreCase) &&
+                        (e.LastWriteTimeUtc.UtcDateTime >= cutoff || e.CreationTimeUtc.UtcDateTime >= cutoff)
+                };
+                foreach (var (path, created) in recent)
+                {
+                    seen.Add(path);
+                    if (_cursors.ContainsKey(path)) continue;
+                    // Logs that existed at startup: skip their history. Logs created later: read from the start.
+                    bool skipHistory = !_initialScanDone || created < _startedUtc;
+                    _cursors[path] = new LogCursor { Path = path, CreatedUtc = created, Offset = skipHistory ? -1 : 0 };
+                }
+                anyRead = true;
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
             {
-                seen.Add(path);
-                if (_cursors.ContainsKey(path)) continue;
-                // Logs that existed at startup: skip their history. Logs created later: read from the start.
-                bool skipHistory = !_initialScanDone || created < _startedUtc;
-                _cursors[path] = new LogCursor { Path = path, CreatedUtc = created, Offset = skipHistory ? -1 : 0 };
+                // This folder can't be listed right now: keep following the logs already open in it.
+                foreach (var key in _cursors.Keys) if (LogDirectories.Holds(folder, key)) seen.Add(key);
             }
         }
-        catch (IOException) { return; }
-        catch (UnauthorizedAccessException) { return; }
+        if (!anyRead) return;
         _initialScanDone = true;
         foreach (var key in _cursors.Keys.Where(k => !seen.Contains(k)).ToArray()) _cursors.Remove(key);
     }
