@@ -10,7 +10,7 @@ Live client previews, per-character alerts for incoming damage, EWAR and low tan
 [![Build](https://github.com/bjardgjallarhorn-code/naga-preview/actions/workflows/build.yml/badge.svg)](https://github.com/bjardgjallarhorn-code/naga-preview/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0F5C63.svg)](LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/bjardgjallarhorn-code/naga-preview?color=3FE0C8&label=release)](https://github.com/bjardgjallarhorn-code/naga-preview/releases/latest)
-![Platform: Windows 10/11](https://img.shields.io/badge/platform-Windows%2010%2F11-15213F.svg)
+![Platform: Windows 10/11 · Linux](https://img.shields.io/badge/platform-Windows%2010%2F11%20%C2%B7%20Linux-15213F.svg)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4.svg)
 
 [Download](https://github.com/bjardgjallarhorn-code/naga-preview/releases/latest) · [Features](#features) · [Install](#install) · [Build from source](#build-from-source) · [Changelog](CHANGELOG.md) · [All versions](#version-history)
@@ -43,7 +43,7 @@ Running several EVE clients at once means you can only watch one of them. Naga P
 | **Active Alerts** | Module icons beside each preview: lit when the log shows the module working, red when the log reports a failure or it goes quiet. Full module list from EVE static data. |
 | **Zoomed module view** | Show a chosen part of a client (module rack, Local list) as a strip, or as the whole preview, resized to its shape. |
 | **Performance** | Minimize inactive clients, idle auto-minimize, "Active" per character, software rendering for the app's own windows. |
-| **Sounds** | Built-in alert sounds made for the project, Windows sounds, or your own WAV file (rewritten as a clean copy; MP3/FLAC/M4A are opt-in). Per-alert volume. |
+| **Sounds** | Built-in alert sounds made for the project, Windows sounds, or your own WAV/MP3/FLAC/M4A. Per-alert volume. |
 | **Stability** | Safety net with `crash.log`, automatic restart if WPF's render thread dies, crash-report collector script. |
 
 Everything is configurable from a tabbed settings window. The full per-version manual is in [`NagaPreview/README.md`](NagaPreview/README.md).
@@ -60,19 +60,15 @@ Or skip installing and run `NagaPreview.exe` straight from the extracted folder.
 
 Start one or more EVE clients in windowed or fixed-window mode, then start Naga Preview. Detected clients appear in the list and as previews automatically.
 
-### Verifying a download
+### Linux
 
-Releases from v0.14.2 on are built by GitHub Actions from the tagged source, not on a personal PC. Each release page lists the checks:
+**Requirements:** any desktop (KDE Plasma, GNOME, Cinnamon, Xfce...) on X11 or Wayland (through XWayland), GTK 3, and EVE running under Steam / Proton, Lutris, Bottles or Wine. No root needed and no separate .NET install.
 
-```powershell
-# 1. The zip was built by this repository's release workflow (needs the GitHub CLI: winget install GitHub.cli)
-gh attestation verify .\NagaPreview-vX.Y.Z-win-x64.zip --repo bjardgjallarhorn-code/naga-preview
+1. Download `NagaPreview-vX.Y.Z-linux-x64.tar.gz` from the [latest release](https://github.com/bjardgjallarhorn-code/naga-preview/releases/latest) and unpack it.
+2. Run `./install.sh` in the unpacked folder. It installs to `~/.local/opt/naga-preview`, adds `naga-preview` to `~/.local/bin` and a menu entry.
+3. Start **Naga Preview** from your applications menu.
 
-# 2. The zip matches the checksum published in SHA256SUMS.txt on the release page
-(Get-FileHash .\NagaPreview-vX.Y.Z-win-x64.zip -Algorithm SHA256).Hash
-```
-
-`NagaPreview.exe` is **not code-signed yet**, so Windows SmartScreen may warn the first time you run it; the two checks above are the way to confirm what you downloaded (see [SECURITY.md](SECURITY.md)). Older releases (v0.14.1 and before) were built locally and have a checksum but no attestation.
+It finds EVE's logs inside the Wine / Proton prefix by itself. Same features and settings as on Windows; Linux specifics and known limits are in [NagaPreview.Linux/README.md](NagaPreview.Linux/README.md).
 
 ## Build from source
 
@@ -91,23 +87,36 @@ Build the distributable (self-contained single-file `.exe` plus installer, zippe
 .\build-release.cmd
 ```
 
-No SDK yet? Install it from Microsoft: `winget install Microsoft.DotNet.SDK.10` or the [download page](https://dotnet.microsoft.com/download/dotnet/10.0). The build script never downloads or runs an installer itself.
+No SDK yet? `install-dotnet-sdk.cmd` installs a per-user copy.
+
+**Linux** (any distribution with the .NET 10 SDK, e.g. `sudo apt install dotnet-sdk-10.0`):
+
+```bash
+dotnet run --project NagaPreview.Linux -c Release   # run from source
+./build-linux.sh                                      # tarball with installer in dist/
+```
 
 ### Repository layout
 
 ```
-NagaPreview/        The app (C#, WPF, .NET 10)
+NagaPreview/        The Windows app (C#, WPF, .NET 10)
   Services/         Log monitors, intel engine, killboard feed, hotkeys, DWM helpers
   Models/           Settings and data types
   Windows/          Preview, overlay and dialog windows
   Data/             EVE static data used at runtime (stargate map, module and ship names)
   Sounds/           Built-in alert sounds and the script that generated them
   Assets/           Logo and icon builder
+NagaPreview.Linux/  The Linux app (X11 / XComposite, Cairo, Pango, GTK 3); shares NagaPreview/Models and Services
+  App/              App logic and settings window, one file per tab
+  Windows/          Preview window, module-area picker, ship profiles
+  Platform/         X11, window manager, capture, hotkeys, sounds, log folder detection
+  packaging/        install.sh, uninstall.sh, desktop entry
 LogReplayTest/      Console harness that replays real EVE logs through the parsers
 installer/          Per-user installer scripts shipped inside each release zip
 scripts/            Diagnostics (clients, windows, crash report)
 docs/               Log formats and design notes
-build-release.ps1   Builds and packages a local release zip with SHA-256 sums (official releases come from CI)
+build-release.ps1   Builds and packages the Windows release zip (also install-dotnet-sdk.cmd)
+build-linux.sh      Builds and packages the Linux tarball
 ```
 
 ### Testing
@@ -132,7 +141,6 @@ Every build is kept as a release: <https://github.com/bjardgjallarhorn-code/naga
 
 | Version | Date | Highlights |
 |---|---|---|
-| [0.14.2](https://github.com/bjardgjallarhorn-code/naga-preview/releases/tag/v0.14.2) | 2026-12-18 | Security hardening: verified release builds, input limits, safer custom sounds |
 | [0.14.1](https://github.com/bjardgjallarhorn-code/naga-preview/releases/tag/v0.14.1) | 2026-12-13 | Stability: safety net, auto-restart, new logo, crash fix |
 | [0.14.0](https://github.com/bjardgjallarhorn-code/naga-preview/releases/tag/v0.14.0) | 2026-12-05 | Killboard intel, Sounds tab |
 | [0.13.1](https://github.com/bjardgjallarhorn-code/naga-preview/releases/tag/v0.13.1) | 2026-11-25 | Resize preview to the chosen area |
@@ -167,8 +175,8 @@ Known limits: the game log never records webs, damps, target painters or the *en
 
 ## Roadmap
 
-- Linux build (X11/XWayland) with the same feature set is under way; it is not in this repository yet.
-- A solution file and automated tests in CI.
+- Linux: testing against real EVE clients on KDE, GNOME and Wayland (see [NagaPreview.Linux/TESTING.md](NagaPreview.Linux/TESTING.md)).
+- A solution file.
 - Screenshots and a short demo clip for this page.
 
 ## Contributing
