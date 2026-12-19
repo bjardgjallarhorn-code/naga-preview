@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Naga Preview
+GenericName=EVE Online client previews
+Comment=Live previews of your EVE Online clients with combat, intel and module alerts
+Exec=naga-preview
+Icon=naga-preview
+Terminal=false
+Categories=Game;Utility;
+Keywords=EVE;Online;multibox;preview;intel;
+StartupWMClass=NagaPreview
