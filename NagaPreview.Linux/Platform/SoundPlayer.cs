@@ -180,8 +180,8 @@ internal sealed class SoundPlayer
     {
         var info = new FileInfo(source);
         var ext = info.Extension.ToLowerInvariant();
-        if (!SoundCatalog.CustomExtensions.Contains(ext))
-            throw new InvalidOperationException($"{info.Name} isn't a sound file Naga Preview can play. Use one of: {string.Join(", ", SoundCatalog.CustomExtensions)}.");
+        if (!SoundCatalog.CustomExtensions(true).Contains(ext))
+            throw new InvalidOperationException($"{info.Name} isn't a sound file Naga Preview can play. Use one of: {string.Join(", ", SoundCatalog.CustomExtensions(true))}.");
         if (!info.Exists) throw new InvalidOperationException($"{info.Name} no longer exists.");
         if (info.Length == 0) throw new InvalidOperationException($"{info.Name} is empty.");
         if (info.Length > SoundCatalog.MaxCustomBytes) throw new InvalidOperationException($"{info.Name} is larger than 20 MB. Pick a short sound clip.");

@@ -137,7 +137,7 @@ internal sealed partial class App
     // "Set custom sound…": pick any sound file; Naga Preview checks it can be played and keeps its own copy.
     private void PickCustomSound(string slot)
     {
-        var source = G.PickFile(_window, $"Choose a sound for: {SoundLabel(slot)}", "Sound files", SoundCatalog.CustomExtensions.Select(e => "*" + e));
+        var source = G.PickFile(_window, $"Choose a sound for: {SoundLabel(slot)}", "Sound files", SoundCatalog.CustomExtensions(true).Select(e => "*" + e));
         if (source == null) { RefreshSoundRows(); return; }
         string pending;
         try { pending = SoundPlayer.StageCustom(source, slot); }
