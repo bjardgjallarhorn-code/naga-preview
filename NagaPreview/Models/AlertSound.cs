@@ -1,3 +1,4 @@
+using NagaPreview.Services;
 namespace NagaPreview.Models;
 
 // v0.14: the sound one kind of alert plays. Choice is a SoundCatalog id ("builtin:ping", "win:hand", "custom").
@@ -43,10 +44,15 @@ public static class SoundCatalog
         (Custom, "Custom sound")
     };
 
-    // Formats Windows can play without extra codecs (Media Foundation). .ogg/.opus need the free
-    // "Web Media Extensions" from the Microsoft Store, which most Windows 10/11 PCs already have.
-    public static readonly string[] CustomExtensions = { ".wav", ".mp3", ".wma", ".m4a", ".aac", ".flac", ".ogg", ".opus" };
-    public const long MaxCustomBytes = 20L * 1024 * 1024;
+    // v0.14.2: a custom sound is a WAV by default. Naga Preview reads it itself and saves a clean 16-bit copy (SafeWav), so
+    // Windows only ever decodes a file Naga Preview wrote. The other formats go straight to Windows' own decoders
+    // (Media Foundation), which is a larger attack surface, so they are off until "Also allow other formats" is ticked.
+    // .ogg/.opus need the free "Web Media Extensions" from the Microsoft Store, which most Windows 10/11 PCs already have.
+    public const string WavExtension = ".wav";
+    public static readonly string[] OtherExtensions = { ".mp3", ".wma", ".m4a", ".aac", ".flac", ".ogg", ".opus" };
+    public static string[] CustomExtensions(bool allowOther) => allowOther ? new[] { WavExtension }.Concat(OtherExtensions).ToArray() : new[] { WavExtension };
+    public static bool IsWav(string? path) => string.Equals(System.IO.Path.GetExtension(path), WavExtension, StringComparison.OrdinalIgnoreCase);
+    public const long MaxCustomBytes = SafeWav.MaxInputBytes;   // 20 MB
     public static readonly TimeSpan MaxCustomLength = TimeSpan.FromSeconds(8);   // a whole song is cut off here
 
     public static bool IsKnown(string? id) => id != null && Choices.Any(c => c.Id == id);

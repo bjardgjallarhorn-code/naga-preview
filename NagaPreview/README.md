@@ -404,6 +404,21 @@ Triple beep, Comms chirp; see Sounds/make_sounds.py), the Windows sounds, or **S
 any WAV, MP3, WMA, M4A/AAC or FLAC file (OGG/Opus with Microsoft's Web Media Extensions). Naga Preview
 checks Windows can play the file and keeps its own copy in %LOCALAPPDATA%\NagaPreview\Sounds; sounds
 longer than 8 seconds are cut off. Defaults keep the sounds earlier versions played.
+*(v0.14.2: custom sounds are WAV only by default, see below.)*
+
+## v0.14.2 — Security hardening
+
+- **Custom sounds.** A custom WAV is read by Naga Preview and saved as a plain 16-bit WAV of at most 8 seconds
+  (mono or stereo, 8-96 kHz; PCM or float input). Files that aren't ordinary audio are refused with a reason.
+  MP3, WMA, M4A/AAC, FLAC and OGG/Opus need **Also allow other formats** (bottom of the Sounds tab); Windows
+  then decodes them directly, so only use files you trust. A custom MP3 chosen in an earlier version plays again
+  once that box is ticked.
+- **Log lines.** A log line longer than 8,192 characters (or a log that never ends a line) is skipped, not held in
+  memory; it is reported once to `crash.log` (Performance tab > Stability).
+- **Killboard feed.** Only the R2Z2 address, no redirects, responses bounded (2 MB after decompression), 20 s per request.
+- **Releases.** Built by GitHub Actions, with `SHA256SUMS.txt` and a provenance attestation; `Install.cmd` shows the
+  exe's SHA-256 and signature state. See the README's "Verifying a download".
+- **Building yourself.** `install-dotnet-sdk.cmd` is gone; install the SDK from Microsoft (`winget install Microsoft.DotNet.SDK.10`).
 
 ## v0.14.1 — Stability
 

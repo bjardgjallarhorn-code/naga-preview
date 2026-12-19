@@ -48,6 +48,7 @@ public sealed class CombatLogMonitor
         public string Character = "";
         public int HeaderLines, HeaderRules;
         public bool HeaderDone, Ignored;
+        public bool Overlong;          // v0.14.2: inside a line longer than InputLimits.MaxLogLineChars: dropped up to its newline
         public readonly Decoder Decoder = new UTF8Encoding(false).GetDecoder();
         public readonly StringBuilder Pending = new();
     }
@@ -149,7 +150,7 @@ public sealed class CombatLogMonitor
             using var fs = new FileStream(c.Path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, 1, FileOptions.SequentialScan);
             long length = fs.Length; // from the open handle: accurate while EVE is still writing
             if (c.Offset < 0) { ReadHeader(c, fs); c.Offset = length; return; }
-            if (length < c.Offset) { c.Offset = 0; c.Pending.Clear(); c.Decoder.Reset(); }
+            if (length < c.Offset) { c.Offset = 0; c.Pending.Clear(); c.Overlong = false; c.Decoder.Reset(); }
             if (length == c.Offset) return;
             fs.Seek(c.Offset, SeekOrigin.Begin);
             long before = c.Offset;
@@ -185,24 +186,40 @@ public sealed class CombatLogMonitor
         if (!c.HeaderDone) { c.HeaderDone = true; if (c.Character.Length == 0) c.Ignored = true; }
     }
 
+    // v0.14.2: a line is never buffered past InputLimits.MaxLogLineChars. A longer line (or a file that never writes
+    // a newline) is counted once, dropped up to its next newline, and reading carries on with the line after it.
     private void ConsumeChars(LogCursor c, int count)
     {
         int lineStart = 0;
         for (int i = 0; i < count; i++)
         {
             if (_chars[i] != '\n') continue;
-            if (c.Pending.Length > 0)
+            int length = i - lineStart;
+            if (c.Overlong) c.Overlong = false;   // the end of a line that was already dropped
+            else if (c.Pending.Length + length > InputLimits.MaxLogLineChars) { c.Pending.Clear(); SkipLongLine(); }
+            else if (c.Pending.Length > 0)
             {
-                c.Pending.Append(_chars, lineStart, i - lineStart);
+                c.Pending.Append(_chars, lineStart, length);
                 var joined = c.Pending.ToString();
                 c.Pending.Clear();
                 HandleLine(c, joined.AsSpan());
             }
-            else HandleLine(c, _chars.AsSpan(lineStart, i - lineStart));
+            else HandleLine(c, _chars.AsSpan(lineStart, length));
             lineStart = i + 1;
             if (c.Ignored) return;
         }
-        if (lineStart < count) c.Pending.Append(_chars, lineStart, count - lineStart);
+        if (lineStart < count && !c.Overlong)
+        {
+            int rest = count - lineStart;
+            if (c.Pending.Length + rest > InputLimits.MaxLogLineChars) { c.Pending.Clear(); c.Overlong = true; SkipLongLine(); }
+            else c.Pending.Append(_chars, lineStart, rest);
+        }
+    }
+
+    private void SkipLongLine()
+    {
+        SkippedLines++;
+        OnLineError?.Invoke(new InvalidDataException($"A game log line longer than {InputLimits.MaxLogLineChars} characters was skipped."));
     }
 
     private void HandleLine(LogCursor c, ReadOnlySpan<char> line)

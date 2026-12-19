@@ -6,6 +6,7 @@ Thanks for helping. This is a small, Windows-only WPF app, so the workflow is si
 - **Stay within EVE's rules.** Contributions must not inject into the game, read its memory, scrape the screen, automate gameplay, or broadcast input to several clients. Features read EVE's own log files or show what Windows already draws.
 - **Keep it lightweight.** Quiet previews should cost nothing. Avoid per-frame work, large allocations in polling paths, and new background threads without a reason.
 - **Be gentle on the network.** The killboard feed is capped at 1 request per second and keeps nothing on disk. Do not add new network calls without discussing it in an issue first.
+- **Treat outside data as hostile.** Log lines, feed responses and user-picked files get a size limit and strict parsing (see `Services/InputLimits.cs`, `SafeWav.cs`), and a test in `LogReplayTest -- hardening`. Do not add code that downloads and runs anything.
 
 ## Setup
 1. Install Windows 10/11 and the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
@@ -16,7 +17,7 @@ Thanks for helping. This is a small, Windows-only WPF app, so the workflow is si
    dotnet build -c Release
    dotnet run -c Release
    ```
-4. Parser changes: run the replay harness (`dotnet run --project LogReplayTest -c Release`) and add a case for the new log line.
+4. Parser changes: run the replay harness (`dotnet run --project LogReplayTest -c Release`) and add a case for the new log line. Offline checks that need no EVE install: `-- hardening`, `-- stability`, `-- killboard` (CI runs these).
 
 ## Pull requests
 - Open an issue first for anything larger than a bug fix.

@@ -32,7 +32,7 @@
     <Image Source="pack://application:,,,/Assets/naga-128.png" Width="54" Height="54" Margin="0,0,12,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
     <StackPanel Grid.Column="1" VerticalAlignment="Center">
      <TextBlock Text="NAGA PREVIEW" FontSize="25" FontWeight="Bold" Foreground="#3FE0C8"/>
-     <TextBlock Text="EVE Online window previews • Windows 11 • v0.14.1" Foreground="#A7B6C6"/>
+     <TextBlock Text="EVE Online window previews • Windows 11 • v0.14.2" Foreground="#A7B6C6"/>
     </StackPanel>
    </Grid>
    <Separator Margin="0,12"/>
@@ -317,8 +317,11 @@
    <TabItem Header="Sounds">
     <ScrollViewer VerticalScrollBarVisibility="Auto">
      <StackPanel Margin="4">
-      <TextBlock TextWrapping="Wrap" Foreground="#A7B6C6" Text="Pick the sound each alert plays. The five built-in sounds (Sonar ping, Bridge chime, Red alert klaxon, Triple beep, Comms chirp) were made for Naga Preview. Set custom sound… lets you use your own file: WAV, MP3, WMA, M4A/AAC or FLAC (OGG/Opus too, with Microsoft's free Web Media Extensions). Naga Preview keeps its own copy, and anything longer than 8 seconds is cut off."/>
+      <TextBlock TextWrapping="Wrap" Foreground="#A7B6C6" Text="Pick the sound each alert plays. The five built-in sounds (Sonar ping, Bridge chime, Red alert klaxon, Triple beep, Comms chirp) were made for Naga Preview. Set custom sound… lets you use your own WAV file: Naga Preview reads it and keeps its own clean 16-bit copy, cut to the first 8 seconds. MP3, WMA, M4A/AAC, FLAC and OGG/Opus files work too once you tick the box below."/>
       <StackPanel x:Name="SoundRows"/>
+      <CheckBox x:Name="AllowOtherFormatsBox" Margin="3,10,3,0" Click="AllowOtherFormats_Click"
+                Content="Also allow other formats (MP3, WMA, M4A/AAC, FLAC, OGG/Opus)"
+                ToolTip="Off by default. Those files are opened by Windows' own media codecs exactly as they are, which is a bigger risk than a WAV that Naga Preview rewrites first. Only pick files you trust."/>
       <TextBlock x:Name="SoundStatus" TextWrapping="Wrap" Foreground="#3FE0C8" Margin="3,8,3,3"/>
      </StackPanel>
     </ScrollViewer>
