@@ -1,3 +1,5 @@
+using System.IO;
+
 namespace NagaPreview.Services;
 
 // The folders a log monitor reads: its main folder plus any extra ones. Windows uses one folder; on Linux each Wine or
