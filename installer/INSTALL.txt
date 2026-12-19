@@ -1,4 +1,4 @@
-Naga Preview v0.14.2 - install
+Naga Preview v0.14.3 - install
 
 1. Extract this zip (right-click > Extract All).
 2. Double-click Install.cmd. It copies NagaPreview.exe to %LOCALAPPDATA%\Programs\NagaPreview,
@@ -12,5 +12,5 @@ Or skip installing: NagaPreview.exe runs directly from the extracted folder.
 
 Before you install: Install.cmd prints the SHA-256 of NagaPreview.exe and whether it is code-signed. To check the
 download itself, compare the zip's SHA-256 with SHA256SUMS.txt on the release page, and, if you have the GitHub CLI:
-  gh attestation verify NagaPreview-v0.14.2-win-x64.zip --repo bjardgjallarhorn-code/naga-preview
+  gh attestation verify NagaPreview-v0.14.3-win-x64.zip --repo bjardgjallarhorn-code/naga-preview
 That proves the zip was built by this project's GitHub Actions workflow from the published source.

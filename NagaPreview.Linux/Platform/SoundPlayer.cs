@@ -8,6 +8,8 @@ namespace NagaPreview.Linux.Platform;
 // ffplay, gst-play-1.0 or aplay. Built-in sounds are unpacked once into ~/.local/share/NagaPreview/Sounds.
 // The "Windows" sound choices (shared settings) play the desktop's own event sounds through canberra-gtk-play
 // when it is installed, otherwise a built-in sound. Anything longer than 8 seconds is cut off.
+// v0.14.3: canberra-gtk-play often can't play the sound (no sound theme installed, event sounds switched off, as on many
+// KDE and minimal installs). It then exits with an error; the built-in sound plays instead and the Sounds tab says why.
 // v0.14.2 (as on Windows): a custom WAV is rewritten by SafeWav as a plain 16-bit WAV of at most 8 seconds before it is
 // used. MP3, WMA, M4A/AAC, FLAC and OGG/Opus are only accepted (and played) while "Also allow other formats" is ticked,
 // because those go straight to the desktop's decoders (mpv, ffmpeg, GStreamer).
@@ -27,11 +29,11 @@ internal sealed class SoundPlayer
     // What the Windows sound choices are called here, and what plays them.
     public static string Label(string id) => id switch
     {
-        "win:exclamation" => "Desktop: Warning",
-        "win:hand" => "Desktop: Error",
-        "win:asterisk" => "Desktop: Information",
-        "win:question" => "Desktop: Question",
-        "win:beep" => "Desktop: Bell",
+        "win:exclamation" => "Desktop sound: Warning",
+        "win:hand" => "Desktop sound: Critical alert",   // was "Desktop: Error", which read like a fault
+        "win:asterisk" => "Desktop sound: Information",
+        "win:question" => "Desktop sound: Question",
+        "win:beep" => "Desktop sound: Bell",
         _ => SoundCatalog.Label(id)
     };
 
@@ -51,9 +53,10 @@ internal sealed class SoundPlayer
             if (SoundCatalog.IsWindows(setting.Choice))
             {
                 var (eventId, fallback) = DesktopSound(setting.Choice);
-                if (Which("canberra-gtk-play") is { } canberra && Start(slot, canberra, new[] { "-i", eventId })) return;
-                var file = BuiltInFile(fallback);
-                if (file != null) PlayFile(slot, file, 0.8);
+                if (Which("canberra-gtk-play") is { } canberra &&
+                    Start(slot, canberra, new[] { "-i", eventId }, onError: why => PlayBuiltInInstead(slot, fallback,
+                        $"the desktop couldn't play its \"{eventId}\" sound ({why}), so the {SoundCatalog.Label("builtin:" + fallback)} played instead."))) return;
+                PlayBuiltInInstead(slot, fallback, null);
                 return;
             }
             var path = setting.Choice == SoundCatalog.Custom ? setting.CustomFile : BuiltInFile(setting.Choice["builtin:".Length..]);
@@ -77,6 +80,14 @@ internal sealed class SoundPlayer
 
     public void Release(string slot) => Stop(slot);
 
+    private void PlayBuiltInInstead(string slot, string name, string? note)
+    {
+        var file = BuiltInFile(name);
+        if (file == null) { Fallback(slot, "the built-in sound is missing."); return; }
+        PlayFile(slot, file, 0.8);
+        if (note != null) Fallback(slot, note);
+    }
+
     private void PlayFile(string slot, string file, double volume)
     {
         volume = Math.Clamp(volume, 0, 1);
@@ -95,7 +106,8 @@ internal sealed class SoundPlayer
         ? "no sound player was found. Install pipewire-utils / pulseaudio-utils (pw-play or paplay)."
         : $"no player for {ext} files was found. Install mpv or ffmpeg, or use a WAV, FLAC or OGG file.";
 
-    private bool Start(string slot, string program, string[] args)
+    // onError: called (on the main loop) when the program exits with an error by itself, with its last error line.
+    private bool Start(string slot, string program, string[] args, Action<string>? onError = null)
     {
         Stop(slot);
         var info = new ProcessStartInfo(program) { UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true, RedirectStandardInput = true };
@@ -105,11 +117,25 @@ internal sealed class SoundPlayer
         catch (System.ComponentModel.Win32Exception) { return false; }
         if (process == null) return false;
         process.OutputDataReceived += (_, _) => { };
-        process.ErrorDataReceived += (_, _) => { };
+        string lastError = "";
+        process.ErrorDataReceived += (_, e) => { if (!string.IsNullOrWhiteSpace(e.Data) && !e.Data.StartsWith("ALSA lib", StringComparison.Ordinal)) lastError = e.Data.Trim(); };
         process.BeginOutputReadLine();
         process.BeginErrorReadLine();
         process.EnableRaisingEvents = true;
-        process.Exited += (_, _) => Loop.Post(() => { if (_playing.TryGetValue(slot, out var p) && p == process) _playing.Remove(slot); process.Dispose(); });
+        process.Exited += (_, _) => Loop.Post(() =>
+        {
+            // Still listed means it ended by itself (Stop removes it before killing it).
+            bool ownExit = _playing.TryGetValue(slot, out var p) && p == process;
+            if (ownExit) _playing.Remove(slot);
+            int code = -1;
+            try { process.WaitForExit(); code = process.ExitCode; } catch (InvalidOperationException) { }
+            process.Dispose();
+            if (ownExit && code != 0 && onError != null)
+            {
+                var why = lastError.StartsWith("Failed to play sound: ", StringComparison.Ordinal) ? lastError["Failed to play sound: ".Length..] : lastError;
+                onError(why.Length > 0 ? why.TrimEnd('.').ToLowerInvariant() : $"exit code {code}");
+            }
+        });
         _playing[slot] = process;
         Loop.Once((int)SoundCatalog.MaxCustomLength.TotalMilliseconds, () => { if (_playing.TryGetValue(slot, out var p) && p == process) Stop(slot); });
         return true;

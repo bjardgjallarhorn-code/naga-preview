@@ -3,7 +3,13 @@
 All notable changes to Naga Preview. Dates are the build dates of the release archives.
 The repository's source history begins at v0.14.1; earlier entries describe builds that are kept as release archives only.
 
-## [Unreleased] - Linux version
+## [0.14.3] - 2026-12-18 - Linux: alert sound fix
+Linux only; the Windows app is unchanged apart from the version number.
+- **Fixed: the Intel alert (and Low shield / armor / hull) sound could be silent.** These play the desktop's own event sounds through `canberra-gtk-play`. When the desktop can't play one (no sound theme installed, or event sounds switched off, common on KDE and minimal installs), that program exits with an error, and Naga Preview took no notice. It now plays the matching built-in sound instead (Intel alert: Red alert klaxon; low tank: Triple beep) and the Sounds tab says why.
+- The desktop sound choices are named *Desktop sound: Warning / Critical alert / Information / Question / Bell*. The Intel alert default used to be shown as "Desktop: Error", so the Test button's line "Played the Intel alert sound: Desktop: Error" looked like a fault report.
+- The Test button now writes "Testing the ... sound" before playing, so a problem found while playing replaces that line instead of being hidden by it. Same when you pick a new sound.
+
+## Linux version (first released with 0.14.2)
 - **Naga Preview for Linux** (`NagaPreview.Linux/`): the full feature set of v0.14.2 on any Linux desktop, X11 or Wayland (through XWayland), for EVE under Steam / Proton, Lutris, Bottles or Wine. Live previews via XComposite, scaled on the X server; same warnings, intel, Killboard, module icons, zoomed module view, hotkeys, client order, auto-minimize, sounds and settings format as Windows.
 - Includes the v0.14.2 hardening: capped log lines and bounded killboard reads (shared code), and custom sounds that are WAV only by default, rewritten by SafeWav, with *Also allow other formats* on the Sounds tab.
 - Finds EVE's log folder inside the Wine / Proton prefix automatically (or set it on the Performance tab). Preview refresh rate setting. Creates `~/.local/share` when a fresh account has none, so settings never land in the folder the app was started from.

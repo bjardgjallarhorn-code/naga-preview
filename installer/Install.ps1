@@ -33,7 +33,7 @@ foreach ($folder in @([Environment]::GetFolderPath('Programs'), [Environment]::G
 $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\NagaPreview'
 New-Item -Force $key | Out-Null
 $values = @{
-    DisplayName = 'Naga Preview'; DisplayVersion = '0.14.2'; Publisher = 'Naga Preview'
+    DisplayName = 'Naga Preview'; DisplayVersion = '0.14.3'; Publisher = 'Naga Preview'
     InstallLocation = $dest; DisplayIcon = $exe
     UninstallString = "powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$dest\Uninstall.ps1`""
 }
