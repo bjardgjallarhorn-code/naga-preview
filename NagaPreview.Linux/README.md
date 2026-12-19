@@ -8,15 +8,18 @@ through XWayland. EVE itself runs under Wine or Steam's Proton, which is an X11 
 
 ## Install
 
-1. Download `NagaPreview-v0.14.1-linux-x64.tar.gz` from the Releases page and unpack it.
+1. Download `NagaPreview-vX.Y.Z-linux-x64.tar.gz` from the Releases page and unpack it. Releases are built by
+   GitHub Actions; check the download with `sha256sum -c SHA256SUMS-linux.txt` or
+   `gh attestation verify NagaPreview-vX.Y.Z-linux-x64.tar.gz --repo bjardgjallarhorn-code/naga-preview`.
 2. In the unpacked folder run `./install.sh`. Nothing needs root.
 3. Start **Naga Preview** from your applications menu, or run `naga-preview`.
 
 `./uninstall.sh` removes it again; your settings stay in `~/.local/share/NagaPreview` unless you add `--purge`.
 
 **What the system needs.** GTK 3, X11 with the Composite and RandR extensions (every desktop has them), and a
-sound player for audio alerts: `pw-play` (PipeWire) or `paplay` (PulseAudio) are already on most desktops; MP3 or
-M4A custom sounds also need `mpv` or `ffmpeg`. The release build includes .NET; a build made with
+sound player for audio alerts: `pw-play` (PipeWire) or `paplay` (PulseAudio) are already on most desktops. Custom
+sounds are WAV files, rewritten by Naga Preview as a clean copy; MP3, FLAC, OGG and the rest only work after ticking
+*Also allow other formats* on the Sounds tab (MP3 and M4A also need `mpv` or `ffmpeg`). The release build includes .NET; a build made with
 `build-linux.sh --framework-dependent` needs the .NET 10 runtime instead.
 
 ## Using it

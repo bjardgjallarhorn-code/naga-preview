@@ -34,7 +34,8 @@ Problems are written to `~/.local/share/NagaPreview/crash.log`; please attach it
 - [ ] Module icons light up from the log; the zoomed module view and "Choose area…" work.
 
 ## Sounds
-- [ ] Each Test button plays a sound; volume works; a custom WAV / OGG (and MP3 with mpv or ffmpeg) works.
+- [ ] Each Test button plays a sound; volume works; a custom WAV works and the status says it was saved as a clean WAV.
+- [ ] An MP3 / OGG is refused until *Also allow other formats* is ticked, then plays (MP3 needs mpv or ffmpeg).
 
 ## Display setups
 - [ ] Two monitors: previews can live on either; a preview saved on a monitor that's gone comes back on screen.
