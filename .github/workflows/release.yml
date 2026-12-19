@@ -1,59 +1,165 @@
 name: Release
 
-# Pushing a tag like v0.15.0 builds the self-contained Windows exe and the Linux tarball, packages them
-# and attaches both to a GitHub release. Notes come from the matching CHANGELOG section.
+# Pushing a tag like v0.15.0 builds the self-contained exe on a GitHub-hosted runner, signs it when a code-signing
+# certificate is configured (see SECURITY.md), writes SHA256SUMS.txt, records a build provenance attestation
+# (Sigstore; checked with `gh attestation verify`) and attaches the zip and the checksums to a GitHub release.
+# A second job builds the Linux tarball the same way (SHA256SUMS-linux.txt, its own attestation) and adds it.
+# Notes come from the matching CHANGELOG section. Do not upload locally built zips to releases.
 on:
   push:
     tags: ['v*']
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   release:
     runs-on: windows-latest
+    permissions:
+      contents: write        # create the release
+      id-token: write        # sign the provenance attestation (OIDC)
+      attestations: write    # store it
+    env:
+      HAVE_SIGNING_CERT: ${{ secrets.WINDOWS_SIGNING_CERT_PFX_BASE64 != '' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
         with:
           dotnet-version: 10.0.x
-      - name: Package
+
+      - name: Check the tag
         shell: pwsh
+        env:
+          REF_NAME: ${{ github.ref_name }}
         run: |
-          $version = '${{ github.ref_name }}'.TrimStart('v')
+          if ($env:REF_NAME -notmatch '^v\d+\.\d+\.\d+$') { throw "Tag '$env:REF_NAME' is not of the form vX.Y.Z" }
+          $version = $env:REF_NAME.TrimStart('v')
+          git merge-base --is-ancestor $env:GITHUB_SHA origin/main
+          if ($LASTEXITCODE -ne 0) { throw "Tag $env:REF_NAME is not on main. Releases are only built from main." }
+          $app = [regex]::Match((Get-Content NagaPreview/Services/AppInfo.cs -Raw), 'Version = "([^"]+)"').Groups[1].Value
+          if ($app -ne $version) { throw "AppInfo.Version is $app but the tag is $version" }
+          if ((Get-Content CHANGELOG.md -Raw) -notmatch "(?m)^## \[$([regex]::Escape($version))\]") { throw "CHANGELOG.md has no section for $version" }
+
+      - name: Build and package
+        id: pkg
+        shell: pwsh
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          $version = $env:REF_NAME.TrimStart('v')
           dotnet publish NagaPreview/NagaPreview.csproj -c Release -r win-x64 --self-contained true `
             -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
-            -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:Version=$version -o publish
+            -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:Version=$version `
+            -p:ContinuousIntegrationBuild=true -p:Deterministic=true -o publish
+          if ($LASTEXITCODE -ne 0) { throw 'dotnet publish failed' }
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Sign NagaPreview.exe (only when a certificate is configured)
+        if: env.HAVE_SIGNING_CERT == 'true'
+        shell: pwsh
+        env:
+          PFX_BASE64: ${{ secrets.WINDOWS_SIGNING_CERT_PFX_BASE64 }}
+          PFX_PASSWORD: ${{ secrets.WINDOWS_SIGNING_CERT_PASSWORD }}
+        run: |
+          $pfx = Join-Path $env:RUNNER_TEMP 'signing.pfx'
+          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:PFX_BASE64))
+          try {
+            $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" | Sort-Object FullName | Select-Object -Last 1
+            if (-not $signtool) { throw 'signtool.exe not found on the runner' }
+            & $signtool.FullName sign /f $pfx /p $env:PFX_PASSWORD /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /d 'Naga Preview' publish/NagaPreview.exe
+            if ($LASTEXITCODE -ne 0) { throw 'signtool failed' }
+            $s = Get-AuthenticodeSignature publish/NagaPreview.exe
+            if ($s.Status -ne 'Valid') { throw "Signature check says: $($s.Status)" }
+            Write-Host "Signed by $($s.SignerCertificate.Subject)"
+          }
+          finally { Remove-Item $pfx -Force -ErrorAction SilentlyContinue }
+
+      - name: Zip and checksum
+        shell: pwsh
+        run: |
+          $version = '${{ steps.pkg.outputs.version }}'
           $pkg = "dist/NagaPreview-v$version"
           New-Item -ItemType Directory -Force $pkg | Out-Null
           Copy-Item publish/NagaPreview.exe $pkg
           Copy-Item NagaPreview/README.md $pkg
           Copy-Item installer/* $pkg
-          Compress-Archive -Path "$pkg/*" -DestinationPath "dist/NagaPreview-v$version-win-x64.zip" -Force
+          $zip = "dist/NagaPreview-v$version-win-x64.zip"
+          Compress-Archive -Path "$pkg/*" -DestinationPath $zip -Force
+          $lines = foreach ($f in @($zip, "$pkg/NagaPreview.exe")) {
+            "$((Get-FileHash -Algorithm SHA256 -Path $f).Hash.ToLower())  $(Split-Path $f -Leaf)"
+          }
+          Set-Content -Path dist/SHA256SUMS.txt -Value $lines -Encoding ASCII
+          $lines | ForEach-Object { Write-Host $_ }
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/NagaPreview-v${{ steps.pkg.outputs.version }}-win-x64.zip
+
       - name: Publish release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
+          REF_NAME: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
         run: |
-          $version = '${{ github.ref_name }}'.TrimStart('v')
+          $version = $env:REF_NAME.TrimStart('v')
+          $zipName = "NagaPreview-v$version-win-x64.zip"
           $text = Get-Content CHANGELOG.md -Raw
           $m = [regex]::Match($text, "(?ms)^## \[$([regex]::Escape($version))\][^\n]*\n(.*?)(?=^## |\z)")
           $notes = if ($m.Success) { $m.Groups[1].Value.Trim() } else { "Naga Preview $version" }
+          $signed = if ($env:HAVE_SIGNING_CERT -eq 'true') { 'NagaPreview.exe is Authenticode-signed.' } else { 'NagaPreview.exe is not code-signed yet, so Windows SmartScreen may warn on first run. Use the checks above instead.' }
+          $notes += @"
+
+
+          ### Verify this download
+          - **Built by GitHub Actions from this repository's source.** With the GitHub CLI: ``gh attestation verify $zipName --repo $env:REPO``
+          - **Checksum.** ``(Get-FileHash .\$zipName -Algorithm SHA256).Hash`` should equal the line for the zip in ``SHA256SUMS.txt``.
+          - **Code signing.** $signed
+          - **Install.** Extract the zip and double-click ``Install.cmd`` (or run ``NagaPreview.exe``). Windows 10/11 x64; no .NET install needed.
+          "@
           Set-Content release-notes.md $notes
-          gh release create '${{ github.ref_name }}' "dist/NagaPreview-v$version-win-x64.zip" `
+          gh release create $env:REF_NAME "dist/$zipName" dist/SHA256SUMS.txt --verify-tag `
             --title "Naga Preview $version" --notes-file release-notes.md
 
   linux:
     needs: release
     runs-on: ubuntu-latest
+    permissions:
+      contents: write        # add the tarball to the release
+      id-token: write        # sign the provenance attestation (OIDC)
+      attestations: write    # store it
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
         with:
           dotnet-version: 10.0.x
-      - name: Package Linux build
-        run: bash build-linux.sh
-      - name: Attach to release
+
+      - name: Build, package and checksum
+        id: pkg
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          version="${REF_NAME#v}"
+          bash build-linux.sh
+          tarball="NagaPreview-v$version-linux-x64.tar.gz"
+          test -f "dist/$tarball"
+          (cd dist && sha256sum "$tarball" > SHA256SUMS-linux.txt && cat SHA256SUMS-linux.txt)
+          echo "tarball=$tarball" >> "$GITHUB_OUTPUT"
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/${{ steps.pkg.outputs.tarball }}
+
+      - name: Attach to the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload '${{ github.ref_name }}' dist/NagaPreview-*-linux-x64.tar.gz --clobber
+          REF_NAME: ${{ github.ref_name }}
+          TARBALL: ${{ steps.pkg.outputs.tarball }}
+        run: gh release upload "$REF_NAME" "dist/$TARBALL" dist/SHA256SUMS-linux.txt --clobber --repo "$GITHUB_REPOSITORY"
