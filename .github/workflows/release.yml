@@ -122,8 +122,19 @@ jobs:
           - **Install.** Extract the zip and double-click ``Install.cmd`` (or run ``NagaPreview.exe``). Windows 10/11 x64; no .NET install needed.
           "@
           Set-Content release-notes.md $notes
-          gh release create $env:REF_NAME "dist/$zipName" dist/SHA256SUMS.txt --verify-tag `
-            --title "Naga Preview $version" --notes-file release-notes.md
+          # Normally this creates the release. If a release for the tag already exists (made by hand in the web
+          # interface, which is the only way to create a tag there), fill it in instead: notes and the files.
+          gh release view $env:REF_NAME *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release edit $env:REF_NAME --title "Naga Preview $version" --notes-file release-notes.md
+            if ($LASTEXITCODE -ne 0) { throw 'gh release edit failed' }
+            gh release upload $env:REF_NAME "dist/$zipName" dist/SHA256SUMS.txt --clobber
+            if ($LASTEXITCODE -ne 0) { throw 'gh release upload failed' }
+          } else {
+            gh release create $env:REF_NAME "dist/$zipName" dist/SHA256SUMS.txt --verify-tag `
+              --title "Naga Preview $version" --notes-file release-notes.md
+            if ($LASTEXITCODE -ne 0) { throw 'gh release create failed' }
+          }
 
   linux:
     needs: release
