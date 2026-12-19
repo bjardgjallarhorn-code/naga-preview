@@ -21,6 +21,7 @@ public sealed class ChatLogMonitor
         public long Offset;            // -1: read the header, then skip to the end (history is ignored)
         public string Listener = "";
         public bool HeaderDone, Ignored;
+        public bool Overlong;          // v0.14.2: inside a line longer than InputLimits.MaxLogLineChars: dropped up to its newline
         public Encoding Encoding = Encoding.Unicode;
         public Decoder? Decoder;
         public readonly StringBuilder Pending = new();
@@ -145,7 +146,7 @@ public sealed class ChatLogMonitor
                 c.Decoder!.Reset();
                 return;
             }
-            if (length < c.Offset) { c.Offset = 0; c.Pending.Clear(); c.Decoder!.Reset(); }
+            if (length < c.Offset) { c.Offset = 0; c.Pending.Clear(); c.Overlong = false; c.Decoder!.Reset(); }
             if (length == c.Offset) return;
             if (c.Offset == 0) c.Offset = Preamble(c);
             fs.Seek(c.Offset, SeekOrigin.Begin);
@@ -198,20 +199,39 @@ public sealed class ChatLogMonitor
         return t.StartsWith("Session started:", StringComparison.OrdinalIgnoreCase);
     }
 
+    // v0.14.2: a line is never buffered past InputLimits.MaxLogLineChars. A longer line (or a file that never writes
+    // a newline) is counted once, dropped up to its next newline, and reading carries on with the line after it.
     private void Consume(Cursor c, int count)
     {
         int start = 0;
         for (int i = 0; i < count; i++)
         {
             if (_chars[i] != '\n') continue;
-            string line;
-            if (c.Pending.Length > 0) { c.Pending.Append(_chars, start, i - start); line = c.Pending.ToString(); c.Pending.Clear(); }
-            else line = new string(_chars, start, i - start);
-            try { HandleLine(c, line); }
-            catch (Exception ex) when (ex is not OutOfMemoryException) { SkippedLines++; OnLineError?.Invoke(ex); }   // v0.14.1: skip, never throw
+            int length = i - start;
+            if (c.Overlong) c.Overlong = false;   // the end of a line that was already dropped
+            else if (c.Pending.Length + length > InputLimits.MaxLogLineChars) { c.Pending.Clear(); SkipLongLine(); }
+            else
+            {
+                string line;
+                if (c.Pending.Length > 0) { c.Pending.Append(_chars, start, length); line = c.Pending.ToString(); c.Pending.Clear(); }
+                else line = new string(_chars, start, length);
+                try { HandleLine(c, line); }
+                catch (Exception ex) when (ex is not OutOfMemoryException) { SkippedLines++; OnLineError?.Invoke(ex); }   // v0.14.1: skip, never throw
+            }
             start = i + 1;
         }
-        if (start < count) c.Pending.Append(_chars, start, count - start);
+        if (start < count && !c.Overlong)
+        {
+            int rest = count - start;
+            if (c.Pending.Length + rest > InputLimits.MaxLogLineChars) { c.Pending.Clear(); c.Overlong = true; SkipLongLine(); }
+            else c.Pending.Append(_chars, start, rest);
+        }
+    }
+
+    private void SkipLongLine()
+    {
+        SkippedLines++;
+        OnLineError?.Invoke(new InvalidDataException($"A chat log line longer than {InputLimits.MaxLogLineChars} characters was skipped."));
     }
 
     private void HandleLine(Cursor c, string raw)

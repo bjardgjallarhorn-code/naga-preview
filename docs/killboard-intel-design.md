@@ -28,7 +28,7 @@ Built in v0.14.0. Code: `Services/KillboardFeed.cs` (feed), `Services/KillboardI
   - Delete every record 15 minutes after download. Kills already older than 15 min on arrival are never kept. NPC-only kills and duplicates are dropped.
   - Nothing goes to disk. Turning the feature off (or exiting) clears everything. An answer that arrives after switching off is dropped.
   - The UI's "recent kills" list follows the same 15-minute rule.
-- **Headers:** User-Agent `NagaPreview/<version> (EVE Online multiboxing preview; killboard intel; max 1 request per second)`; gzip/brotli; responses capped at 4 MB; 20 s timeout.
+- **Headers:** User-Agent `NagaPreview/<version> (EVE Online multiboxing preview; killboard intel; max 1 request per second)`; gzip/brotli; no redirects; only `https://r2z2.zkillboard.com/ephemeral/`; v0.14.2: a response is read in pieces and refused past 2 MB after decompression (4 KB for `sequence.json`), the whole request (headers and body) is cut off after 20 s, text must be valid UTF-8, JSON deeper than 24 levels is refused.
 - **Default:** off.
 
 ## Matching and UI

@@ -80,6 +80,10 @@ public sealed class Settings
     // WPF's render thread failing on the GPU (UCEERR_RENDERTHREADFAILURE). Previews are drawn by Windows either way.
     public bool SoftwareRendering { get; set; } = true;
 
+    // v0.14.2: also accept MP3, WMA, M4A/AAC, FLAC and OGG/Opus as custom sounds. Off by default: those files are decoded by
+    // Windows' media codecs as they are. WAV files are always accepted, rewritten by Naga Preview first.
+    public bool AllowOtherSoundFormats { get; set; } = false;
+
     // v0.14: which sound each alert plays (keys: SoundSlots.Tank / Intel / Killboard).
     public Dictionary<string, AlertSoundSetting> AlertSounds { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 }

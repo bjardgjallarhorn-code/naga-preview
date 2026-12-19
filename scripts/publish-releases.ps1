@@ -12,6 +12,10 @@
 
   Releases that already exist are skipped, so it is safe to run again.
   Release notes come from the matching section of CHANGELOG.md.
+
+  These are zips built on the maintainer's PC, not by GitHub Actions: they get no provenance attestation. Each one is
+  published with its SHA-256 (in the notes and as an attached checksum file) and a note saying so. From v0.14.2 on,
+  publish by pushing a tag instead (see .github/workflows/release.yml); do not use this script for new versions.
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param(
@@ -44,6 +48,10 @@ foreach ($z in $zips) {
         $notes += "`n`n_Archived build. The source for this exact version is not in the repository history, which starts at v0.14.1._"
     }
     $notes += "`n`n**Install:** extract the zip and double-click ``Install.cmd`` (or run ``NagaPreview.exe`` directly). Windows 10/11 x64; no .NET install needed."
+    $hash = (Get-FileHash $z.File.FullName -Algorithm SHA256).Hash.ToLower()
+    $notes += "`n`n**Build provenance:** built on the maintainer's PC, not by GitHub Actions, so there is no provenance attestation and the file is not code-signed. SHA-256 of the zip: ``$hash``. Prefer v0.14.2 or later, which are built and attested by GitHub Actions."
+    $sumsFile = Join-Path ([IO.Path]::GetTempPath()) "SHA256SUMS-$($z.Tag).txt"
+    Set-Content -Path $sumsFile -Value "$hash  $($z.File.Name)" -Encoding ASCII
 
     $notesFile = New-TemporaryFile
     Set-Content -Path $notesFile -Value $notes -Encoding UTF8
@@ -51,9 +59,9 @@ foreach ($z in $zips) {
 
     if ($PSCmdlet.ShouldProcess($z.Tag, "create release with $($z.File.Name)")) {
         Write-Host "create $($z.Tag)  ($([math]::Round($z.File.Length/1MB,1)) MB)"
-        & gh release create $z.Tag $z.File.FullName @repoArgs --title "Naga Preview $($z.Version)" --notes-file $notesFile @flags
+        & gh release create $z.Tag $z.File.FullName $sumsFile @repoArgs --title "Naga Preview $($z.Version)" --notes-file $notesFile @flags
         if ($LASTEXITCODE -ne 0) { throw "gh release create failed for $($z.Tag)" }
     }
-    Remove-Item $notesFile -Force
+    Remove-Item $notesFile, $sumsFile -Force
 }
 Write-Host 'Done.'

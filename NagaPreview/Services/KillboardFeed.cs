@@ -2,6 +2,9 @@ using System.Globalization;
 using System.IO;
 using System.Net;
 using System.Net.Http;
+using System.Net.Security;
+using System.Security.Authentication;
+using System.Text;
 using System.Text.Json;
 namespace NagaPreview.Services;
 
@@ -21,7 +24,10 @@ public readonly record struct FetchResult(int Status, string? Body, TimeSpan? Re
 //  - starts at the newest kill (no backlog) and, if it ever falls 5+ minutes behind, skips to the newest;
 //  - if zKillboard answers 403/429 it pauses (Retry-After, else 5 minutes doubling to an hour);
 //    network errors wait 30 seconds doubling to 10 minutes;
-//  - every kill is deleted 15 minutes after it was downloaded, nothing is written to disk, Stop() clears all.
+//  - every kill is deleted 15 minutes after it was downloaded, nothing is written to disk, Stop() clears all;
+//  - v0.14.2: only https://r2z2.zkillboard.com/ephemeral/ is ever requested (no redirects); a response is read in
+//    pieces and abandoned once it passes 2 MB after decompression (4 KB for sequence.json); a whole request,
+//    headers and body, is cut off after 20 seconds; the text must be valid UTF-8 and JSON no deeper than 24 levels.
 public sealed class KillboardFeed : IDisposable
 {
     public const string BaseUrl = "https://r2z2.zkillboard.com/ephemeral/";
@@ -273,7 +279,7 @@ public sealed class KillboardFeed : IDisposable
         if (string.IsNullOrEmpty(json)) return null;
         try
         {
-            using var doc = JsonDocument.Parse(json);
+            using var doc = JsonDocument.Parse(json, JsonLimits);
             return doc.RootElement.ValueKind == JsonValueKind.Object && doc.RootElement.TryGetProperty("sequence", out var s) && s.TryGetInt64(out var v) && v > 0 ? v : null;
         }
         catch (JsonException) { return null; }
@@ -285,19 +291,19 @@ public sealed class KillboardFeed : IDisposable
     {
         try
         {
-            using var doc = JsonDocument.Parse(json);
+            using var doc = JsonDocument.Parse(json, JsonLimits);
             var root = doc.RootElement;
             if (root.ValueKind != JsonValueKind.Object) return null;
             var esi = root.TryGetProperty("esi", out var e) && e.ValueKind == JsonValueKind.Object ? e : root;
             long id = Long(root, "killmail_id") ?? Long(esi, "killmail_id") ?? 0;
-            int system = (int)(Long(esi, "solar_system_id") ?? 0);
+            int system = ToInt(Long(esi, "solar_system_id"));
             if (id <= 0 || system <= 0) return null;
             if (!esi.TryGetProperty("killmail_time", out var t) || t.ValueKind != JsonValueKind.String ||
                 !DateTime.TryParse(t.GetString(), CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out var time))
                 return null;
-            int ship = esi.TryGetProperty("victim", out var victim) && victim.ValueKind == JsonValueKind.Object ? (int)(Long(victim, "ship_type_id") ?? 0) : 0;
+            int ship = esi.TryGetProperty("victim", out var victim) && victim.ValueKind == JsonValueKind.Object ? ToInt(Long(victim, "ship_type_id")) : 0;
             var zkb = root.TryGetProperty("zkb", out var z) && z.ValueKind == JsonValueKind.Object ? z : default;
-            int attackers = zkb.ValueKind == JsonValueKind.Object && Long(zkb, "attackerCount") is { } count ? (int)count
+            int attackers = zkb.ValueKind == JsonValueKind.Object && Long(zkb, "attackerCount") is { } count ? ToInt(count)
                 : esi.TryGetProperty("attackers", out var a) && a.ValueKind == JsonValueKind.Array ? a.GetArrayLength() : 0;
             double value = zkb.ValueKind == JsonValueKind.Object && zkb.TryGetProperty("totalValue", out var v) && v.ValueKind == JsonValueKind.Number ? v.GetDouble() : 0;
             bool npc = zkb.ValueKind == JsonValueKind.Object && zkb.TryGetProperty("npc", out var n) && n.ValueKind == JsonValueKind.True;
@@ -306,6 +312,12 @@ public sealed class KillboardFeed : IDisposable
         catch (JsonException) { return null; }
     }
 
+    private static readonly JsonDocumentOptions JsonLimits = new() { MaxDepth = InputLimits.MaxJsonDepth };
+
+    // A number from the feed as an int; anything negative or too big becomes 0 (and the kill is then ignored or shown as unknown)
+    // instead of wrapping around.
+    private static int ToInt(long? v) => v is >= 0 and <= int.MaxValue ? (int)v.Value : 0;
+
     private static long? Long(JsonElement e, string name) =>
         e.ValueKind == JsonValueKind.Object && e.TryGetProperty(name, out var p) && p.ValueKind == JsonValueKind.Number && p.TryGetInt64(out var v) ? v : null;
 
@@ -313,16 +325,22 @@ public sealed class KillboardFeed : IDisposable
 
     public static string UserAgent => $"NagaPreview/{AppInfo.Version} (EVE Online multiboxing preview; killboard intel; max 1 request per second)";
 
+    private static readonly UTF8Encoding StrictUtf8 = new(false, throwOnInvalidBytes: true);
+
     private static readonly Lazy<HttpClient> Http = new(() =>
     {
         var handler = new SocketsHttpHandler
         {
-            AutomaticDecompression = DecompressionMethods.All,
+            AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Brotli,
+            AllowAutoRedirect = false,                        // v0.14.2: the feed never redirects; an answer that does is treated as an error
+            MaxResponseHeadersLength = 16,                    // KB
+            MaxConnectionsPerServer = 2,
             PooledConnectionLifetime = TimeSpan.FromMinutes(10),
             ConnectTimeout = TimeSpan.FromSeconds(10),
-            UseCookies = false
+            UseCookies = false,
+            SslOptions = new SslClientAuthenticationOptions { EnabledSslProtocols = SslProtocols.Tls12 | SslProtocols.Tls13 }
         };
-        var client = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(20), MaxResponseContentBufferSize = 4 * 1024 * 1024 };
+        var client = new HttpClient(handler) { Timeout = InputLimits.MaxRequestTime, MaxResponseContentBufferSize = InputLimits.MaxKillFileBytes };
         client.DefaultRequestHeaders.UserAgent.ParseAdd(UserAgent);
         client.DefaultRequestHeaders.Accept.ParseAdd("application/json");
         return client;
@@ -333,23 +351,55 @@ public sealed class KillboardFeed : IDisposable
     private static readonly SemaphoreSlim NetGate = new(1, 1);
     private static DateTime _lastNetRequest = DateTime.MinValue;
 
+    // v0.14.2: only the R2Z2 feed itself: https, that host, the default port, under /ephemeral/.
+    public static bool IsAllowedUrl(string? url) =>
+        url != null && url.StartsWith(BaseUrl, StringComparison.Ordinal) &&
+        Uri.TryCreate(url, UriKind.Absolute, out var u) && u.Scheme == Uri.UriSchemeHttps && u.IsDefaultPort &&
+        u.Host == "r2z2.zkillboard.com" && string.IsNullOrEmpty(u.UserInfo) && string.IsNullOrEmpty(u.Query);
+
+    // Reads a stream to the end but gives up (null) as soon as it passes maxBytes, so a huge or endlessly
+    // compressed body costs at most maxBytes of memory and is never read further. The stream is the decompressed one.
+    public static async Task<byte[]?> ReadBoundedAsync(Stream stream, int maxBytes, CancellationToken token)
+    {
+        var buffer = new byte[16 * 1024];
+        using var collected = new MemoryStream();
+        while (true)
+        {
+            int read = await stream.ReadAsync(buffer.AsMemory(), token);
+            if (read == 0) return collected.ToArray();
+            if (collected.Length + read > maxBytes) return null;
+            collected.Write(buffer, 0, read);
+        }
+    }
+
     private static async Task<FetchResult> HttpFetch(string url, CancellationToken token)
     {
+        if (!IsAllowedUrl(url)) return new FetchResult(0, null, null, "address not allowed");
         await NetGate.WaitAsync(token);
         try
         {
             var wait = _lastNetRequest + MinRequestGap - DateTime.UtcNow;
             if (wait > TimeSpan.Zero) await Task.Delay(wait, token);
             _lastNetRequest = DateTime.UtcNow;
-            using var response = await Http.Value.GetAsync(url, token);
+            // HttpClient.Timeout only covers waiting for the headers when the body is streamed, so the whole
+            // request (headers and body) also runs under its own 20-second limit.
+            using var limit = CancellationTokenSource.CreateLinkedTokenSource(token);
+            limit.CancelAfter(InputLimits.MaxRequestTime);
+            using var response = await Http.Value.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, limit.Token);
             TimeSpan? retry = response.Headers.RetryAfter is { } ra ? ra.Delta ?? (ra.Date - DateTimeOffset.UtcNow) : null;
-            string? body = response.StatusCode == HttpStatusCode.OK ? await response.Content.ReadAsStringAsync(token) : null;
-            return new FetchResult((int)response.StatusCode, body, retry);
+            int status = (int)response.StatusCode;
+            if (response.StatusCode != HttpStatusCode.OK) return new FetchResult(status, null, retry);   // body never read
+            int max = url.EndsWith("/sequence.json", StringComparison.Ordinal) ? InputLimits.MaxSequenceFileBytes : InputLimits.MaxKillFileBytes;
+            if (response.Content.Headers.ContentLength is { } declared && declared > max) return new FetchResult(0, null, null, "response too large");
+            await using var stream = await response.Content.ReadAsStreamAsync(limit.Token);
+            var bytes = await ReadBoundedAsync(stream, max, limit.Token);
+            if (bytes == null) return new FetchResult(0, null, null, "response too large");
+            return new FetchResult(status, StrictUtf8.GetString(bytes), retry);
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested) { throw; }
-        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or IOException or InvalidOperationException)
+        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or IOException or InvalidOperationException or DecoderFallbackException)
         {
-            return new FetchResult(0, null, null, ex is TaskCanceledException ? "timed out" : ex.Message);
+            return new FetchResult(0, null, null, ex is OperationCanceledException ? "timed out" : ex is DecoderFallbackException ? "response was not valid text" : ex.Message);
         }
         finally { NetGate.Release(); }
     }

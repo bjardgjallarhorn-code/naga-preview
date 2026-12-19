@@ -3,6 +3,16 @@
 All notable changes to Naga Preview. Dates are the build dates of the release archives.
 The repository's source history begins at v0.14.1; earlier entries describe builds that are kept as release archives only.
 
+## [0.14.2] - 2026-12-18 - Security hardening
+Fixes the findings of a source review of v0.14.1.
+- **Release builds are verifiable (high).** Releases are built by GitHub Actions on a tag from `main` only, with pinned actions, a deterministic build, `SHA256SUMS.txt` and a signed build provenance attestation (`gh attestation verify`). Local `build-release.ps1` zips are labelled as local builds and get their own checksum file. `publish-releases.ps1` marks the archived v0.7.0-v0.14.1 zips as locally built and adds their SHA-256.
+- **No more download-and-execute installer (high).** `install-dotnet-sdk.cmd/.ps1` (it downloaded and ran Microsoft's `dotnet-install.ps1`) are removed. `build-release.ps1` now only uses an SDK you installed yourself (winget or the Microsoft download page) and prefers the one on PATH or in Program Files over a per-user folder.
+- **Log lines are capped (medium).** A game or chat log line longer than 8,192 characters, or a file that never writes a newline, is skipped up to its next newline instead of being held in memory. It is counted in `SkippedLines` and reported once to `crash.log`; the next normal line reads as usual.
+- **Killboard responses are bounded (medium).** Only `https://r2z2.zkillboard.com/ephemeral/` is requested; redirects are refused; a body is read in pieces and dropped once it passes 2 MB after decompression (4 KB for `sequence.json`), so a decompression bomb costs about 2 MB at most; headers and body together get 20 seconds; text must be valid UTF-8; JSON deeper than 24 levels is refused; out-of-range numbers no longer wrap around into real system ids.
+- **Distribution authenticity (medium).** The release workflow signs `NagaPreview.exe` with Authenticode when a certificate is configured (secrets `WINDOWS_SIGNING_CERT_PFX_BASE64` and `WINDOWS_SIGNING_CERT_PASSWORD`) and always attests the zip. `Install.cmd` prints the exe's SHA-256 and signature state and stops if a signature is present but invalid. Until a certificate is configured the exe is still unsigned; see `SECURITY.md`.
+- **Custom sounds are rewritten (low).** A custom WAV is read by Naga Preview (strict header checks, PCM or float, 8-96 kHz, mono or stereo) and saved as a plain 16-bit WAV of at most 8 seconds, so Windows' decoders only see a file Naga Preview made. MP3, WMA, M4A/AAC, FLAC and OGG/Opus are now off by default; tick *Also allow other formats* on the Sounds tab to use them (Windows decodes those directly). An MP3 chosen in an earlier version plays again once that box is ticked.
+- Tests: `LogReplayTest -- hardening` (oversized lines, bounded reads, gzip bomb, address allow-list, number ranges, WAV refusals and a 20,000-file fuzz run) runs in CI with the stability and killboard tests.
+
 ## [0.14.1] - 2026-12-13 - Stability
 - Safety net: unexpected errors (an odd game-log line, one preview failing to draw) go to `%LOCALAPPDATA%\NagaPreview\crash.log` and are skipped. Same error logged at most once a minute; file capped at 1 MB. Performance tab > Stability shows the count and opens the folder.
 - Automatic restart (on by default) if the window system itself fails, at most 3 times in 10 minutes.

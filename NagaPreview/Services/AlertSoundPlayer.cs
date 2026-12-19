@@ -7,8 +7,10 @@ namespace NagaPreview.Services;
 
 // v0.14: plays the sound picked for each alert. Built-in sounds are unpacked once into
 // %LOCALAPPDATA%\NagaPreview\Sounds and, like custom files, play through WPF's MediaPlayer (Windows Media
-// Foundation: WAV, MP3, WMA, AAC/M4A, FLAC), which has a volume control and lets two alerts sound at the
-// same time. "Windows:" choices play the system sound at the Windows volume. Must be used on the UI thread.
+// Foundation), which has a volume control and lets two alerts sound at the same time. "Windows:" choices play the
+// system sound at the Windows volume. Must be used on the UI thread.
+// v0.14.2: a custom WAV is first rewritten by SafeWav as a plain 16-bit WAV of at most 8 seconds. MP3, WMA, M4A/AAC,
+// FLAC and OGG/Opus are only accepted (and played) when "Also allow other formats" is ticked on the Sounds tab.
 public sealed class AlertSoundPlayer
 {
     public static string Folder => Path.Combine(SettingsStore.DataFolder, "Sounds");
@@ -22,6 +24,9 @@ public sealed class AlertSoundPlayer
     // Raised when a sound can't be played (the Windows Exclamation sound plays instead): alert key, message.
     public event Action<string, string>? Failed;
 
+    // Whether custom sounds other than WAV may be used (the "Also allow other formats" setting).
+    public Func<bool> AllowOtherFormats { get; set; } = () => false;
+
     public AlertSoundPlayer() => _cutoff.Tick += (_, _) => CutOffLongSounds();
 
     public void Play(string slot, AlertSoundSetting setting)
@@ -33,6 +38,11 @@ public sealed class AlertSoundPlayer
             if (string.IsNullOrEmpty(file) || !File.Exists(file))
             {
                 Fallback(slot, setting.Choice == SoundCatalog.Custom ? "the custom sound file is missing." : "the sound file is missing.");
+                return;
+            }
+            if (setting.Choice == SoundCatalog.Custom && !SoundCatalog.IsWav(file) && !AllowOtherFormats())
+            {
+                Fallback(slot, "the custom sound isn't a WAV file, and other formats are switched off on the Sounds tab.");
                 return;
             }
             PlayFile(slot, file, setting.Volume / 100.0);
@@ -131,13 +141,18 @@ public sealed class AlertSoundPlayer
 
     // ---------- custom sounds ----------
 
-    // Quick checks before asking Windows to open the file. Throws InvalidOperationException with a readable message.
-    public static void CheckCustom(string source)
+    // Quick checks before the file is read. Throws InvalidOperationException with a readable message.
+    public static void CheckCustom(string source, bool allowOther)
     {
         var info = new FileInfo(source);
         var ext = info.Extension.ToLowerInvariant();
-        if (!SoundCatalog.CustomExtensions.Contains(ext))
-            throw new InvalidOperationException($"{info.Name} isn't a sound file Naga Preview can play. Use one of: {string.Join(", ", SoundCatalog.CustomExtensions)}.");
+        if (!SoundCatalog.CustomExtensions(allowOther).Contains(ext))
+        {
+            var hint = !allowOther && SoundCatalog.OtherExtensions.Contains(ext)
+                ? " Convert it to WAV, or tick \"Also allow other formats\" at the bottom of this tab (Windows then decodes it directly)."
+                : "";
+            throw new InvalidOperationException($"{info.Name} isn't a sound file Naga Preview can use. Use one of: {string.Join(", ", SoundCatalog.CustomExtensions(allowOther))}.{hint}");
+        }
         if (!info.Exists) throw new InvalidOperationException($"{info.Name} no longer exists.");
         if (info.Length == 0) throw new InvalidOperationException($"{info.Name} is empty.");
         if (info.Length > SoundCatalog.MaxCustomBytes) throw new InvalidOperationException($"{info.Name} is larger than 20 MB. Pick a short sound clip.");
@@ -165,14 +180,38 @@ public sealed class AlertSoundPlayer
         catch (Exception ex) when (ex is UriFormatException or InvalidOperationException or IOException) { Finish(ex.Message); }
     }
 
-    // Step 1: copies the picked file into the Sounds folder as pending-<alert>.<ext> (a plain name, so odd
-    // characters in the original name can't trip up the player). The current custom sound is untouched.
-    public static string StageCustom(string source, string slot)
+    // Step 1: puts the picked sound into the Sounds folder as pending-<alert>.<ext> (a plain name, so odd characters in
+    // the original name can't trip up the player). A WAV is not copied: SafeWav reads it and writes a clean 16-bit WAV of
+    // at most 8 seconds, and a file it can't make sense of is refused. Other formats (only when allowed) are copied as they
+    // are. The current custom sound is untouched. `note` describes what was done to the file, for the status line.
+    public static string StageCustom(string source, string slot, bool allowOther, out string note)
     {
-        CheckCustom(source);
+        CheckCustom(source, allowOther);
         Directory.CreateDirectory(Folder);
+        var name = Path.GetFileName(source);
+        var full = Path.GetFullPath(source);
+        note = "";
+        if (SoundCatalog.IsWav(full))
+        {
+            byte[] bytes;
+            using (var fs = new FileStream(full, FileMode.Open, FileAccess.Read, FileShare.Read))
+            {
+                if (fs.Length > SoundCatalog.MaxCustomBytes) throw new InvalidOperationException($"{name} is larger than 20 MB. Pick a short sound clip.");
+                bytes = new byte[(int)fs.Length];
+                fs.ReadExactly(bytes);
+            }
+            byte[] clean;
+            SafeWav.Info info;
+            try { clean = SafeWav.Sanitize(bytes, SoundCatalog.MaxCustomLength, out info); }
+            catch (InvalidDataException ex) { throw new InvalidOperationException($"{name} can't be used: {ex.Message}"); }
+            var wav = Path.Combine(Folder, $"pending-{slot}.wav");
+            File.WriteAllBytes(wav, clean);
+            note = $"Saved as a clean {info.SampleRate / 1000.0:0.#} kHz {(info.Channels == 1 ? "mono" : "stereo")} 16-bit WAV" +
+                   (info.Trimmed ? $", cut to the first {SoundCatalog.MaxCustomLength.TotalSeconds:0} seconds." : ".");
+            return wav;
+        }
         var pending = Path.Combine(Folder, $"pending-{slot}{Path.GetExtension(source).ToLowerInvariant()}");
-        File.Copy(Path.GetFullPath(source), pending, overwrite: true);
+        File.Copy(full, pending, overwrite: true);
         return pending;
     }
 

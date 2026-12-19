@@ -28,6 +28,8 @@ public partial class MainWindow
     private void InitSounds()
     {
         SoundCatalog.Normalize(_settings.AlertSounds);
+        _sounds.AllowOtherFormats = () => _settings.AllowOtherSoundFormats;
+        AllowOtherFormatsBox.IsChecked = _settings.AllowOtherSoundFormats;
         _sounds.Failed += (slot, message) => SoundStatus.Text = $"{SoundLabel(slot)}: {message} The Windows Exclamation sound played instead.";
         _soundSave.Tick += (_, _) => { _soundSave.Stop(); SettingsStore.Save(_settings); };
         SoundRows.Children.Clear();
@@ -121,6 +123,19 @@ public partial class MainWindow
 
     private bool CustomFileOk(AlertSoundSetting s) => !string.IsNullOrEmpty(s.CustomFile) && File.Exists(s.CustomFile);
 
+    // v0.14.2: a custom MP3/WMA/M4A/FLAC/OGG from an earlier version only plays while other formats are allowed.
+    private bool CustomFormatBlocked(AlertSoundSetting s) => s.Choice == SoundCatalog.Custom && CustomFileOk(s) && !SoundCatalog.IsWav(s.CustomFile) && !_settings.AllowOtherSoundFormats;
+
+    private void AllowOtherFormats_Click(object sender, RoutedEventArgs e)
+    {
+        _settings.AllowOtherSoundFormats = AllowOtherFormatsBox.IsChecked == true;
+        SettingsStore.Save(_settings);
+        RefreshSoundRows();
+        SoundStatus.Text = _settings.AllowOtherSoundFormats
+            ? "Other sound formats are allowed. Windows decodes those files directly, so only pick files you trust."
+            : "Only WAV files are accepted as custom sounds. Naga Preview rewrites each one as a plain WAV before using it.";
+    }
+
     private void RefreshSoundRows()
     {
         _soundUiBusy = true;
@@ -144,6 +159,7 @@ public partial class MainWindow
                 row.VolumeText.Opacity = windows ? 0.5 : 1;
                 row.Note.Text = windows ? "Windows sounds play at the Windows volume."
                     : s.Choice == SoundCatalog.Custom && !CustomFileOk(s) ? "The custom sound file is missing, so the Windows Exclamation sound plays instead. Use Set custom sound… again."
+                    : CustomFormatBlocked(s) ? "This custom sound isn't a WAV and other formats are switched off, so the Windows Exclamation sound plays instead. Tick \"Also allow other formats\" below, or pick a WAV."
                     : "";
                 row.Note.Visibility = row.Note.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
             }
@@ -164,19 +180,20 @@ public partial class MainWindow
         SoundStatus.Text = $"{SoundLabel(slot)}: {DescribeSound(s)}.";
     }
 
-    // "Set custom sound…": pick any sound file; Naga Preview checks that Windows can play it and keeps its own copy.
+    // "Set custom sound…": pick a WAV (or, when allowed, another format); Naga Preview rewrites a WAV as a clean copy,
+    // checks that Windows can play it and keeps its own copy.
     private void PickCustomSound(string slot)
     {
         var dialog = new Microsoft.Win32.OpenFileDialog
         {
             Title = $"Choose a sound for: {SoundLabel(slot)}",
-            Filter = "Sound files|" + string.Join(";", SoundCatalog.CustomExtensions.Select(e => "*" + e)) + "|All files|*.*",
+            Filter = "Sound files|" + string.Join(";", SoundCatalog.CustomExtensions(_settings.AllowOtherSoundFormats).Select(e => "*" + e)) + "|All files|*.*",
             CheckFileExists = true
         };
         if (dialog.ShowDialog(this) != true) { RefreshSoundRows(); return; }
         var source = dialog.FileName;
-        string pending;
-        try { pending = AlertSoundPlayer.StageCustom(source, slot); }
+        string pending, stagedNote;
+        try { pending = AlertSoundPlayer.StageCustom(source, slot, _settings.AllowOtherSoundFormats, out stagedNote); }
         catch (Exception ex) when (ex is InvalidOperationException or IOException or UnauthorizedAccessException)
         { SoundStatus.Text = ex is InvalidOperationException ? ex.Message : "Couldn't copy the sound: " + ex.Message; RefreshSoundRows(); return; }
         SoundStatus.Text = $"Checking that Windows can play {Path.GetFileName(source)}…";
@@ -200,7 +217,7 @@ public partial class MainWindow
                 SettingsStore.Save(_settings);
                 RefreshSoundRows();
                 PlayAlertSound(slot);
-                SoundStatus.Text = $"{SoundLabel(slot)} now plays {s.CustomName}. Naga Preview keeps its own copy, so moving or deleting the original is fine. Sounds longer than {SoundCatalog.MaxCustomLength.TotalSeconds:0} seconds are cut off.";
+                SoundStatus.Text = $"{SoundLabel(slot)} now plays {s.CustomName}. Naga Preview keeps its own copy, so moving or deleting the original is fine. {(stagedNote.Length > 0 ? stagedNote : $"Sounds longer than {SoundCatalog.MaxCustomLength.TotalSeconds:0} seconds are cut off.")}";
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
             {

@@ -689,3 +689,246 @@ if (mode == "logtime")
     Console.WriteLine(fails == 0 ? "logtime tests: all passed" : $"logtime tests: {fails} FAILED");
 }
 #endif
+
+if (mode == "hardening")
+{
+    // v0.14.2: limits on input that comes from outside the app. Builds its own files and streams; no EVE install, no network.
+    //   1. log lines: a line that is huge or never ends is dropped, memory stays flat, and the next normal line still works
+    //   2. killboard: bounded reads (also of a decompression bomb), address allow-list, out-of-range numbers, deep JSON
+    //   3. custom sounds: SafeWav accepts plain audio, rewrites it, and refuses or survives everything else
+    int fails = 0;
+    void Check(string what, bool ok) { Console.WriteLine($"  {(ok ? "ok  " : "FAIL")} {what}"); if (!ok) fails++; }
+    var tmp = Path.Combine(Path.GetTempPath(), "nagahard-" + Guid.NewGuid().ToString("N"));
+    Directory.CreateDirectory(tmp);
+    var utf16 = new UnicodeEncoding(false, false);
+    void AppendUtf16(string path, string text) { using var fs = new FileStream(path, FileMode.Append, FileAccess.Write, FileShare.ReadWrite); var b = utf16.GetBytes(text); fs.Write(b, 0, b.Length); }
+    void AppendUtf8(string path, string text) { using var fs = new FileStream(path, FileMode.Append, FileAccess.Write, FileShare.ReadWrite); var b = new UTF8Encoding(false).GetBytes(text); fs.Write(b, 0, b.Length); }
+    long Heap() => GC.GetTotalMemory(true);
+
+    Console.WriteLine("-- chat logs");
+    {
+        var dir = Path.Combine(tmp, "Chatlogs"); Directory.CreateDirectory(dir);
+        var chat = new ChatLogMonitor { Directory = dir, RescanInterval = TimeSpan.Zero };
+        var errors = new List<Exception>();
+        var intel = new List<ChatMessage>();
+        var systems = new List<string>();
+        chat.OnLineError = errors.Add;
+        chat.OnIntelMessage = intel.Add;
+        chat.OnSystemChanged = (_, s) => systems.Add(s);
+        chat.SetIntelChannels(new[] { "Test Intel" });
+        chat.Poll();
+        string Header(string channel) => "\uFEFF\r\n  Channel ID:      x\r\n  Channel Name:    " + channel + "\r\n  Listener:        Test Pilot\r\n  Session started: 2026.12.18 12:00:00\r\n";
+        var intelPath = Path.Combine(dir, "Test Intel_20261218_120000_555.txt");
+        var localPath = Path.Combine(dir, "Local_20261218_120000_555.txt");
+        AppendUtf16(intelPath, Header("Test Intel"));
+        AppendUtf16(localPath, Header("Local"));
+        chat.Poll(); chat.Poll();
+
+        // a line of a realistic length, and one split across two polls, still come through
+        AppendUtf16(intelPath, "\uFEFF[ 2026.12.18 12:00:10 ] Scout > " + new string('a', 6000) + "\r\n");
+        string half = "\uFEFF[ 2026.12.18 12:00:11 ] Scout > " + new string('b', 6000);
+        AppendUtf16(intelPath, half[..3000]); chat.Poll();
+        AppendUtf16(intelPath, half[3000..] + "\r\n"); chat.Poll();
+        Check($"normal long lines are delivered ({intel.Count} of 2, text lengths {string.Join("/", intel.Select(m => m.Text.Length))})", intel.Count == 2 && intel[0].Text.Length == 6000 && intel[1].Text.Length == 6000 && errors.Count == 0);
+
+        // 16 million characters with no newline, written in chunks
+        var chunk = new string('x', 2_000_000);
+        long before = Heap();
+        AppendUtf16(intelPath, "\uFEFF[ 2026.12.18 12:01:00 ] Scout > ");
+        for (int i = 0; i < 8; i++) { AppendUtf16(intelPath, chunk); chat.Poll(); }
+        long grown = Heap() - before;
+        Check($"a 16-million-character line is not buffered (memory grew {grown / 1024.0:0} KB)", grown < 4 * 1024 * 1024);
+        Check($"it was reported once ({errors.Count} error, {chat.SkippedLines} skipped)", errors.Count == 1 && chat.SkippedLines == 1 && errors[0] is InvalidDataException);
+        AppendUtf16(intelPath, "\r\n\uFEFF[ 2026.12.18 12:02:00 ] Scout > ZXB-VC hostile\r\n"); chat.Poll();
+        Check("the line after it is read normally", intel.Count == 3 && intel[2].Text == "ZXB-VC hostile" && chat.SkippedLines == 1);
+
+        // a line a little over the limit, in one piece and split across polls
+        AppendUtf16(intelPath, "\uFEFF[ 2026.12.18 12:03:00 ] Scout > " + new string('y', InputLimits.MaxLogLineChars) + "\r\n"); chat.Poll();
+        string over = "\uFEFF[ 2026.12.18 12:03:30 ] Scout > " + new string('z', InputLimits.MaxLogLineChars);
+        AppendUtf16(intelPath, over[..5000]); chat.Poll();
+        AppendUtf16(intelPath, over[5000..] + "\r\n\uFEFF[ 2026.12.18 12:04:00 ] Scout > clr\r\n"); chat.Poll();
+        Check($"just over the limit: skipped once each, never delivered ({chat.SkippedLines} skipped), next line fine", chat.SkippedLines == 3 && intel.Count == 4 && intel[3].Text == "clr");
+
+        // the Local log recovers too: an endless line, then a jump
+        AppendUtf16(localPath, "\uFEFF[ 2026.12.18 12:05:00 ] Someone > " + chunk); chat.Poll();
+        AppendUtf16(localPath, chunk + "\r\n\uFEFF[ 2026.12.18 12:05:10 ] EVE System > Channel changed to Local : ZXB-VC\r\n"); chat.Poll();
+        Check($"Local log: system change after a huge line is still seen ({string.Join(",", systems)})", systems.SequenceEqual(new[] { "ZXB-VC" }));
+        // a log that is replaced by a shorter one starts clean
+        File.WriteAllText(intelPath, "");
+        chat.Poll();
+    }
+
+    Console.WriteLine("-- game logs");
+    {
+        var dir = Path.Combine(tmp, "Gamelogs"); Directory.CreateDirectory(dir);
+        var combat = new CombatLogMonitor { LogDirectory = dir, RescanInterval = TimeSpan.Zero };
+        int events = 0;
+        var errors = new List<Exception>();
+        combat.OnCombatEvent = (_, _) => events++;
+        combat.OnLineError = errors.Add;
+        combat.Poll();
+        var path = Path.Combine(dir, "20261218_120000_99.txt");
+        AppendUtf8(path, "------------------------------------------------------------\r\n  Gamelog\r\n  Listener: Test Pilot\r\n  Session Started: 2026.12.18 12:00:00\r\n------------------------------------------------------------\r\n");
+        string Hit(int n) => $"[ 2026.12.18 12:00:{n % 60:00} ] (combat) <color=0xffcc0000><b>{100 + n}</b> <color=0x77ffffff><font size=10>from</font> <b><color=0xffffffff>Hostile</b><font size=10><color=0x77ffffff> - Gun - Hits\r\n";
+        AppendUtf8(path, Hit(1)); combat.Poll();
+        Check($"a normal line is read ({events})", events == 1);
+        var chunk = new string('y', 2_000_000);
+        long before = Heap();
+        AppendUtf8(path, "[ 2026.12.18 12:00:02 ] (combat) ");
+        for (int i = 0; i < 8; i++) { AppendUtf8(path, chunk); combat.Poll(); }
+        long grown = Heap() - before;
+        Check($"a 16-million-character line is not buffered (memory grew {grown / 1024.0:0} KB)", grown < 4 * 1024 * 1024);
+        AppendUtf8(path, "\r\n" + Hit(3)); combat.Poll();
+        Check($"reported once, and the next line is read ({combat.SkippedLines} skipped, {errors.Count} error, {events} events)", combat.SkippedLines == 1 && errors.Count == 1 && events == 2);
+    }
+
+    Console.WriteLine("-- killboard HTTP");
+    {
+        const int Max = InputLimits.MaxKillFileBytes;
+        Task<byte[]?> Read(Stream s, int max) => KillboardFeed.ReadBoundedAsync(s, max, CancellationToken.None);
+        var small = Read(new MemoryStream(new byte[1000]), Max).GetAwaiter().GetResult();
+        Check("a small body is returned whole", small is { Length: 1000 });
+        Check("a body of exactly the limit is accepted", Read(new MemoryStream(new byte[Max]), Max).GetAwaiter().GetResult() is { } exact && exact.Length == Max);
+        Check("one byte over the limit is refused", Read(new MemoryStream(new byte[Max + 1]), Max).GetAwaiter().GetResult() == null);
+        var big = new MemoryStream(new byte[64 * 1024 * 1024]);
+        bool bigRefused = Read(big, Max).GetAwaiter().GetResult() == null;
+        Check($"a 64 MB body is refused after reading about {big.Position / 1024} KB", bigRefused && big.Position <= Max + 32 * 1024);
+        // a decompression bomb: 100 MB of zeros compresses to about 100 KB
+        var packed = new MemoryStream();
+        using (var gz = new System.IO.Compression.GZipStream(packed, System.IO.Compression.CompressionLevel.SmallestSize, leaveOpen: true))
+        { var zeros = new byte[1024 * 1024]; for (int i = 0; i < 100; i++) gz.Write(zeros, 0, zeros.Length); }
+        packed.Position = 0;
+        long packedKb = packed.Length / 1024;
+        var sw2 = Stopwatch.StartNew();
+        long beforeBomb = Heap();
+        bool refused;
+        using (var inflate = new System.IO.Compression.GZipStream(packed, System.IO.Compression.CompressionMode.Decompress)) refused = Read(inflate, Max).GetAwaiter().GetResult() == null;
+        sw2.Stop();
+        long bombGrowth = Heap() - beforeBomb;
+        Check($"a gzip bomb ({packedKb} KB packed, 100 MB unpacked) is refused in {sw2.ElapsedMilliseconds} ms without allocating it ({bombGrowth / 1024} KB)", refused && bombGrowth < 8 * 1024 * 1024);
+        using (var cts = new CancellationTokenSource())
+        {
+            cts.Cancel();
+            bool cancelled = false;
+            try { KillboardFeed.ReadBoundedAsync(new MemoryStream(new byte[100]), Max, cts.Token).GetAwaiter().GetResult(); } catch (OperationCanceledException) { cancelled = true; }
+            Check("a cancelled read stops", cancelled);
+        }
+
+        string B = KillboardFeed.BaseUrl;
+        Check("allowed: the feed's own sequence.json and kill files", KillboardFeed.IsAllowedUrl(B + "sequence.json") && KillboardFeed.IsAllowedUrl(B + "123456.json"));
+        var refusedUrls = new[]
+        {
+            "http://r2z2.zkillboard.com/ephemeral/1.json", "https://evil.example/ephemeral/1.json", "https://r2z2.zkillboard.com.evil.example/ephemeral/1.json",
+            "https://r2z2.zkillboard.com@evil.example/ephemeral/1.json", "https://r2z2.zkillboard.com:8443/ephemeral/1.json", B + "1.json?x=1",
+            "https://zkillboard.com/ephemeral/1.json", "https://r2z2.zkillboard.com/other/1.json", "file:///C:/Windows/win.ini", "", "r2z2.zkillboard.com/ephemeral/1.json"
+        };
+        Check("refused: other schemes, hosts, ports, user-info, queries and paths", refusedUrls.All(u => !KillboardFeed.IsAllowedUrl(u)) && !KillboardFeed.IsAllowedUrl(null));
+
+        string KJson(string system, string ship = "22456", string attackers = "3", string id = "1") =>
+            "{\"killmail_id\":" + id + ",\"esi\":{\"killmail_time\":\"2026-12-18T12:00:00Z\",\"solar_system_id\":" + system + ",\"victim\":{\"ship_type_id\":" + ship + "},\"attackers\":[]},\"zkb\":{\"attackerCount\":" + attackers + ",\"totalValue\":1.5e7,\"npc\":false}}";
+        var now = new DateTime(2026, 12, 18, 12, 1, 0, DateTimeKind.Utc);
+        Check("a normal kill still parses", KillboardFeed.Parse(KJson("30000142"), now) is { SystemId: 30000142, ShipTypeId: 22456, Attackers: 3 });
+        Check("a system id that would wrap around into a real one (4294967297 -> 1) is refused", KillboardFeed.Parse(KJson("4294967297"), now) == null && KillboardFeed.Parse(KJson("-5"), now) == null);
+        Check("an absurd ship id or attacker count becomes 0, not a wrapped number", KillboardFeed.Parse(KJson("30000142", "99999999999", "99999999999"), now) is { ShipTypeId: 0, Attackers: 0 });
+        string deep = "{\"killmail_id\":1,\"esi\":{\"solar_system_id\":30000142,\"x\":" + new string('[', 200) + new string(']', 200) + "}}";
+        Check("JSON nested 200 levels deep is refused, not parsed", KillboardFeed.Parse(deep, now) == null && KillboardFeed.ParseSequence("{\"sequence\":5,\"x\":" + new string('[', 200) + new string(']', 200) + "}") == null);
+        Check("sequence.json still parses", KillboardFeed.ParseSequence("{\"sequence\":123456}") == 123456);
+    }
+
+    Console.WriteLine("-- custom sounds (SafeWav)");
+    {
+        byte[] Wav(int format, int channels, int rate, int bits, byte[] data, int? blockAlign = null, bool extensible = false, uint? dataSize = null, byte[]? extraBefore = null)
+        {
+            using var m = new MemoryStream(); using var w = new BinaryWriter(m);
+            w.Write("RIFF"u8); w.Write(0); w.Write("WAVE"u8);
+            if (extraBefore != null) w.Write(extraBefore);
+            w.Write("fmt "u8); w.Write(extensible ? 40 : 16);
+            w.Write((ushort)(extensible ? 0xFFFE : format)); w.Write((ushort)channels); w.Write(rate); w.Write(rate * channels * bits / 8);
+            w.Write((ushort)(blockAlign ?? channels * bits / 8)); w.Write((ushort)bits);
+            if (extensible)
+            {
+                w.Write((ushort)22); w.Write((ushort)bits); w.Write(channels == 1 ? 4 : 3);
+                w.Write(format); w.Write(new byte[] { 0x00, 0x00, 0x10, 0x00, 0x80, 0x00, 0x00, 0xAA, 0x00, 0x38, 0x9B, 0x71 });
+            }
+            w.Write("data"u8); w.Write(dataSize ?? (uint)data.Length); w.Write(data);
+            var all = m.ToArray();
+            BitConverter.TryWriteBytes(all.AsSpan(4), all.Length - 8);
+            return all;
+        }
+        byte[] Pcm16(int frames, int channels = 1) { var d = new byte[frames * channels * 2]; for (int i = 0; i < frames * channels; i++) BitConverter.TryWriteBytes(d.AsSpan(i * 2), (short)(i * 7 - 3000)); return d; }
+        SafeWav.Info info;
+        var limit = TimeSpan.FromSeconds(8);
+
+        var good = Wav(1, 1, 22050, 16, Pcm16(22050));
+        var clean = SafeWav.Sanitize(good, limit, out info);
+        Check($"PCM16 mono accepted: {clean.Length} bytes, {info.SampleRate} Hz, {info.SourceLength.TotalSeconds:0.0} s", clean.Length == 44 + 22050 * 2 && info is { Channels: 1, SampleRate: 22050, Trimmed: false } && clean.AsSpan(44).SequenceEqual(Pcm16(22050)));
+        Check("the output is canonical: RIFF/WAVE/fmt 16/PCM/data, sizes consistent, and cleaning it again changes nothing",
+            System.Text.Encoding.ASCII.GetString(clean, 0, 4) == "RIFF" && BitConverter.ToInt32(clean, 4) == clean.Length - 8 && BitConverter.ToInt32(clean, 16) == 16 && BitConverter.ToInt16(clean, 20) == 1 &&
+            BitConverter.ToInt32(clean, 40) == clean.Length - 44 && SafeWav.Sanitize(clean, limit, out _).SequenceEqual(clean));
+        Check("stereo is kept", SafeWav.Sanitize(Wav(1, 2, 44100, 16, Pcm16(1000, 2)), limit, out info).Length == 44 + 1000 * 4 && info.Channels == 2);
+        Check("8-bit is converted (128 -> 0, 255 -> 32512)", BitConverter.ToInt16(SafeWav.Sanitize(Wav(1, 1, 8000, 8, new byte[] { 128, 255, 0 }), limit, out _), 44) == 0 &&
+            BitConverter.ToInt16(SafeWav.Sanitize(Wav(1, 1, 8000, 8, new byte[] { 128, 255, 0 }), limit, out _), 46) == 32512);
+        Check("24-bit and 32-bit PCM keep their top 16 bits", BitConverter.ToInt16(SafeWav.Sanitize(Wav(1, 1, 8000, 24, new byte[] { 0x00, 0x34, 0x12 }), limit, out _), 44) == 0x1234 &&
+            BitConverter.ToInt16(SafeWav.Sanitize(Wav(1, 1, 8000, 32, new byte[] { 0, 0, 0x78, 0x56 }), limit, out _), 44) == 0x5678);
+        var floats = new byte[12]; BitConverter.TryWriteBytes(floats.AsSpan(0), 0.5f); BitConverter.TryWriteBytes(floats.AsSpan(4), 7.0f); BitConverter.TryWriteBytes(floats.AsSpan(8), float.NaN);
+        var fOut = SafeWav.Sanitize(Wav(3, 1, 48000, 32, floats), limit, out info);
+        Check($"32-bit float is converted (0.5 -> {BitConverter.ToInt16(fOut, 44)}, 7.0 clamps to {BitConverter.ToInt16(fOut, 46)}, NaN -> {BitConverter.ToInt16(fOut, 48)})", BitConverter.ToInt16(fOut, 44) == 16384 && BitConverter.ToInt16(fOut, 46) == 32767 && BitConverter.ToInt16(fOut, 48) == 0 && info.SourceFloat);
+        Check("WAVE_FORMAT_EXTENSIBLE PCM is accepted", SafeWav.Sanitize(Wav(1, 2, 44100, 16, Pcm16(100, 2), extensible: true), limit, out _).Length == 44 + 400);
+        var longClip = SafeWav.Sanitize(Wav(1, 1, 8000, 16, Pcm16(8000 * 20)), limit, out info);
+        Check($"a 20 s clip is cut to 8 s ({longClip.Length - 44} bytes)", info.Trimmed && longClip.Length == 44 + 8000 * 8 * 2 && Math.Abs(info.SourceLength.TotalSeconds - 20) < 0.01);
+        Check("an open-ended data size (0xFFFFFFFF) from a streaming writer is accepted", SafeWav.Sanitize(Wav(1, 1, 8000, 16, Pcm16(100), dataSize: uint.MaxValue), limit, out _).Length == 244);
+        Check("a data size larger than the file is cut to what is there", SafeWav.Sanitize(Wav(1, 1, 8000, 16, Pcm16(100), dataSize: 1_000_000_000), limit, out _).Length == 244);
+        // "LIST" chunk of 3 bytes (+1 pad byte) placed between the RIFF header and the fmt chunk
+        Check("an extra chunk with an odd size before the format chunk is skipped and dropped", SafeWav.Sanitize(Wav(1, 1, 8000, 16, Pcm16(50), extraBefore: new byte[] { (byte)'L', (byte)'I', (byte)'S', (byte)'T', 3, 0, 0, 0, 1, 2, 3, 0 }), limit, out _).Length == 44 + 100);
+
+        var refusals = new (string Name, Func<byte[]> Make)[]
+        {
+            ("empty file", () => Array.Empty<byte>()), ("43 bytes", () => new byte[43]), ("not RIFF", () => { var w = (byte[])good.Clone(); w[0] = (byte)'X'; return w; }),
+            ("not WAVE", () => { var w = (byte[])good.Clone(); w[8] = (byte)'X'; return w; }),
+            ("MP3 inside a WAV (format 0x55)", () => Wav(0x55, 2, 44100, 16, new byte[2000])), ("ADPCM (format 2)", () => Wav(2, 1, 22050, 4, new byte[2000], blockAlign: 1)),
+            ("0 channels", () => Wav(1, 0, 22050, 16, new byte[2000], blockAlign: 2)), ("6 channels", () => Wav(1, 6, 22050, 16, new byte[2000])),
+            ("100 Hz", () => Wav(1, 1, 100, 16, new byte[2000])), ("192 kHz", () => Wav(1, 1, 192000, 16, new byte[2000])),
+            ("12-bit", () => Wav(1, 1, 22050, 12, new byte[2000], blockAlign: 2)), ("block align that disagrees", () => Wav(1, 1, 22050, 16, new byte[2000], blockAlign: 4)),
+            ("64-bit float", () => Wav(3, 1, 22050, 64, new byte[2000])), ("zero audio", () => Wav(1, 1, 22050, 16, Array.Empty<byte>())),
+            ("a single byte of audio", () => Wav(1, 1, 22050, 16, new byte[1])),
+            ("a chunk that claims 4 GB", () => Wav(1, 1, 22050, 16, new byte[100], extraBefore: new byte[] { (byte)'J', (byte)'U', (byte)'N', (byte)'K', 0xF0, 0xFF, 0xFF, 0xFF })),
+            ("audio before the format chunk", () => { var d = new byte[12 + 8 + 100 + 8 + 16]; "RIFF"u8.CopyTo(d); "WAVEdata"u8.CopyTo(d.AsSpan(8)); BitConverter.TryWriteBytes(d.AsSpan(16), 100); "fmt "u8.CopyTo(d.AsSpan(12 + 8 + 100)); BitConverter.TryWriteBytes(d.AsSpan(12 + 8 + 100 + 4), 16); return d; }),
+            ("larger than 20 MB", () => new byte[SafeWav.MaxInputBytes + 1]),
+        };
+        foreach (var (name, make) in refusals)
+        {
+            bool refusedIt; string? other = null;
+            try { SafeWav.Sanitize(make(), limit, out _); refusedIt = false; }
+            catch (InvalidDataException) { refusedIt = true; }
+            catch (Exception ex) { refusedIt = false; other = ex.GetType().Name; }
+            Check($"refused: {name}{(other != null ? " (threw " + other + ")" : "")}", refusedIt);
+        }
+
+        // Random damage to a good file: never anything but an InvalidDataException, never a runaway output.
+        var rng = new Random(14);
+        var seed = Wav(1, 2, 22050, 16, Pcm16(4000, 2));
+        int accepted = 0, refusedCount = 0, wrong = 0; string? firstWrong = null;
+        var swFuzz = Stopwatch.StartNew();
+        for (int n = 0; n < 20000; n++)
+        {
+            var d = (byte[])seed.Clone();
+            int edits = rng.Next(1, 6);
+            for (int k = 0; k < edits; k++) d[rng.Next(rng.Next(3) == 0 ? d.Length : 80)] = (byte)rng.Next(256);   // mostly the header
+            if (rng.Next(4) == 0) d = d[..rng.Next(d.Length)];
+            try
+            {
+                var o = SafeWav.Sanitize(d, limit, out var i2);
+                if (o.Length < 44 || o.Length > 44 + 8 * 96000 * 4 || BitConverter.ToInt32(o, 40) != o.Length - 44) { wrong++; firstWrong ??= "bad output size " + o.Length; }
+                accepted++;
+            }
+            catch (InvalidDataException) { refusedCount++; }
+            catch (Exception ex) { wrong++; firstWrong ??= ex.GetType().Name + ": " + ex.Message; }
+        }
+        swFuzz.Stop();
+        Check($"20,000 damaged files: {accepted} still valid, {refusedCount} refused, {wrong} anything else{(firstWrong != null ? " (" + firstWrong + ")" : "")}, {swFuzz.ElapsedMilliseconds} ms", wrong == 0);
+    }
+
+    try { Directory.Delete(tmp, true); } catch (IOException) { }
+    Console.WriteLine(fails == 0 ? "hardening tests: all passed" : $"hardening tests: {fails} FAILED");
+    if (fails > 0) Environment.ExitCode = 1;
+}
