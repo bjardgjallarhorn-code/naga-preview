@@ -43,7 +43,7 @@ Running several EVE clients at once means you can only watch one of them. Naga P
 | **Active Alerts** | Module icons beside each preview: lit when the log shows the module working, red when the log reports a failure or it goes quiet. Full module list from EVE static data. |
 | **Zoomed module view** | Show a chosen part of a client (module rack, Local list) as a strip, or as the whole preview, resized to its shape. |
 | **Performance** | Minimize inactive clients, idle auto-minimize, "Active" per character, software rendering for the app's own windows. |
-| **Sounds** | Built-in alert sounds made for the project, Windows sounds, or your own WAV/MP3/FLAC/M4A. Per-alert volume. |
+| **Sounds** | Built-in alert sounds made for the project, Windows sounds, or your own WAV file (rewritten as a clean copy; MP3/FLAC/M4A are opt-in). Per-alert volume. |
 | **Stability** | Safety net with `crash.log`, automatic restart if WPF's render thread dies, crash-report collector script. |
 
 Everything is configurable from a tabbed settings window. The full per-version manual is in [`NagaPreview/README.md`](NagaPreview/README.md).
@@ -59,6 +59,22 @@ Everything is configurable from a tabbed settings window. The full per-version m
 Or skip installing and run `NagaPreview.exe` straight from the extracted folder. To uninstall, use *Settings > Apps > Naga Preview* or `Uninstall.cmd`. Your settings (`%LOCALAPPDATA%\NagaPreview\settings.json`) are kept.
 
 Start one or more EVE clients in windowed or fixed-window mode, then start Naga Preview. Detected clients appear in the list and as previews automatically.
+
+### Verifying a download
+
+Releases from v0.14.2 on are built by GitHub Actions from the tagged source, not on a personal PC. Each release page lists the checks:
+
+```powershell
+# 1. The zip was built by this repository's release workflow (needs the GitHub CLI: winget install GitHub.cli)
+gh attestation verify .\NagaPreview-vX.Y.Z-win-x64.zip --repo bjardgjallarhorn-code/naga-preview
+
+# 2. The zip matches the checksum published in SHA256SUMS.txt on the release page
+(Get-FileHash .\NagaPreview-vX.Y.Z-win-x64.zip -Algorithm SHA256).Hash
+```
+
+The Linux tarball (`NagaPreview-vX.Y.Z-linux-x64.tar.gz`) is attached to the same release a few minutes later and is checked the same way (`gh attestation verify`, checksum in `SHA256SUMS-linux.txt`).
+
+`NagaPreview.exe` is **not code-signed yet**, so Windows SmartScreen may warn the first time you run it; the two checks above are the way to confirm what you downloaded (see [SECURITY.md](SECURITY.md)). Older releases (v0.14.1 and before) were built locally and have a checksum but no attestation.
 
 ### Linux
 
@@ -87,7 +103,7 @@ Build the distributable (self-contained single-file `.exe` plus installer, zippe
 .\build-release.cmd
 ```
 
-No SDK yet? `install-dotnet-sdk.cmd` installs a per-user copy.
+No SDK yet? Install it from Microsoft: `winget install Microsoft.DotNet.SDK.10` or the [download page](https://dotnet.microsoft.com/download/dotnet/10.0). The build script never downloads or runs an installer itself.
 
 **Linux** (any distribution with the .NET 10 SDK, e.g. `sudo apt install dotnet-sdk-10.0`):
 
@@ -115,7 +131,7 @@ LogReplayTest/      Console harness that replays real EVE logs through the parse
 installer/          Per-user installer scripts shipped inside each release zip
 scripts/            Diagnostics (clients, windows, crash report)
 docs/               Log formats and design notes
-build-release.ps1   Builds and packages the Windows release zip (also install-dotnet-sdk.cmd)
+build-release.ps1   Builds and packages a local release zip with SHA-256 sums (official releases come from CI)
 build-linux.sh      Builds and packages the Linux tarball
 ```
 
@@ -141,6 +157,7 @@ Every build is kept as a release: <https://github.com/bjardgjallarhorn-code/naga
 
 | Version | Date | Highlights |
 |---|---|---|
+| [0.14.2](https://github.com/bjardgjallarhorn-code/naga-preview/releases/tag/v0.14.2) | 2026-12-18 | Security hardening (verified release builds, input limits, safer custom sounds) and the Linux version |
 | [0.14.1](https://github.com/bjardgjallarhorn-code/naga-preview/releases/tag/v0.14.1) | 2026-12-13 | Stability: safety net, auto-restart, new logo, crash fix |
 | [0.14.0](https://github.com/bjardgjallarhorn-code/naga-preview/releases/tag/v0.14.0) | 2026-12-05 | Killboard intel, Sounds tab |
 | [0.13.1](https://github.com/bjardgjallarhorn-code/naga-preview/releases/tag/v0.13.1) | 2026-11-25 | Resize preview to the chosen area |

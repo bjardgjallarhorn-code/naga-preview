@@ -5,38 +5,57 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      # Actions are pinned to full commit SHAs (the tag is in the comment); Dependabot proposes updates.
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
         with:
           dotnet-version: 10.0.x
       - name: Build app
         run: dotnet build NagaPreview/NagaPreview.csproj -c Release
       - name: Build log replay harness
         run: dotnet build LogReplayTest/LogReplayTest.csproj -c Release
+      # These test modes build their own logs and use a simulated clock: no EVE install and no network needed.
+      - name: Run offline tests
+        shell: pwsh
+        run: |
+          foreach ($mode in 'hardening', 'stability', 'killboard', 'logtime') {
+            Write-Host "=== $mode"
+            $lines = @(dotnet run --project LogReplayTest -c Release --no-build -- $mode 2>&1 | ForEach-Object { Write-Host $_; $_ })
+            if ($LASTEXITCODE -ne 0 -or ($lines -cmatch 'FAIL')) { throw "$mode tests failed" }
+          }
 
   linux:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
         with:
           dotnet-version: 10.0.x
       - name: Build Linux app
         run: dotnet build NagaPreview.Linux/NagaPreview.Linux.csproj -c Release
       - name: Shared-code tests (log replay harness)
         run: |
+          set -o pipefail
           dotnet build LogReplayTest/LogReplayTest.csproj -c Release
-          for mode in scenario order deep killboard stability logtime; do
+          for mode in hardening scenario order deep killboard stability logtime; do
+            echo "=== $mode"
             dotnet LogReplayTest/bin/Release/net10.0/LogReplayTest.dll $mode | tee out.txt
             if grep -q FAIL out.txt; then exit 1; fi
           done
       - name: Package Linux tarball
         run: bash build-linux.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: NagaPreview-linux-x64
           path: dist/NagaPreview-*-linux-x64.tar.gz

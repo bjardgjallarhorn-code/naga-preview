@@ -718,8 +718,8 @@ if (mode == "hardening")
         chat.SetIntelChannels(new[] { "Test Intel" });
         chat.Poll();
         string Header(string channel) => "\uFEFF\r\n  Channel ID:      x\r\n  Channel Name:    " + channel + "\r\n  Listener:        Test Pilot\r\n  Session started: 2026.12.18 12:00:00\r\n";
-        var intelPath = Path.Combine(dir, "Test Intel_20261218_120000_555.txt");
-        var localPath = Path.Combine(dir, "Local_20261218_120000_555.txt");
+        var intelPath = Path.Combine(dir, "Test Intel_20991231_120000_555.txt");
+        var localPath = Path.Combine(dir, "Local_20991231_120000_555.txt");
         AppendUtf16(intelPath, Header("Test Intel"));
         AppendUtf16(localPath, Header("Local"));
         chat.Poll(); chat.Poll();
@@ -767,7 +767,7 @@ if (mode == "hardening")
         combat.OnCombatEvent = (_, _) => events++;
         combat.OnLineError = errors.Add;
         combat.Poll();
-        var path = Path.Combine(dir, "20261218_120000_99.txt");
+        var path = Path.Combine(dir, "20991231_120000_99.txt");
         AppendUtf8(path, "------------------------------------------------------------\r\n  Gamelog\r\n  Listener: Test Pilot\r\n  Session Started: 2026.12.18 12:00:00\r\n------------------------------------------------------------\r\n");
         string Hit(int n) => $"[ 2026.12.18 12:00:{n % 60:00} ] (combat) <color=0xffcc0000><b>{100 + n}</b> <color=0x77ffffff><font size=10>from</font> <b><color=0xffffffff>Hostile</b><font size=10><color=0x77ffffff> - Gun - Hits\r\n";
         AppendUtf8(path, Hit(1)); combat.Poll();
