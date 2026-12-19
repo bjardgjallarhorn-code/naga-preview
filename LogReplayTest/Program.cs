@@ -683,7 +683,9 @@ if (mode == "logtime")
     Check("pre-login log (no character id)", LogFileTime.FromName("20261218_174500.txt") == new DateTime(2026, 12, 18, 17, 45, 0, DateTimeKind.Utc));
     Check("no date in the name", LogFileTime.FromName("notes.txt") == null);
     Check("impossible date is ignored", LogFileTime.FromName("20261341_996060_1.txt") == null);
-    Check("the earlier of name and file system wins", LogFileTime.Created("20261218_174500_1.txt", fs) == new DateTime(2026, 12, 18, 17, 45, 0, DateTimeKind.Utc));
+    Check("the earlier of name and file system wins (end of the named second)", LogFileTime.Created("20261218_174500_1.txt", fs) == new DateTime(2026, 12, 18, 17, 45, 1, DateTimeKind.Utc));
+    var sameSecond = new DateTime(2026, 12, 18, 17, 45, 0, 400, DateTimeKind.Utc);
+    Check("a log started in the same second as the file system time keeps the file system time", LogFileTime.Created("20261218_174500_1.txt", sameSecond) == sameSecond);
     Check("a real creation time earlier than the name is kept", LogFileTime.Created("20261219_174500_1.txt", fs) == fs);
     Check("no date in the name keeps the file system time", LogFileTime.Created("x.txt", fs) == fs);
     Console.WriteLine(fails == 0 ? "logtime tests: all passed" : $"logtime tests: {fails} FAILED");
@@ -704,6 +706,9 @@ if (mode == "hardening")
     void AppendUtf16(string path, string text) { using var fs = new FileStream(path, FileMode.Append, FileAccess.Write, FileShare.ReadWrite); var b = utf16.GetBytes(text); fs.Write(b, 0, b.Length); }
     void AppendUtf8(string path, string text) { using var fs = new FileStream(path, FileMode.Append, FileAccess.Write, FileShare.ReadWrite); var b = new UTF8Encoding(false).GetBytes(text); fs.Write(b, 0, b.Length); }
     long Heap() => GC.GetTotalMemory(true);
+    // EVE names each log after the moment it started (UTC), and the monitors read that name (LogFileTime), so the test
+    // logs are named for now: a log named for an earlier time would count as one that was already open.
+    string started = DateTime.UtcNow.ToString("yyyyMMdd_HHmmss", System.Globalization.CultureInfo.InvariantCulture);
 
     Console.WriteLine("-- chat logs");
     {
@@ -718,8 +723,8 @@ if (mode == "hardening")
         chat.SetIntelChannels(new[] { "Test Intel" });
         chat.Poll();
         string Header(string channel) => "\uFEFF\r\n  Channel ID:      x\r\n  Channel Name:    " + channel + "\r\n  Listener:        Test Pilot\r\n  Session started: 2026.12.18 12:00:00\r\n";
-        var intelPath = Path.Combine(dir, "Test Intel_20261218_120000_555.txt");
-        var localPath = Path.Combine(dir, "Local_20261218_120000_555.txt");
+        var intelPath = Path.Combine(dir, $"Test Intel_{started}_555.txt");
+        var localPath = Path.Combine(dir, $"Local_{started}_555.txt");
         AppendUtf16(intelPath, Header("Test Intel"));
         AppendUtf16(localPath, Header("Local"));
         chat.Poll(); chat.Poll();
@@ -767,7 +772,7 @@ if (mode == "hardening")
         combat.OnCombatEvent = (_, _) => events++;
         combat.OnLineError = errors.Add;
         combat.Poll();
-        var path = Path.Combine(dir, "20261218_120000_99.txt");
+        var path = Path.Combine(dir, $"{started}_99.txt");
         AppendUtf8(path, "------------------------------------------------------------\r\n  Gamelog\r\n  Listener: Test Pilot\r\n  Session Started: 2026.12.18 12:00:00\r\n------------------------------------------------------------\r\n");
         string Hit(int n) => $"[ 2026.12.18 12:00:{n % 60:00} ] (combat) <color=0xffcc0000><b>{100 + n}</b> <color=0x77ffffff><font size=10>from</font> <b><color=0xffffffff>Hostile</b><font size=10><color=0x77ffffff> - Gun - Hits\r\n";
         AppendUtf8(path, Hit(1)); combat.Poll();
