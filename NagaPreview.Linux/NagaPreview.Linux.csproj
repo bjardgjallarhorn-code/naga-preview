@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Naga Preview for Linux. Talks to X11 (XComposite, XRandR), Cairo, Pango and GTK 3 directly, so it needs
+       no NuGet packages. Runs on any X11 desktop and on Wayland desktops through XWayland. The log, intel, map,
+       killboard, module and settings code is compiled straight from the Windows project's files. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>NagaPreview</AssemblyName>
+    <RootNamespace>NagaPreview.Linux</RootNamespace>
+    <Version>0.14.1</Version>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <!-- Runs on .NET 10 or any newer runtime the machine has. -->
+    <RollForward>LatestMajor</RollForward>
+    <TieredPGO>true</TieredPGO>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="**/*.cs" Exclude="bin/**;obj/**" />
+    <!-- Shared with Windows. ClientDiscovery, ClientActivator and AlertSoundPlayer are Windows-only; Native.cs and
+         DwmHelper.cs are included only for their geometry helpers (nothing here calls into Windows DLLs). -->
+    <Compile Include="../NagaPreview/Models/*.cs" />
+    <Compile Include="../NagaPreview/Services/*.cs"
+             Exclude="../NagaPreview/Services/ClientDiscovery.cs;../NagaPreview/Services/ClientActivator.cs;../NagaPreview/Services/AlertSoundPlayer.cs" />
+    <EmbeddedResource Include="../NagaPreview/Data/eve-map.txt" LogicalName="NagaPreview.eve-map.txt" />
+    <EmbeddedResource Include="../NagaPreview/Data/modules.txt" LogicalName="NagaPreview.modules.txt" />
+    <EmbeddedResource Include="../NagaPreview/Data/killboard-names.txt" LogicalName="NagaPreview.killboard-names.txt" />
+    <EmbeddedResource Include="../NagaPreview/Sounds/*.wav" LogicalName="NagaPreview.Sounds.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Assets/naga-preview-*.png" LogicalName="NagaPreview.Icons.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
