@@ -5,11 +5,13 @@ namespace NagaPreview.Services;
 // often can't report a real creation time and .NET falls back to the last write time, so an old chat log
 // would look brand new and its history would be replayed as fresh intel. The earlier of the name's time
 // and the file system's creation time is used. On Windows the two agree, so nothing changes there.
+// The name only has whole seconds, so it is read as the end of that second: a log started in the same second as
+// Naga Preview still counts as new and is read from its first line.
 public static class LogFileTime
 {
     public static DateTime Created(ReadOnlySpan<char> fileName, DateTime fileSystemCreatedUtc)
     {
-        var fromName = FromName(fileName);
+        var fromName = FromName(fileName)?.AddSeconds(1);
         return fromName is { } t && t < fileSystemCreatedUtc ? t : fileSystemCreatedUtc;
     }
 
