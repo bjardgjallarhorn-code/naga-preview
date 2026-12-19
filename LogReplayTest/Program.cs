@@ -669,4 +669,23 @@ if (mode == "stability")
     try { Directory.Delete(tmp, true); } catch (IOException) { }
     Console.WriteLine(fails == 0 ? "stability tests: all passed" : $"stability tests: {fails} FAILED");
 }
+
+if (mode == "logtime")
+{
+    // Linux port: a log's start time comes from its file name, because Linux file systems often report the last
+    // write as the creation time (an old chat log would otherwise look new and replay old intel).
+    int fails = 0;
+    void Check(string what, bool ok) { Console.WriteLine($"  {(ok ? "ok  " : "FAIL")} {what}"); if (!ok) fails++; }
+    var fs = new DateTime(2026, 12, 18, 23, 0, 0, DateTimeKind.Utc);
+    Check("game log name", LogFileTime.FromName("20261218_174500_90000001.txt") == new DateTime(2026, 12, 18, 17, 45, 0, DateTimeKind.Utc));
+    Check("chat log name with channel", LogFileTime.FromName("I. Ftn Intel_20261201_020304_90000001.txt") == new DateTime(2026, 12, 1, 2, 3, 4, DateTimeKind.Utc));
+    Check("channel name with digits in it", LogFileTime.FromName("Corp 12345678_20261201_020304_90000001.txt") == new DateTime(2026, 12, 1, 2, 3, 4, DateTimeKind.Utc));
+    Check("pre-login log (no character id)", LogFileTime.FromName("20261218_174500.txt") == new DateTime(2026, 12, 18, 17, 45, 0, DateTimeKind.Utc));
+    Check("no date in the name", LogFileTime.FromName("notes.txt") == null);
+    Check("impossible date is ignored", LogFileTime.FromName("20261341_996060_1.txt") == null);
+    Check("the earlier of name and file system wins", LogFileTime.Created("20261218_174500_1.txt", fs) == new DateTime(2026, 12, 18, 17, 45, 0, DateTimeKind.Utc));
+    Check("a real creation time earlier than the name is kept", LogFileTime.Created("20261219_174500_1.txt", fs) == fs);
+    Check("no date in the name keeps the file system time", LogFileTime.Created("x.txt", fs) == fs);
+    Console.WriteLine(fails == 0 ? "logtime tests: all passed" : $"logtime tests: {fails} FAILED");
+}
 #endif
