@@ -174,7 +174,7 @@ public partial class MainWindow
     {
         ApplyIntelChannels();
         SettingsStore.Save(_settings);
-        _detectedChannelsKey = "";
+        _detectedChannelsKey = "\0";   // never matches, so the suggestions are rebuilt even when none are left
         UpdateIntelInfo();
     }
 
