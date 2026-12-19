@@ -119,7 +119,7 @@ public sealed class CombatLogMonitor
             // Timestamps come straight from the directory enumeration; old logs are filtered out
             // without opening them or even allocating a FileInfo.
             var recent = new FileSystemEnumerable<(string Path, DateTime Created)>(LogDirectory,
-                (ref FileSystemEntry e) => (e.ToFullPath(), e.CreationTimeUtc.UtcDateTime),
+                (ref FileSystemEntry e) => (e.ToFullPath(), LogFileTime.Created(e.FileName, e.CreationTimeUtc.UtcDateTime)),
                 new EnumerationOptions { IgnoreInaccessible = true, RecurseSubdirectories = false })
             {
                 ShouldIncludePredicate = (ref FileSystemEntry e) => !e.IsDirectory &&

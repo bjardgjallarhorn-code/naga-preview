@@ -92,7 +92,7 @@ public sealed class ChatLogMonitor
         try
         {
             var recent = new FileSystemEnumerable<(string Path, string Name, DateTime Created)>(_directory,
-                (ref FileSystemEntry e) => (e.ToFullPath(), e.FileName.ToString(), e.CreationTimeUtc.UtcDateTime),
+                (ref FileSystemEntry e) => (e.ToFullPath(), e.FileName.ToString(), LogFileTime.Created(e.FileName, e.CreationTimeUtc.UtcDateTime)),
                 new EnumerationOptions { IgnoreInaccessible = true, RecurseSubdirectories = false })
             {
                 ShouldIncludePredicate = (ref FileSystemEntry e) => !e.IsDirectory &&
