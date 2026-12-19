@@ -8,6 +8,9 @@ namespace NagaPreview.Linux.Platform;
 // ffplay, gst-play-1.0 or aplay. Built-in sounds are unpacked once into ~/.local/share/NagaPreview/Sounds.
 // The "Windows" sound choices (shared settings) play the desktop's own event sounds through canberra-gtk-play
 // when it is installed, otherwise a built-in sound. Anything longer than 8 seconds is cut off.
+// v0.14.2 (as on Windows): a custom WAV is rewritten by SafeWav as a plain 16-bit WAV of at most 8 seconds before it is
+// used. MP3, WMA, M4A/AAC, FLAC and OGG/Opus are only accepted (and played) while "Also allow other formats" is ticked,
+// because those go straight to the desktop's decoders (mpv, ffmpeg, GStreamer).
 internal sealed class SoundPlayer
 {
     public static string Folder => Path.Combine(SettingsStore.DataFolder, "Sounds");
@@ -17,6 +20,9 @@ internal sealed class SoundPlayer
     private readonly HashSet<string> _unpacked = new();
 
     public event Action<string, string>? Failed;
+
+    // Whether custom sounds other than WAV may be used (the "Also allow other formats" setting).
+    public Func<bool> AllowOtherFormats { get; set; } = () => false;
 
     // What the Windows sound choices are called here, and what plays them.
     public static string Label(string id) => id switch
@@ -54,6 +60,11 @@ internal sealed class SoundPlayer
             if (string.IsNullOrEmpty(path) || !File.Exists(path))
             {
                 Fallback(slot, setting.Choice == SoundCatalog.Custom ? "the custom sound file is missing." : "the sound file is missing.");
+                return;
+            }
+            if (setting.Choice == SoundCatalog.Custom && !SoundCatalog.IsWav(path) && !AllowOtherFormats())
+            {
+                Fallback(slot, "the custom sound isn't a WAV file, and other formats are switched off on the Sounds tab.");
                 return;
             }
             PlayFile(slot, path, setting.Volume / 100.0);
@@ -176,12 +187,17 @@ internal sealed class SoundPlayer
 
     // ---------- custom sounds (same steps as Windows: check, stage a copy, probe, commit) ----------
 
-    public static void CheckCustom(string source)
+    public static void CheckCustom(string source, bool allowOther)
     {
         var info = new FileInfo(source);
         var ext = info.Extension.ToLowerInvariant();
-        if (!SoundCatalog.CustomExtensions.Contains(ext))
-            throw new InvalidOperationException($"{info.Name} isn't a sound file Naga Preview can play. Use one of: {string.Join(", ", SoundCatalog.CustomExtensions)}.");
+        if (!SoundCatalog.CustomExtensions(allowOther).Contains(ext))
+        {
+            var hint = !allowOther && SoundCatalog.OtherExtensions.Contains(ext)
+                ? " Convert it to WAV, or tick \"Also allow other formats\" at the bottom of this tab (the desktop's decoders then read it directly)."
+                : "";
+            throw new InvalidOperationException($"{info.Name} isn't a sound file Naga Preview can use. Use one of: {string.Join(", ", SoundCatalog.CustomExtensions(allowOther))}.{hint}");
+        }
         if (!info.Exists) throw new InvalidOperationException($"{info.Name} no longer exists.");
         if (info.Length == 0) throw new InvalidOperationException($"{info.Name} is empty.");
         if (info.Length > SoundCatalog.MaxCustomBytes) throw new InvalidOperationException($"{info.Name} is larger than 20 MB. Pick a short sound clip.");
@@ -209,12 +225,36 @@ internal sealed class SoundPlayer
         return null;
     }
 
-    public static string StageCustom(string source, string slot)
+    // A WAV is not copied: SafeWav reads it and writes a clean 16-bit WAV of at most 8 seconds, and a file it can't make
+    // sense of is refused. Other formats (only when allowed) are copied as they are. `note` describes what was done.
+    public static string StageCustom(string source, string slot, bool allowOther, out string note)
     {
-        CheckCustom(source);
+        CheckCustom(source, allowOther);
         Directory.CreateDirectory(Folder);
+        var name = Path.GetFileName(source);
+        var full = Path.GetFullPath(source);
+        note = "";
+        if (SoundCatalog.IsWav(full))
+        {
+            byte[] bytes;
+            using (var fs = new FileStream(full, FileMode.Open, FileAccess.Read, FileShare.Read))
+            {
+                if (fs.Length > SoundCatalog.MaxCustomBytes) throw new InvalidOperationException($"{name} is larger than 20 MB. Pick a short sound clip.");
+                bytes = new byte[(int)fs.Length];
+                fs.ReadExactly(bytes);
+            }
+            byte[] clean;
+            SafeWav.Info info;
+            try { clean = SafeWav.Sanitize(bytes, SoundCatalog.MaxCustomLength, out info); }
+            catch (InvalidDataException ex) { throw new InvalidOperationException($"{name} can't be used: {ex.Message}"); }
+            var wav = Path.Combine(Folder, $"pending-{slot}.wav");
+            File.WriteAllBytes(wav, clean);
+            note = $"Saved as a clean {info.SampleRate / 1000.0:0.#} kHz {(info.Channels == 1 ? "mono" : "stereo")} 16-bit WAV" +
+                   (info.Trimmed ? $", cut to the first {SoundCatalog.MaxCustomLength.TotalSeconds:0} seconds." : ".");
+            return wav;
+        }
         var pending = Path.Combine(Folder, $"pending-{slot}{Path.GetExtension(source).ToLowerInvariant()}");
-        File.Copy(Path.GetFullPath(source), pending, overwrite: true);
+        File.Copy(full, pending, overwrite: true);
         return pending;
     }
 
