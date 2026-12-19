@@ -27,9 +27,9 @@ jobs:
       - name: Run offline tests
         shell: pwsh
         run: |
-          foreach ($mode in 'hardening', 'stability', 'killboard') {
+          foreach ($mode in 'hardening', 'stability', 'killboard', 'logtime') {
             Write-Host "=== $mode"
-            $out = dotnet run --project LogReplayTest -c Release --no-build -- $mode 2>&1 | Tee-Object -Variable lines
+            $lines = @(dotnet run --project LogReplayTest -c Release --no-build -- $mode 2>&1 | ForEach-Object { Write-Host $_; $_ })
             if ($LASTEXITCODE -ne 0 -or ($lines -cmatch 'FAIL')) { throw "$mode tests failed" }
           }
 
