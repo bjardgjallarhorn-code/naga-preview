@@ -11,7 +11,7 @@ internal sealed partial class App
 {
     private readonly SoundPlayer _sounds = new();
     private readonly Dictionary<string, SoundRow> _soundRows = new();
-    private nint _soundStatus, _soundSave;
+    private nint _soundStatus, _soundSave, _allowOtherFormatsBox;
 
     private sealed class SoundRow
     {
@@ -21,12 +21,14 @@ internal sealed partial class App
     private nint BuildSoundsTab()
     {
         SoundCatalog.Normalize(_settings.AlertSounds);
+        _sounds.AllowOtherFormats = () => _settings.AllowOtherSoundFormats;
         _sounds.Failed += (slot, message) => G.Text(_soundStatus, $"{SoundLabel(slot)}: {message}");
         var page = G.VBox(3);
         G.Add(page, Hint("Pick the sound each alert plays. The five built-in sounds (Sonar ping, Bridge chime, Red alert klaxon, Triple beep, Comms chirp) were made for Naga Preview. " +
-                         "The Desktop sounds are your desktop's own event sounds (through canberra-gtk-play when installed). Set custom sound… lets you use your own file: WAV, FLAC or OGG play through PipeWire or PulseAudio; " +
-                         "MP3, M4A/AAC, WMA and Opus also need mpv or ffmpeg installed. Naga Preview keeps its own copy, and anything longer than 8 seconds is cut off."));
+                         "The Desktop sounds are your desktop's own event sounds (through canberra-gtk-play when installed). Set custom sound… lets you use your own WAV file: Naga Preview reads it and keeps its own clean copy, " +
+                         "cut off after 8 seconds. Other formats (MP3, FLAC, OGG, M4A/AAC, WMA, Opus) are off unless you tick the box below; those are decoded by your desktop's players as they are."));
         foreach (var (slot, label, _) in SoundSlots.All) G.Add(page, BuildSoundRow(slot, label));
+        G.Add(page, G.Margin(_allowOtherFormatsBox = G.Check("Also allow other formats (MP3, FLAC, OGG, M4A/AAC, WMA, Opus) for custom sounds", _settings.AllowOtherSoundFormats, AllowOtherFormatsChanged), 0, 8, 0, 0));
         G.Add(page, _soundStatus = Status());
         AfterShow += RefreshSoundRows;
         return page;
@@ -99,6 +101,19 @@ internal sealed partial class App
 
     private static bool CustomFileOk(AlertSoundSetting s) => !string.IsNullOrEmpty(s.CustomFile) && File.Exists(s.CustomFile);
 
+    // v0.14.2: a custom MP3/FLAC/OGG/... from an earlier version only plays while other formats are allowed.
+    private bool CustomFormatBlocked(AlertSoundSetting s) => s.Choice == SoundCatalog.Custom && CustomFileOk(s) && !SoundCatalog.IsWav(s.CustomFile) && !_settings.AllowOtherSoundFormats;
+
+    private void AllowOtherFormatsChanged(bool on)
+    {
+        _settings.AllowOtherSoundFormats = on;
+        SettingsStore.Save(_settings);
+        RefreshSoundRows();
+        G.Text(_soundStatus, on
+            ? "Other sound formats are allowed. Your desktop's players decode those files directly, so only pick files you trust."
+            : "Only WAV files are accepted as custom sounds. Naga Preview rewrites each one as a plain WAV before using it.");
+    }
+
     private void RefreshSoundRows()
     {
         foreach (var (slot, row) in _soundRows)
@@ -115,10 +130,12 @@ internal sealed partial class App
             G.Enabled(row.Volume, !desktop);
             var note = desktop ? (SoundPlayer.Which("canberra-gtk-play") != null ? "Desktop sounds play at the desktop's event-sound volume." : "canberra-gtk-play isn't installed, so a built-in sound plays instead.")
                 : s.Choice == SoundCatalog.Custom && !CustomFileOk(s) ? "The custom sound file is missing, so nothing plays. Use Set custom sound… again."
+                : CustomFormatBlocked(s) ? "This custom sound isn't a WAV and other formats are switched off, so nothing plays. Tick \"Also allow other formats\" below, or pick a WAV."
                 : "";
             G.Text(row.Note, note);
             G.Visible(row.Note, note.Length > 0);
         }
+        if (_allowOtherFormatsBox != 0) G.SetChecked(_allowOtherFormatsBox, _settings.AllowOtherSoundFormats);
     }
 
     private void SoundChoiceChanged(string slot, int index)
@@ -134,13 +151,14 @@ internal sealed partial class App
         G.Text(_soundStatus, $"{SoundLabel(slot)}: {DescribeSound(s)}.");
     }
 
-    // "Set custom sound…": pick any sound file; Naga Preview checks it can be played and keeps its own copy.
+    // "Set custom sound…": pick a WAV (or, when allowed, another format); a WAV is rewritten as a clean copy, then
+    // Naga Preview checks it can be played and keeps its own copy.
     private void PickCustomSound(string slot)
     {
-        var source = G.PickFile(_window, $"Choose a sound for: {SoundLabel(slot)}", "Sound files", SoundCatalog.CustomExtensions(true).Select(e => "*" + e));
+        var source = G.PickFile(_window, $"Choose a sound for: {SoundLabel(slot)}", "Sound files", SoundCatalog.CustomExtensions(_settings.AllowOtherSoundFormats).Select(e => "*" + e));
         if (source == null) { RefreshSoundRows(); return; }
-        string pending;
-        try { pending = SoundPlayer.StageCustom(source, slot); }
+        string pending, stagedNote;
+        try { pending = SoundPlayer.StageCustom(source, slot, _settings.AllowOtherSoundFormats, out stagedNote); }
         catch (Exception ex) when (ex is InvalidOperationException or IOException or UnauthorizedAccessException)
         { G.Text(_soundStatus, ex is InvalidOperationException ? ex.Message : "Couldn't copy the sound: " + ex.Message); RefreshSoundRows(); return; }
         if (SoundPlayer.Probe(pending) is { } error)
@@ -161,7 +179,7 @@ internal sealed partial class App
             SettingsStore.Save(_settings);
             RefreshSoundRows();
             PlayAlertSound(slot);
-            G.Text(_soundStatus, $"{SoundLabel(slot)} now plays {s.CustomName}. Naga Preview keeps its own copy, so moving or deleting the original is fine. Sounds longer than {SoundCatalog.MaxCustomLength.TotalSeconds:0} seconds are cut off.");
+            G.Text(_soundStatus, $"{SoundLabel(slot)} now plays {s.CustomName}. Naga Preview keeps its own copy, so moving or deleting the original is fine. {(stagedNote.Length > 0 ? stagedNote : $"Sounds longer than {SoundCatalog.MaxCustomLength.TotalSeconds:0} seconds are cut off.")}");
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
         {
